@@ -2,22 +2,26 @@
 flowchart TD
     REF["Prompt/ref.md<br/>프로젝트 초기화"] --> AGENT["Prompt/AGENT.md<br/>작업 흐름 제어"]
     AGENT --> IDLE["IDLE · 입력 대기"]
-    IDLE --> INPUT{"입력 유형 및 요청 범위"}
-    INPUT -->|자료 · 주제 · 초안| WRITER["WRITING<br/>blog-writer.prompt.md 조회"]
-    INPUT -->|확정 원고 직접 제공| DESIGNER["DESIGNING<br/>blog-image-seo.prompt.md 조회"]
-    INPUT -->|필수 입력 부족| NEED["필요 정보 확인"] --> IDLE
-    WRITER --> SCOPE{"원고 작성 완료<br/>전체 제작인가?"}
-    SCOPE -->|원고만| DONE["COMPLETED<br/>요청 결과물 모두 제공"]
-    SCOPE -->|전체 제작| REVIEW{"WAITING_APPROVAL<br/>원고 제공 · 사용자 승인"}
+    IDLE --> SCOPE["Request Scope<br/>ARTICLE · THUMBNAIL · BODY_IMAGE_1 · BODY_IMAGE_2 · SEO_KEYWORDS · HASHTAGS"]
+    SCOPE --> INPUT{"필수 입력 및 범위 확인"}
+    INPUT -->|부족 · 불명확| NEED["필요 정보 확인"] --> IDLE
+    INPUT -->|ARTICLE 포함| WRITER["WRITING<br/>blog-writer.prompt.md 조회"]
+    INPUT -->|ARTICLE 제외| CONFIRM{"확정 원고 확보?"}
+    CONFIRM -->|아니오| NEED
+    CONFIRM -->|예| DESIGNER["DESIGNING<br/>blog-image-seo.prompt.md 조회<br/>미완료 요청 항목만 실행"]
+    WRITER --> NEXT{"DESIGNER 요청 항목 존재?"}
+    NEXT -->|없음| DONE["COMPLETED<br/>모든 요청 항목 완료"]
+    NEXT -->|있음| REVIEW{"WAITING_APPROVAL<br/>현재 원고 승인"}
     REVIEW -->|False · 수정 요청| REVISE["REVISING · 원고 수정"]
-    REVISE --> REVIEW
+    REVISE --> NEXT
     REVIEW -->|불명확 · 관련 없는 요청| REVIEW
+    REVIEW -->|DESIGNER 범위 제외 · ARTICLE 완료| DONE
     REVIEW -->|True · 현재 원고 승인| DESIGNER
-    DESIGNER --> RESULT{"요청 범위 결과물 확인"}
-    RESULT -->|모두 제공| DONE
-    RESULT -->|일부 미완료| PARTIAL["PARTIAL<br/>완료 · 미완료 구분"]
-    RESULT -->|제공 불가| FAILED["FAILED<br/>원인 보고"]
-    WRITER -. 필수 오류 .-> ERROR{"제공한 요청 결과물 존재?"}
+    DESIGNER --> RESULT{"요청 항목별 결과물 및 검증 수준 충족?"}
+    RESULT -->|모두 완료| DONE
+    RESULT -->|일부 완료| PARTIAL["PARTIAL<br/>완료 · 미완료 구분"]
+    RESULT -->|완료 없음| FAILED["FAILED<br/>원인 보고"]
+    WRITER -. 필수 오류 .-> ERROR{"완료된 요청 항목 존재?"}
     REVISE -. 필수 오류 .-> ERROR
     DESIGNER -. 필수 오류 .-> ERROR
     ERROR -->|있음| PARTIAL
@@ -29,12 +33,17 @@ flowchart TD
     PARTIAL -->|신규 작업| RESET
     FAILED -->|신규 작업| RESET
     RESET --> IDLE
-    PARTIAL -->|재시도 요청| RETRY{"미완료 단계 및 승인 확인"}
-    FAILED -->|재시도 요청| RETRY
-    RETRY -->|원고 단계| WRITER
-    RETRY -->|수정 필요| REVISE
-    RETRY -->|승인 필요| REVIEW
-    RETRY -->|유효한 확정 원고| DESIGNER
+    PARTIAL -->|재시도| RETRY{"원고 또는 검증 요구 변경?"}
+    FAILED -->|재시도| RETRY
+    RETRY -->|원고 변경| RECHECK["기존 결과물 유효성 재검토<br/>승인 초기화 · 영향 항목 미완료"]
+    RECHECK --> REVISE
+    RETRY -->|검증 요구 변경| REVALIDATE["변경 요구 충족 여부 재검토<br/>불충족 항목 미완료"]
+    RETRY -->|변경 없음| RESUME{"남은 항목 및 승인 확인"}
+    REVALIDATE --> RESUME
+    RESUME -->|원고 미완료| WRITER
+    RESUME -->|승인 필요| REVIEW
+    RESUME -->|확정 원고 · DESIGNER 미완료| DESIGNER
+    RESUME -->|미완료 없음| DONE
     classDef approval fill:#fef3c7,stroke:#d97706,color:#78350f;
     classDef execution fill:#dcfce7,stroke:#16a34a,color:#14532d;
     classDef exception fill:#fee2e2,stroke:#dc2626,color:#7f1d1d;
