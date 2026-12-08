@@ -22,6 +22,12 @@
 - 이미지와 Mermaid 다이어그램은 원칙적으로 사용하지 않는다.
 - 복잡한 조건도 명시적인 텍스트 또는 조건문으로 표현한다.
 
+## 파일 명명 규칙
+- 개별 AI 작업 프롬프트는 [이름].prompt.md 형식으로 저장한다.
+- .prompt.md 파일은 STORAGE 모드에서 기록 대상으로만 취급하고, EXECUTION 모드에서는 해당 AGENT가 명시적으로 호출하는 경우에만 적용한다.
+- AGENT.md, CHILDREN.md, ref.md, rootref.md, README.md, Architecture.readOnly.md 등 예약 파일명은 유지한다.
+- 파일명 변경 시 관련 참조 경로도 함께 갱신한다.
+
 ## 제약 (중요)
 
 - 이 문서는 상위 AGENT.md로부터 저장 작업을 위임받은 경우에만 적용한다.

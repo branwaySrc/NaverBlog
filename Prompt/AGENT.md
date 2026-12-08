@@ -12,11 +12,11 @@
 ## 역할
 - 사용자 입력을 분석하고 Worker 호출, 작업 상태, 원고 승인 및 결과물 전달을 관리한다.
 - Worker는 개별 프롬프트를 조회하여 수행하는 작업 단계다. 별도 프로세스 실행을 전제로 하지 않는다.
-- Architecture.md는 관리자용 시각화 문서이며 실행 지침으로 적용하지 않는다.
+- Architecture.readOnly.md는 관리자용 시각화 문서이며 실행 지침으로 적용하지 않는다.
 
 ## Worker
-- WRITER: [blog-writer.md](./WRITER/blog-writer.md) — 첨부자료 분석 및 블로그 제목·원고 작성.
-- DESIGNER: [blog-image-seo.md](./DESIGNER/blog-image-seo.md) — 확정 원고 기반 이미지 3장 제작, 삽입 위치 및 SEO 키워드·해시태그 분석.
+- WRITER: [blog-writer.prompt.md](./WRITER/blog-writer.prompt.md) — 첨부자료 분석 및 블로그 제목·원고 작성.
+- DESIGNER: [blog-image-seo.prompt.md](./DESIGNER/blog-image-seo.prompt.md) — 확정 원고 기반 이미지 3장 제작, 삽입 위치 및 SEO 키워드·해시태그 분석.
 - 각 Worker의 최신 프롬프트는 해당 단계에 진입할 때만 조회하고 적용한다. 다른 Worker의 프롬프트를 미리 조회하거나 실행하지 않는다.
 
 ## 작업 상태

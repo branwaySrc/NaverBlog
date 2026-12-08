@@ -38,7 +38,7 @@ flowchart TD
 - E-E-A-T는 단일 직접 순위 평가 요소가 아님.
 
 ## 참고
-- [구글 색인 및 검색 노출 전략](./구글%20색인%20및%20검색%20노출%20전략.md)
+- [구글 색인 및 검색 노출 전략](./구글%20색인%20및%20검색%20노출%20전략.doc.md)
 - [Google SEO 기본 가이드](https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=ko)
 - [Google 검색 AI 기능 안내](https://developers.google.com/search/docs/appearance/ai-features?hl=ko)
 

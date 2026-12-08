@@ -1,18 +1,26 @@
-##[구조화하기]
-1. AGENT.md (어떤 시작점이라는 의미이자, 첫 Link로 들어와서 ref.md 지침에 따라 적용될 첫 지침의 의미)
-2. CHILDREN.md(상위 폴더에서 AGENT.md를 통해 들어와서 보는 다음 지침사항, 그 외 다른 지침사항은 IGNORE)
-3. ref or rootref.md(AGENT.md의 프로젝트 DIR를 하기 위한 프롬프트(초기 세팅에 따른 복붙 전용)) 
+## 구조화하기
 
+1. AGENT.md: 최초 진입점의 역할, 실행 범위 및 작업 절차를 정의한다.
+2. CHILDREN.md: 상위 AGENT의 저장 작업 위임 시 적용하는 작성 지침이다. 그 외 문서는 실행 지침으로 적용하지 않는다(IGNORE는 조회 금지가 아닌 실행 금지).
+3. ref.md / rootref.md: 프로젝트 DIR 및 AGENT 진입점을 지정하는 초기 설정용 복사·붙여넣기 프롬프트다.
 
-파일명 패턴	역할
-*.doc.md	일반 기록 및 지식 문서
-*.prompt.md	AI 작업 프롬프트
-AGENT.md	실행 진입점
-CHILDREN.md	하위 디렉터리 작성 지침
-ref.md	프로젝트 초기 설정
-rootref.md	루트 프로젝트 초기 설정
-Architecture.md	관리자용 구조 시각화
-README.md	관리자용 안내 및 메모
+## 파일 명명 규칙
 
+| 파일명 패턴 | 역할 |
+|---|---|
+| `*.doc.md` | 일반 기록 및 지식 문서. 실행 지침으로 적용하지 않음 |
+| `*.prompt.md` | 개별 AI 작업 프롬프트. EXECUTION AGENT가 호출할 때만 실행 |
+| `AGENT.md` | 실행 진입점 |
+| `CHILDREN.md` | 하위 디렉터리 작성 지침 |
+| `ref.md` | 프로젝트 초기 설정 |
+| `rootref.md` | 루트 프로젝트 초기 설정 |
+| `Architecture.readOnly.md` | 관리자용 구조 시각화. 실행 지침 아님 |
+| `README.md` | 관리자용 안내 및 메모 |
+
+- 일반 문서의 DOC) 접두사는 사용하지 않는다.
+- 예약 파일명은 유지한다.
+- 파일명을 변경할 때 관련 내부 참조 경로도 함께 갱신한다.
+
+## 개발 메모
 
 20261208-구글 Blogger을 추가해서 네이버 블로그 색인 할 수 있는 환경 만들기.(Incomplete)
