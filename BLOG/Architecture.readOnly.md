@@ -1,6 +1,6 @@
 ```mermaid
 flowchart TD
-    REF["Prompt/ref.md<br/>프로젝트 초기화"] --> AGENT["Prompt/AGENT.md<br/>작업 흐름 제어"]
+    REF["BLOG/ref.md<br/>프로젝트 초기화"] --> AGENT["BLOG/AGENT.md<br/>작업 흐름 제어"]
     AGENT --> IDLE["IDLE · 입력 대기"]
     IDLE --> SCOPE["Request Scope<br/>ARTICLE · THUMBNAIL · BODY_IMAGE_1 · BODY_IMAGE_2 · SEO_KEYWORDS · HASHTAGS"]
     SCOPE --> INPUT{"필수 입력 및 범위 확인"}

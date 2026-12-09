@@ -2,8 +2,8 @@
 
 ## 실행 모드 및 진입점
 - MODE: EXECUTION
-- ENTRY: /Prompt/AGENT.md
-- 프로젝트 초기 설정 또는 최초 명시적 진입점이 Prompt/ 디렉터리 또는 Prompt/AGENT.md인 경우에만 실행한다.
+- ENTRY: /BLOG/AGENT.md
+- 프로젝트 초기 설정 또는 최초 명시적 진입점이 BLOG/ 디렉터리 또는 BLOG/AGENT.md인 경우에만 실행한다.
 - STORAGE 모드에서 이 파일을 읽는 경우 실행하지 않는다.
 - 실행 범위는 블로그 원고 작성, 이미지 제작, SEO 키워드 분석으로 한정한다. GitHub 파일의 생성·수정·삭제, 기록 분류 및 외부 발행은 수행하지 않는다.
 - 루트 AGENT.md와 CHILDREN.md는 STORAGE 지침이므로 실행 규칙으로 적용하지 않는다.
