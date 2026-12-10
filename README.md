@@ -2,7 +2,7 @@
 
 1. AGENT.md: 최초 진입점의 역할, 실행 범위 및 작업 절차를 정의한다.
 2. CHILDREN.md: STORAGE 모드에서 상위 AGENT가 저장 작업을 위임한 경우 해당 디렉터리와 지정된 하위 범위에 적용하는 작성 지침이다. 이 범위의 다른 문서는 기록·분석 대상으로만 취급한다(IGNORE는 조회 금지가 아닌 실행 금지). EXECUTION 모드에서는 선택된 AGENT가 호출한 Worker를 실행하며 CHILDREN.md를 실행 지침으로 적용하지 않는다. GUARD의 명시적 감사 호출은 별도 예외다.
-3. ref.md / rootref.md: 초기 설정용 복사·붙여넣기 프롬프트다. rootref.md는 STORAGE의 Terminal 세션 및 Knowledge Detection을 담당하고, BLOG/ref.md는 EXECUTION 초기화를 담당한다.
+3. ref.md / rootref.md: 초기 설정용 복사·붙여넣기 프롬프트다. rootref.md는 최소 Bootstrap으로 Terminal 명령어·세션 전환·Knowledge Detection·작업 위임만 담당한다. 저장·승인·갱신 검증은 루트 AGENT.md가 담당하며, BLOG/ref.md는 별도 EXECUTION 초기화를 담당한다.
 4. GUARD.prompt.md: 사용자가 명시적으로 호출하는 읽기 전용 저장소 감사 프롬프트다. 명명, 구조, 참조, 지침 품질 및 실행 흐름을 검토하고 개선안을 보고한다.
 
 ## 파일 명명 규칙
@@ -15,7 +15,7 @@
 | `AGENT.md` | 실행 진입점 |
 | `CHILDREN.md` | 하위 디렉터리 작성 지침 |
 | `ref.md` | 프로젝트 초기 설정 |
-| `rootref.md` | 루트 Terminal 세션 및 지식 저장 제안 |
+| `rootref.md` | 경량 Bootstrap: Terminal 세션 및 지식 저장 제안 |
 | `Architecture.readOnly.md` | 관리자용 구조 시각화. 실행 지침 아님 |
 | `README.md` | 관리자용 안내 및 메모 |
 
@@ -26,13 +26,13 @@
 
 ## Terminal Session
 
-STORAGE 프로젝트에 [rootref.md](./rootref.md)를 복사하여 사용한다. 새 대화는 GitHub를 조회하지 않는 INACTIVE 상태에서 시작하며, Terminal이 ACTIVE인 경우에만 [AGENT.md](./AGENT.md)의 저장·감사 업무를 진행한다. 아래는 관리자용 사용 안내다.
+STORAGE 프로젝트에 [rootref.md](./rootref.md)를 복사하여 사용한다. 새 대화는 GitHub를 조회하지 않는 INACTIVE 상태에서 시작하며, Terminal이 ACTIVE인 경우에만 [AGENT.md](./AGENT.md)의 저장·감사 업무를 진행한다. 아래는 관리자용 사용 안내다. 일반 대화와 지식 가치 판단은 세션 상태와 무관하게 GitHub 조회 없이 처리한다. 이미 로드된 AGENT는 저장소 관련 작업에서만 재사용한다.
 
 | 명령어 | 기능 |
 |---|---|
 | `terminal init` | GitHub 및 최신 AGENT.md 로드, ACTIVE 전환 |
 | `terminal kill` | GitHub 조회 및 저장소 지침 적용 중단 |
-| `terminal reload` | ACTIVE에서 최신 AGENT.md 재조회 |
+| `terminal reload` | ACTIVE에서 최신 AGENT.md 재조회 및 AGENT의 작업·승인 유효성 재확인 |
 | `terminal status` | 현재 상태 출력 (조회 없음) |
 | `terminal help` | 명령어 안내 (조회 없음) |
 
@@ -48,6 +48,19 @@ STORAGE 프로젝트에 [rootref.md](./rootref.md)를 복사하여 사용한다.
 | 저장 제안 No | 조회 없음, 제안 종료 | 추가 조회 없음, 제안 종료 |
 | 실제 파일 변경 | 불가 | 별도 승인 및 최신 규칙·버전 확인 후 저장 |
 | terminal kill | 상태 유지, 조회 없음 | INACTIVE 전환, 미사용 승인 무효화 |
+
+## Lightweight Bootstrap — 참조 및 위임
+
+| 상황 | 참조·처리 대상 |
+|---|---|
+| 일반 대화 및 지식 가치 판단 | rootref.md (GitHub 조회 없음) |
+| terminal status / help / kill, 저장 제안 No | rootref.md (GitHub 조회 없음) |
+| 최초 terminal init, INACTIVE에서 저장 제안 Yes | rootref.md → 최신 AGENT.md |
+| ACTIVE에서 저장 제안 Yes 및 저장 준비 | 로드한 AGENT.md → 필요 파일 |
+| 실제 저장 | AGENT.md → 최신 규칙·대상 버전 확인 → CHILDREN.md |
+| GUARD 명시적 호출 | AGENT.md → 최신 GUARD.prompt.md |
+
+rootref.md는 세션과 위임만 관리한다. 저장 승인, 변경 전 검증, 갱신 후 작업 유효성, 결과 확인은 AGENT.md의 책임이다. 일반 대화에서 AGENT·CHILDREN·GUARD를 반복 조회하지 않는다.
 
 ## Knowledge Detection Workflow
 
