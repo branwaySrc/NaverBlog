@@ -2,7 +2,7 @@
 
 1. AGENT.md: 최초 진입점의 역할, 실행 범위 및 작업 절차를 정의한다.
 2. CHILDREN.md: STORAGE 모드에서 상위 AGENT가 저장 작업을 위임한 경우 해당 디렉터리와 지정된 하위 범위에 적용하는 작성 지침이다. 이 범위의 다른 문서는 기록·분석 대상으로만 취급한다(IGNORE는 조회 금지가 아닌 실행 금지). EXECUTION 모드에서는 선택된 AGENT가 호출한 Worker를 실행하며 CHILDREN.md를 실행 지침으로 적용하지 않는다. GUARD의 명시적 감사 호출은 별도 예외다.
-3. ref.md / rootref.md: 프로젝트 DIR 및 AGENT 진입점을 지정하는 초기 설정용 복사·붙여넣기 프롬프트다.
+3. ref.md / rootref.md: 초기 설정용 복사·붙여넣기 프롬프트다. rootref.md는 STORAGE의 Terminal 세션 및 Knowledge Detection을 담당하고, BLOG/ref.md는 EXECUTION 초기화를 담당한다.
 4. GUARD.prompt.md: 사용자가 명시적으로 호출하는 읽기 전용 저장소 감사 프롬프트다. 명명, 구조, 참조, 지침 품질 및 실행 흐름을 검토하고 개선안을 보고한다.
 
 ## 파일 명명 규칙
@@ -15,7 +15,7 @@
 | `AGENT.md` | 실행 진입점 |
 | `CHILDREN.md` | 하위 디렉터리 작성 지침 |
 | `ref.md` | 프로젝트 초기 설정 |
-| `rootref.md` | 루트 프로젝트 초기 설정 |
+| `rootref.md` | 루트 Terminal 세션 및 지식 저장 제안 |
 | `Architecture.readOnly.md` | 관리자용 구조 시각화. 실행 지침 아님 |
 | `README.md` | 관리자용 안내 및 메모 |
 
@@ -24,9 +24,67 @@
 - GUARD는 별도 실행 모드나 상시 통제 규약이 아니다. 감사 중 파일 변경 및 콘텐츠 제작을 하지 않는다. 실제 수정은 STORAGE의 별도 승인 절차를 따른다.
 - 파일명을 변경할 때 관련 내부 참조 경로도 함께 갱신한다.
 
+## Terminal Session
+
+STORAGE 프로젝트에 [rootref.md](./rootref.md)를 복사하여 사용한다. 새 대화는 GitHub를 조회하지 않는 INACTIVE 상태에서 시작하며, Terminal이 ACTIVE인 경우에만 [AGENT.md](./AGENT.md)의 저장·감사 업무를 진행한다. 아래는 관리자용 사용 안내다.
+
+| 명령어 | 기능 |
+|---|---|
+| `terminal init` | GitHub 및 최신 AGENT.md 로드, ACTIVE 전환 |
+| `terminal kill` | GitHub 조회 및 저장소 지침 적용 중단 |
+| `terminal reload` | ACTIVE에서 최신 AGENT.md 재조회 |
+| `terminal status` | 현재 상태 출력 (조회 없음) |
+| `terminal help` | 명령어 안내 (조회 없음) |
+
+- 활성화 중 `terminal init`을 다시 입력하면 "이미 GitHub(https://github.com/branwaySrc/NaverBlog)를 참조하고 있어요."라고 안내하며 다시 조회하지 않는다.
+- 명령어는 독립적인 입력으로 사용한다. 문장에 포함된 kill 등의 단어로 세션을 종료하지 않는다.
+
+| 사용자 행동 | INACTIVE | ACTIVE |
+|---|---|---|
+| 일반 질문·아이디어 논의 | GitHub 조회 없음 | 일반 대화는 조회 없음 |
+| 저장 가치가 있는 대화 | 필요 시 저장 제안 | 필요 시 저장 제안 |
+| 저장 또는 GUARD 요청 | terminal init 안내 | 관련 파일만 조회 |
+| 저장 제안 Yes | 초기화 후 저장 준비 | 재초기화 없이 저장 준비 |
+| 저장 제안 No | 조회 없음, 제안 종료 | 추가 조회 없음, 제안 종료 |
+| 실제 파일 변경 | 불가 | 별도 승인 및 최신 규칙·버전 확인 후 저장 |
+| terminal kill | 상태 유지, 조회 없음 | INACTIVE 전환, 미사용 승인 무효화 |
+
+## Knowledge Detection Workflow
+
+```mermaid
+flowchart TD
+    CHAT["일반 대화 · INACTIVE 또는 ACTIVE"] --> DETECT{"새로운 지식으로 저장할 가치가 있는가?"}
+    DETECT -->|아니오| DONE["응답 종료 · 추가 조회 없음"]
+    DETECT -->|예| OFFER["저장할 주제와 범위 제안<br/>Yes / No"]
+    OFFER -->|No| DECLINE["제안 종료 · 현재 세션 유지<br/>같은 내용 반복 제안 금지"]
+    OFFER -->|Yes| STATE{"Terminal ACTIVE?"}
+    STATE -->|아니오| INIT["terminal init<br/>최신 AGENT.md 조회"]
+    INIT -->|실패| FAIL["INACTIVE · 원인 안내<br/>저장 없음"]
+    INIT -->|성공| CLASSIFY["AGENT · 분류 및 저장 계획"]
+    STATE -->|예| CLASSIFY
+    CLASSIFY --> APPROVE{"사용자 별도 저장 승인"}
+    APPROVE -->|거절 또는 대기| HOLD["변경 없음"]
+    APPROVE -->|승인| VALIDATE["최신 규칙 · 대상 버전 확인<br/>CHILDREN 작성 규칙 적용"]
+    VALIDATE -->|중요한 변경| CLASSIFY
+    VALIDATE -->|일치| SAVE["GitHub 저장 · 결과 검증"]
+```
+
+| 단계 | 실행 주체 | 처리 내용 | GitHub 접근 |
+|---|---|---|---|
+| 1. 일반 대화 | rootref.md | 일반 응답 제공 | 없음 |
+| 2. Knowledge Detection | rootref.md | 독창성·재사용성·중요도 판단 | 없음 |
+| 3. 저장 제안 | rootref.md | 저장할 주제 제시, Yes / No | 없음 |
+| 4. No | rootref.md | 제안 종료, 동일 내용 반복 제안 금지 | 없음 |
+| 5. Yes | rootref.md | INACTIVE이면 초기화, ACTIVE이면 재사용 | 초기화 시만 |
+| 6. 저장 준비 | AGENT.md | 기존 문서 검토, 분류·파일명·저장 위치 제안 | 필요 파일만 |
+| 7. 최종 승인 | 사용자 | 실제 저장 범위 승인 | 없음 |
+| 8. 작성 및 저장 | AGENT.md / CHILDREN.md | 최신 규칙과 버전 확인, 작성·커밋·검증 | 필요 파일만 |
+
+Yes는 저장 준비 동의이며 실제 파일 변경 승인이 아니다. terminal kill은 이전 대화의 토큰을 물리적으로 삭제하지 않는다. 저장소 참조와 지침 적용을 논리적으로 중단하는 명령어다.
+
 ## GUARD Commands
 
-STORAGE 프로젝트에서 사용하는 읽기 전용 감사 명령어다. 실제 명령어 규격과 감사 범위는 [GUARD.prompt.md](./GUARD.prompt.md), 호출 규칙은 [AGENT.md](./AGENT.md)를 참조한다.
+Terminal이 ACTIVE인 STORAGE 프로젝트에서 사용하는 읽기 전용 감사 명령어다. INACTIVE에서는 terminal init을 먼저 사용한다. 실제 명령어 규격과 감사 범위는 [GUARD.prompt.md](./GUARD.prompt.md), 호출 규칙은 [AGENT.md](./AGENT.md)를 참조한다.
 
 | 명령어 | 용도 |
 |---|---|
