@@ -56,7 +56,7 @@ flowchart TD
     CHAT["일반 대화 · INACTIVE 또는 ACTIVE"] --> DETECT{"새로운 지식으로 저장할 가치가 있는가?"}
     DETECT -->|아니오| DONE["응답 종료 · 추가 조회 없음"]
     DETECT -->|예| OFFER["저장할 주제와 범위 제안<br/>Yes / No"]
-    OFFER -->|No| DECLINE["제안 종료 · 현재 세션 유지<br/>같은 내용 반복 제안 금지"]
+    OFFER -->|No| DECLINE["현재 제안 종료 · 세션 유지<br/>이후 대화에서 저장 가치 재판단 가능"]
     OFFER -->|Yes| STATE{"Terminal ACTIVE?"}
     STATE -->|아니오| INIT["terminal init<br/>최신 AGENT.md 조회"]
     INIT -->|실패| FAIL["INACTIVE · 원인 안내<br/>저장 없음"]
@@ -74,13 +74,13 @@ flowchart TD
 | 1. 일반 대화 | rootref.md | 일반 응답 제공 | 없음 |
 | 2. Knowledge Detection | rootref.md | 독창성·재사용성·중요도 판단 | 없음 |
 | 3. 저장 제안 | rootref.md | 저장할 주제 제시, Yes / No | 없음 |
-| 4. No | rootref.md | 제안 종료, 동일 내용 반복 제안 금지 | 없음 |
+| 4. No | rootref.md | 현재 제안만 종료, 이후 대화에서 재제안 가능 | 없음 |
 | 5. Yes | rootref.md | INACTIVE이면 초기화, ACTIVE이면 재사용 | 초기화 시만 |
 | 6. 저장 준비 | AGENT.md | 기존 문서 검토, 분류·파일명·저장 위치 제안 | 필요 파일만 |
 | 7. 최종 승인 | 사용자 | 실제 저장 범위 승인 | 없음 |
 | 8. 작성 및 저장 | AGENT.md / CHILDREN.md | 최신 규칙과 버전 확인, 작성·커밋·검증 | 필요 파일만 |
 
-Yes는 저장 준비 동의이며 실제 파일 변경 승인이 아니다. terminal kill은 이전 대화의 토큰을 물리적으로 삭제하지 않는다. 저장소 참조와 지침 적용을 논리적으로 중단하는 명령어다.
+No는 현재 제안만 종료하며 이후 대화에서 다시 저장을 제안할 수 있다. Yes는 저장 준비 동의이며 실제 파일 변경 승인이 아니다. terminal kill은 이전 대화의 토큰을 물리적으로 삭제하지 않는다. 저장소 참조와 지침 적용을 논리적으로 중단하는 명령어다.
 
 ## GUARD Commands
 
