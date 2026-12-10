@@ -94,7 +94,8 @@ Terminal이 ACTIVE인 STORAGE 프로젝트에서 사용하는 읽기 전용 감�
 | `guard init /BLOG/AGENT.md` | BLOG 실행 지침 감사 |
 | `guard init /AGENT.md` | 루트 AGENT 감사 |
 | `guard init /GUARD.prompt.md` | GUARD 프롬프트 감사 |
-| `guard init "/블로그 운영 전략"` | 전략 및 기록 디렉터리 감사 |
+| `guard init /DOC` | 전체 기록 문서 디렉터리 감사 |
+| `guard init "/DOC/블로그 운영 전략"` | 블로그 전략 및 기록 디렉터리 감사 |
 | `guard init` | 감사 대상 선택 메뉴 |
 | `guard --help` | 사용법 및 선택 메뉴 |
 
