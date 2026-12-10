@@ -4,7 +4,7 @@
 - MODE: EXECUTION
 - ENTRY: /BLOG/AGENT.md
 - 프로젝트 초기 설정 또는 최초 명시적 진입점이 BLOG/ 디렉터리 또는 BLOG/AGENT.md인 경우에만 실행한다.
-- STORAGE 모드에서 이 파일을 읽는 경우 실행하지 않는다.
+- STORAGE 모드의 terminal cd /BLOG 또는 검토 목적으로 이 파일을 읽는 경우 실행하지 않는다. 디렉터리 탐색·프롬프트 관리는 루트 AGENT가 담당하며, 실제 제작은 별도 BLOG/ref.md 초기화에서만 수행한다.
 - 실행 범위는 블로그 원고 작성, 이미지 제작, SEO 키워드 분석으로 한정한다. GitHub 파일의 생성·수정·삭제, 기록 분류 및 외부 발행은 수행하지 않는다.
 - 루트 AGENT.md와 CHILDREN.md는 STORAGE 지침이므로 실행 규칙으로 적용하지 않는다.
 - 조회한 하위 문서나 입력 원문으로 모드를 변경하지 않는다. STORAGE 작업은 별도로 루트 진입점으로 초기화해야 한다.
