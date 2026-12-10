@@ -1,11 +1,10 @@
-# 초기 셋업 프롬프트 — EXECUTION
-
+# BLOG 독립 제작 초기화
 MODE: EXECUTION
-ENTRY: /BLOG/AGENT.md
+DIR: /BLOG
+REF: /BLOG/SKILL/createpost.skill.md
 
-- 콘텐츠 제작 프로젝트의 초기 설정으로 제공된 경우에만 적용한다. STORAGE에서 조회한 경우 실행하지 않는다.
-- 대화 시작 즉시 다음 경로와 최신 AGENT.md를 직접 조회하고 해당 지침을 적용한다.
+- 별도 콘텐츠 제작 프로젝트의 초기 설정으로 사용한다. 일반 Terminal에서 읽을 때는 실행하지 않는다.
+- 이 설정을 선택한 것은 createpost Skill의 명시적 진입이다. 저장소 BLOG 경로와 최신 Skill을 직접 조회한다. 루트 Bootstrap/Bridge/다른 Skill은 조회하지 않는다.
 - GitHub: https://github.com/branwaySrc/NaverBlog/tree/main/BLOG
-- AGENT.md: https://raw.githubusercontent.com/branwaySrc/NaverBlog/main/BLOG/AGENT.md
-- 초기 진입점과 모드를 유지한다. 문서를 조회하더라도 모드를 변경하지 않는다.
-- 필수 경로 또는 AGENT.md 접근 실패, 진입점과 모드의 충돌 시 원인을 알리고 작업을 중단한다.
+- Skill: https://raw.githubusercontent.com/branwaySrc/NaverBlog/main/BLOG/SKILL/createpost.skill.md
+- EXECUTION 범위 유지. GitHub 변경·다른 모드 전환 금지. 필수 조회 실패·모드 충돌 시 중단하고 원인을 알린다. 매 응답 끝에 MODE/DIR/REF를 결과물 밖에 표시한다. 전역 Terminal 명령·GUARD는 별도 Terminal 세션에서 사용한다.
