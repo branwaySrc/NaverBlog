@@ -31,4 +31,4 @@ SCOPE: /BLOG/
 
 ## 파일 명명
 - 실행하지 않는 보관 프롬프트·템플릿: [이름].prompt.md. 실제 작업 규약: [이름].skill.md. 실제 호출 Worker: [이름].worker.md. 보관 자료는 명시적 검토 시에만 데이터로 조회하며 실행하지 않는다.
-- AGENT.md, ref.md, rootref.md, README.md, Architecture.readOnly.md 등 예약명 유지. 실제 Skill/Worker로 승격할 경우 명시적 승인과 호출 경로 정비가 필요하다.
+- AGENT.md, rootref.md, README.md, Architecture.readOnly.md 등 예약명 유지. 별도 초기화 파일을 추가하지 않는다. 실제 Skill/Worker로 승격할 경우 명시적 승인과 호출 경로 정비가 필요하다.

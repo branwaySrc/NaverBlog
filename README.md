@@ -3,7 +3,7 @@
 ## 책임과 파일 명명
 | 파일 | 역할 |
 |---|---|
-| [rootref.md](./rootref.md) | 초기 설정용 Bootstrap, 세션 및 저장 제안 |
+| [rootref.md](./rootref.md) | 유일한 초기 설정용 Bootstrap, 세션 및 저장 제안 |
 | [AGENT.md](./AGENT.md) | 루트 Directory Bridge, 전역 GUARD·공통 통제 |
 | [BLOG/AGENT.md](./BLOG/AGENT.md), [DOC/AGENT.md](./DOC/AGENT.md) | 로컬 Skill Router, MODE=IDLE |
 | *.skill.md | 선택된 작업의 절차·작성 규칙·제약·결과 관리 |
@@ -11,7 +11,6 @@
 | *.prompt.md | 저장용 프롬프트·템플릿, 비실행 데이터 |
 | *.doc.md | 기록 및 지식 데이터, 비실행 |
 | [GUARD.worker.md](./GUARD.worker.md) | 전역 읽기 전용 감사 Worker |
-| [BLOG/ref.md](./BLOG/ref.md) | 독립 콘텐츠 제작 초기 설정 |
 | [BLOG/Architecture.readOnly.md](./BLOG/Architecture.readOnly.md), README.md | 관리자용 설명, 비실행 |
 
 - 일반 기록은 .doc.md, 보관 프롬프트는 .prompt.md, 실제 호출 Worker는 .worker.md. DOC) 접두사 미사용. 예약명 유지 및 변경 시 참조 갱신.
@@ -41,7 +40,6 @@ flowchart TD
     DOC -. 전역 GUARD .-> GUARD
     CREATE -. 전역 GUARD .-> GUARD
     GUARD --> RESTORE["기존 MODE/DIR/REF 및 작업 복귀"]
-    LEGACY["별도 BLOG/ref.md"] --> CREATE
 ```
 
 ## Skills
@@ -54,7 +52,7 @@ flowchart TD
 | /DOC | [search](./DOC/SKILL/search.skill.md) | SEARCH | 읽기 전용 지식 검색 |
 
 ## Terminal / Skill Commands
-STORAGE 및 제작을 함께 관리하는 프로젝트에는 rootref.md 최신 원문을 복사한다. 신규 대화는 자동 GitHub 조회 없이 시작한다.
+모든 프로젝트의 초기 설정에는 rootref.md 최신 원문만 복사한다. 신규 대화는 자동 GitHub 조회 없이 시작한다. 제작은 terminal init → terminal cd /BLOG → skill init createpost 순서로 진입한다. 별도 Bootstrap 또는 Skill 직접 초기화는 허용하지 않는다.
 | 명령어 | 동작 |
 |---|---|
 | terminal init | 루트 AGENT 로드, IDLE, 실제 루트 폴더 메뉴 |
@@ -75,7 +73,7 @@ STORAGE 및 제작을 함께 관리하는 프로젝트에는 rootref.md 최신 �
 - 버튼은 명령을 새 사용자 메시지로 전달한다. 미지원 시 텍스트 명령을 제공한다. 폴더 및 Skill 목록은 실제 트리·파일명만 사용하며 선택 전 Skill 본문 조회 금지. 내부 SKILL 폴더는 별도 메뉴로 표시.
 - DIR은 탐색 경로, REF는 현재 Router/선택 Skill. 세션 상태와 CreatePost 작업 상태는 별개다. 매 응답에 MODE/DIR/REF를 결과물 밖에 표시한다.
 - 기존 ACTIVE에서 init 반복 시 재조회 없음. 상위 지침은 반복 조회하지 않고 현재 지침을 재사용한다. DIR/Skill 변경 시 이전 작업·승인 무효화. 명시적 reload 또는 변경 전 최신 버전 검증이 예외다.
-- GUARD는 ACTIVE의 모든 MODE에서 사용 가능하며 기존 작업으로 복귀한다. 별도 제작 프로젝트는 BLOG/ref.md가 createpost Skill을 직접 로드하며 Terminal/GUARD는 별도 세션에서 이용한다.
+- GUARD는 ACTIVE의 모든 MODE에서 사용 가능하며 기존 작업으로 복귀한다. 콘텐츠 제작도 동일 Terminal 세션에서 수행한다. 모든 MODE는 명시적 Skill 선택으로 전환하며 하위 AGENT에서는 IDLE이다.
 - ChatGPT 문맥 기반의 논리적 상태 관리이며 실제 셸이나 독립 프로세스가 아니다. 이미 읽은 토큰을 물리적으로 제거하지 않는다.
 
 ## Knowledge Detection & Storage

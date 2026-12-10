@@ -1,7 +1,8 @@
 ```mermaid
 flowchart TD
-    REF["BLOG/ref.md<br/>독립 제작 초기화"] --> SKILL["SKILL/createpost.skill.md<br/>EXECUTION"]
-    ROUTER["BLOG/AGENT.md · IDLE"] -->|skill init createpost| SKILL
+    REF["/rootref.md<br/>유일한 초기 설정"] -->|terminal init| BRIDGE["/AGENT.md · IDLE"]
+    BRIDGE -->|terminal cd /BLOG| ROUTER["BLOG/AGENT.md · IDLE"]
+    ROUTER -->|skill init createpost| SKILL["SKILL/createpost.skill.md<br/>EXECUTION"]
     SKILL --> IDLE["IDLE · 입력 대기"]
     IDLE --> SCOPE["Request Scope<br/>ARTICLE · THUMBNAIL · BODY_IMAGE_1 · BODY_IMAGE_2 · SEO_KEYWORDS · HASHTAGS"]
     SCOPE --> INPUT{"필수 입력 및 범위 확인"}

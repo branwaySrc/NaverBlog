@@ -41,7 +41,7 @@
 ## 감사 절차
 - 유효한 감사 명령 또는 명확한 자연어 감사 범위가 확정된 경우에만 아래 절차를 실행한다.
 1. 대상 저장소 branwaySrc/NaverBlog의 main 최신 커밋 SHA를 확인하고, 가능하면 동일 커밋을 기준으로 감사 범위에 필요한 트리와 파일을 조회한다.
-2. 감사 범위에 해당하는 루트 AGENT.md, README.md, ref.md 및 rootref.md, AGENT.md, *.skill.md, *.worker.md, 보관 *.prompt.md, .readOnly.md, .doc.md의 역할과 실제 참조 관계를 확인한다. README.md와 관리자용 문서는 설계 비교 자료로만 취급한다.
+2. 감사 범위에 해당하는 rootref.md(유일한 초기 설정), 루트 및 하위 AGENT.md, README.md, *.skill.md, *.worker.md, 보관 *.prompt.md, .readOnly.md, .doc.md의 역할과 실제 참조 관계를 확인한다. README.md와 관리자용 문서는 설계 비교 자료로만 취급한다.
 3. 감사 범위에 해당하는 검토 항목별로 실제 파일 및 지침을 대조한다. 규칙이 명확하지 않거나 상충하면 그 사실을 보고하고 임의로 새로운 규칙을 적용하지 않는다.
 4. 확인된 근거를 토대로 상태를 분류하고, 문제별 영향 및 최소 변경안을 제시한다.
 5. 감사 결과만 사용자에게 전달한다. 실제 수정은 STORAGE Skill의 별도 작업과 사용자 승인 절차로 분리한다.
@@ -51,13 +51,13 @@
 | 항목 | 검토 기준 |
 |---|---|
 | Naming | .doc.md, .prompt.md(보관 전용), .skill.md, .worker.md(실행용), 예약 파일명, 대소문자 및 기존 접두사 규칙 준수 여부 |
-| Structure | 루트와 하위 디렉터리의 책임, 파일 배치, 필수 지침 및 분류 경로의 일관성 |
-| Responsibility | ref는 초기화, 루트 AGENT는 탐색·위임·공통 게이트, 하위 AGENT는 Skill 라우팅, Skill은 작업·작성 규칙, Worker는 개별 실행, GUARD는 감사에 집중하는지 확인 |
-| Reference | 내부 Markdown 링크, 명시적 파일 경로, Worker 호출 대상 및 변경 전 이름의 잔존 여부 |
+| Structure | rootref.md가 유일한 초기 설정인지, 추가 초기 진입점 없이 디렉터리·Skill을 확장할 수 있는지, 파일 배치·필수 지침·분류 경로가 일관적인지 |
+| Responsibility | rootref만 초기화, 루트 AGENT는 탐색·위임·공통 게이트, 하위 AGENT는 Skill 라우팅, Skill은 작업·작성 규칙, Worker는 개별 실행, GUARD는 감사에 집중하는지 확인 |
+| Reference | 내부 Markdown 링크, 명시적 파일 경로, Worker 호출 대상, 폐기된 초기화 파일·이전 이름의 참조 잔존 여부 |
 | Instruction | 목적·입력·조건·제약·출력의 명확성, 실행 가능성, 독립적 이해 가능성 및 사용자 의도 보존 |
-| Conflict | IDLE/STORAGE/EXECUTION/SEARCH 경계, 이동·조회와 실행 구분, 하위 AGENT 위임 범위와 공통 승인 게이트, 예약 감사 예외 및 지침 간 충돌 |
-| Workflow | 동적 폴더/Skill 메뉴·DIR/REF·경로 검증·지연 위임, 진입점, 조건 분기, 승인 대기, 수정 루프, 승인 이후 DESIGNER 지연 조회 및 완료 조건의 일관성 |
-| Efficiency | 불필요한 참조, 중복·모호한 지침 및 컨텍스트 소비 가능성 |
+| Conflict | IDLE/STORAGE/EXECUTION/SEARCH 경계, 이동·조회와 실행 구분, 별도 초기화·Skill 직접 진입에 의한 공통 게이트 우회 여부, 위임 범위·승인·감사 예외 및 지침 충돌 |
+| Workflow | 단일 Bootstrap → Bridge → Router → 명시적 Skill 선택, MODE/DIR/REF 전환·동적 메뉴·경로 검증·지연 위임, 조건 분기·승인·수정·DESIGNER 지연 조회·완료 조건 |
+| Efficiency | 초기 진입점으로 불필요하게 복귀하거나 상위 지침을 재조회하는지, 중복·모호한 지침 및 컨텍스트 소비 가능성 |
 
 - 명명, 파일 존재, 링크 대상 등 객관적으로 확인 가능한 항목과 품질·효율 등 정성적 판단을 구분한다.
 - 실제 실행 로그 또는 별도 테스트 근거가 없으면 프롬프트의 런타임 준수 여부와 토큰 사용량을 검증했다고 주장하지 않는다.
