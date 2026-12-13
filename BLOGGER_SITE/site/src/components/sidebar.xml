@@ -1,0 +1,7 @@
+<aside class="ms-sidebar" id="ms-sidebar">
+  <a class="ms-brand" href="/"><span aria-hidden="true">▦</span><data:blog.title/></a>
+  <form action="/search" method="get" role="search"><input type="search" name="q" aria-label="솔루션 검색" placeholder="솔루션 검색" required="required"/><button type="submit">검색</button></form>
+  <nav aria-label="탐색"><p>DISCOVER</p><a class="ms-nav" href="/">⌂　발견하기</a><a class="ms-nav" href="/search">▦　전체 솔루션</a><p>CATEGORIES</p>
+    <b:section id="categories" maxwidgets="1" showaddelement="no"><b:widget id="Label1" type="Label" version="2" locked="true" title="카테고리" visible="true"><b:includable id="main"><b:loop values="data:labels" var="label"><a class="ms-nav" expr:href="data:label.url"><data:label.name/><span><data:label.count/></span></a></b:loop></b:includable></b:widget></b:section>
+  </nav>
+</aside>

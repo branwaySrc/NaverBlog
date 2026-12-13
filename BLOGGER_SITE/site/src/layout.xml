@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:b="http://www.google.com/2005/gml/b" xmlns:data="http://www.google.com/2005/gml/data" xmlns:expr="http://www.google.com/2005/gml/expr" b:layoutsVersion="3" b:defaultwidgetversion="2" b:responsive="true" expr:lang="data:blog.locale">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <b:include data="blog" name="all-head-content"/>
+  <title><data:view.title.escaped/></title>
+  <b:skin><![CDATA[
+@@CSS@@
+]]></b:skin>
+</head>
+<body>
+  <a class="ms-skip" href="#ms-main">본문 바로가기</a>
+  @@HEADER@@
+  @@SIDEBAR@@
+  <main class="ms-main" id="ms-main">
+    <b:if cond="data:view.isHomepage">
+      <header class="ms-intro"><span>DISCOVER / SOFTWARE</span><h1>발견하기</h1><p>당신의 작업을 바꾸는 디지털 솔루션.</p></header>
+      <section class="ms-hero"><div><span>CURATED DIRECTORY</span><h2>더 좋은 도구로,<br/>더 나은 일상을.</h2><p>AI, 디자인, 개발부터 업무 생산성까지.</p><a class="ms-button" href="#ms-solutions">솔루션 둘러보기</a></div><div class="ms-art" aria-hidden="true"><i>AI</i><i>✦</i><i>⌘</i><i>↗</i></div></section>
+    </b:if>
+    <b:section id="main" class="main" maxwidgets="1" showaddelement="no">
+      <b:widget id="Blog1" type="Blog" version="2" locked="true" title="솔루션" visible="true">
+        <b:includable id="main" var="this">
+          <b:if cond="data:view.isSingleItem">
+            <b:loop values="data:posts" var="post"><article class="ms-detail"><a href="/">← 발견하기</a><h1><data:post.title/></h1><div class="ms-post"><data:post.body/></div></article></b:loop>
+          <b:else/>
+            <section id="ms-solutions"><h2 class="ms-section-title"><b:if cond="data:view.isHomepage">새로운 솔루션<b:else/><data:view.title/></b:if></h2><div class="ms-grid"><b:loop values="data:posts" var="post"><b:include data="post" name="solutionCard"/></b:loop></div><b:if cond="not data:posts"><p class="ms-empty">아직 등록된 솔루션이 없습니다.</p></b:if></section>
+            <nav class="ms-pagination" aria-label="게시글 페이지"><b:if cond="data:newerPageUrl"><a expr:href="data:newerPageUrl">← 이전</a></b:if><b:if cond="data:olderPageUrl"><a expr:href="data:olderPageUrl">다음 →</a></b:if></nav>
+          </b:if>
+        </b:includable>
+        @@CARD@@
+      </b:widget>
+    </b:section>
+    @@FOOTER@@
+  </main>
+  <script type="text/javascript"><![CDATA[
+@@JS@@
+]]></script>
+</body>
+</html>
