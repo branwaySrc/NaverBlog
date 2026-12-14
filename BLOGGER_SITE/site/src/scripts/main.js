@@ -266,6 +266,14 @@
     }
     copy.appendChild(title);
     while (summary.firstChild) copy.appendChild(summary.firstChild);
+    // Detail 01: preserve the authored developer node and existing title/description.
+    const developer = Array.from(copy.children).find(function (node) { return node.classList.contains('app-developer'); });
+    const description = Array.from(copy.children).find(function (node) { return node.classList.contains('app-description'); });
+    if (developer) {
+      if (description) description.after(developer);
+      else title.after(developer);
+      if (!developer.textContent.trim() && !developer.children.length) developer.hidden = true;
+    }
     profile.appendChild(copy);
     summary.appendChild(profile);
     // Keep existing destination and text; do not create an invented external URL.
@@ -279,7 +287,20 @@
           const actions = document.createElement('div');
           actions.className = 'ms-detail-actions';
           actions.appendChild(visit);
-          copy.appendChild(actions);
+          // Lucide external-link (v0.468.0); only a UI icon, never an app logo.
+          if (!visit.querySelector('svg, img')) {
+            const ns = 'http://www.w3.org/2000/svg';
+            const icon = document.createElementNS(ns, 'svg');
+            Object.entries({viewBox: '0 0 24 24', width: '16', height: '16', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', focusable: 'false', class: 'ms-visit-icon'}).forEach(function (entry) { icon.setAttribute(entry[0], entry[1]); });
+            ['M15 3h6v6', 'M10 14 21 3', 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'].forEach(function (d) {
+              const path = document.createElementNS(ns, 'path'); path.setAttribute('d', d); icon.appendChild(path);
+            });
+            visit.appendChild(icon);
+          }
+          if (!visit.textContent.trim() && !visit.hasAttribute('aria-label') && !visit.hasAttribute('aria-labelledby') && !visit.querySelector('img[alt]')) visit.setAttribute('aria-label', '공식 사이트 방문');
+          if (visit.target === '_blank') visit.relList.add('noopener');
+          profile.appendChild(actions);
+          profile.classList.add('ms-has-actions');
           if (oldParent && oldParent.tagName === 'P' && !oldParent.children.length && !oldParent.textContent.trim()) oldParent.remove();
         }
       } catch (_) { /* Leave the original link intact if it cannot be parsed. */ }

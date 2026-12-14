@@ -928,8 +928,8 @@ body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-copy { min-width:
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-copy > .post-title { font: 700 32px/1.2 var(--font-family); color: var(--text-primary); margin: 0 0 8px; overflow-wrap: anywhere; }
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-copy .app-description { font: 400 14px/1.6 var(--font-family); margin: 0 0 8px; }
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-copy .app-category { margin-inline-end: 8px; }
-body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions .app-visit { font: 500 14px/1.4 var(--font-family); text-decoration: none; overflow-wrap: anywhere; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions { display: flex; align-self: end; justify-self: end; min-width: 0; max-width: 100%; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions .app-visit { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; max-width: 100%; box-sizing: border-box; font: 500 14px/1.4 var(--font-family); text-decoration: none; overflow-wrap: anywhere; }
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .app-detail { margin-top: 24px; }
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .app-detail > section + section { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-border); }
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .app-detail > section > h2:first-child { margin-top: 0; }
@@ -1032,6 +1032,19 @@ body:not(#layout) .ms-catalog #Blog1 .mobile-index-comment a { display: inline-f
   body:not(#layout) .ms-catalog #Blog1 .ms-card-copy { grid-column: 2; }
   body:not(#layout) .ms-catalog #Blog1 .ms-card-link { grid-column: 2; justify-self: end; }
   body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions .app-visit { max-width: 100%; }
+}
+
+/* Detail 01 — product header only. Existing palette, gallery and body remain intact. */
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-profile.ms-has-actions { grid-template-columns: minmax(0,1fr) fit-content(40%); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-profile.ms-has-logo.ms-has-actions { grid-template-columns: 96px minmax(0,1fr) fit-content(40%); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-copy .app-developer { display: block; color: var(--text-secondary); font: 400 12px/1.4 var(--font-family); margin: 0 0 8px; overflow-wrap: anywhere; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-copy .app-developer[hidden] { display: none; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions .ms-visit-icon { width: 16px; height: 16px; flex: 0 0 16px; }
+@media (max-width: 767px) {
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-profile.ms-has-actions { grid-template-columns: minmax(0,1fr); }
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-profile.ms-has-logo.ms-has-actions { grid-template-columns: 64px minmax(0,1fr); }
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions { grid-column: 1 / -1; justify-self: stretch; }
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions .app-visit { width: 100%; min-height: 44px; }
 }
 ]]></b:skin>
 
@@ -2697,6 +2710,14 @@ head.appendChild(script);
     }
     copy.appendChild(title);
     while (summary.firstChild) copy.appendChild(summary.firstChild);
+    // Detail 01: preserve the authored developer node and existing title/description.
+    const developer = Array.from(copy.children).find(function (node) { return node.classList.contains(&#39;app-developer&#39;); });
+    const description = Array.from(copy.children).find(function (node) { return node.classList.contains(&#39;app-description&#39;); });
+    if (developer) {
+      if (description) description.after(developer);
+      else title.after(developer);
+      if (!developer.textContent.trim() &amp;&amp; !developer.children.length) developer.hidden = true;
+    }
     profile.appendChild(copy);
     summary.appendChild(profile);
     // Keep existing destination and text; do not create an invented external URL.
@@ -2710,7 +2731,20 @@ head.appendChild(script);
           const actions = document.createElement(&#39;div&#39;);
           actions.className = &#39;ms-detail-actions&#39;;
           actions.appendChild(visit);
-          copy.appendChild(actions);
+          // Lucide external-link (v0.468.0); only a UI icon, never an app logo.
+          if (!visit.querySelector(&#39;svg, img&#39;)) {
+            const ns = &#39;http://www.w3.org/2000/svg&#39;;
+            const icon = document.createElementNS(ns, &#39;svg&#39;);
+            Object.entries({viewBox: &#39;0 0 24 24&#39;, width: &#39;16&#39;, height: &#39;16&#39;, fill: &#39;none&#39;, stroke: &#39;currentColor&#39;, &#39;stroke-width&#39;: &#39;2&#39;, &#39;stroke-linecap&#39;: &#39;round&#39;, &#39;stroke-linejoin&#39;: &#39;round&#39;, &#39;aria-hidden&#39;: &#39;true&#39;, focusable: &#39;false&#39;, class: &#39;ms-visit-icon&#39;}).forEach(function (entry) { icon.setAttribute(entry[0], entry[1]); });
+            [&#39;M15 3h6v6&#39;, &#39;M10 14 21 3&#39;, &#39;M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6&#39;].forEach(function (d) {
+              const path = document.createElementNS(ns, &#39;path&#39;); path.setAttribute(&#39;d&#39;, d); icon.appendChild(path);
+            });
+            visit.appendChild(icon);
+          }
+          if (!visit.textContent.trim() &amp;&amp; !visit.hasAttribute(&#39;aria-label&#39;) &amp;&amp; !visit.hasAttribute(&#39;aria-labelledby&#39;) &amp;&amp; !visit.querySelector(&#39;img[alt]&#39;)) visit.setAttribute(&#39;aria-label&#39;, &#39;공식 사이트 방문&#39;);
+          if (visit.target === &#39;_blank&#39;) visit.relList.add(&#39;noopener&#39;);
+          profile.appendChild(actions);
+          profile.classList.add(&#39;ms-has-actions&#39;);
           if (oldParent &amp;&amp; oldParent.tagName === &#39;P&#39; &amp;&amp; !oldParent.children.length &amp;&amp; !oldParent.textContent.trim()) oldParent.remove();
         }
       } catch (_) { /* Leave the original link intact if it cannot be parsed. */ }

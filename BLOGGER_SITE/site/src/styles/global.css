@@ -920,8 +920,8 @@ body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-copy { min-width:
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-copy > .post-title { font: 700 32px/1.2 var(--font-family); color: var(--text-primary); margin: 0 0 8px; overflow-wrap: anywhere; }
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-copy .app-description { font: 400 14px/1.6 var(--font-family); margin: 0 0 8px; }
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-copy .app-category { margin-inline-end: 8px; }
-body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions .app-visit { font: 500 14px/1.4 var(--font-family); text-decoration: none; overflow-wrap: anywhere; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions { display: flex; align-self: end; justify-self: end; min-width: 0; max-width: 100%; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions .app-visit { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; max-width: 100%; box-sizing: border-box; font: 500 14px/1.4 var(--font-family); text-decoration: none; overflow-wrap: anywhere; }
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .app-detail { margin-top: 24px; }
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .app-detail > section + section { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-border); }
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .app-detail > section > h2:first-child { margin-top: 0; }
@@ -1024,4 +1024,17 @@ body:not(#layout) .ms-catalog #Blog1 .mobile-index-comment a { display: inline-f
   body:not(#layout) .ms-catalog #Blog1 .ms-card-copy { grid-column: 2; }
   body:not(#layout) .ms-catalog #Blog1 .ms-card-link { grid-column: 2; justify-self: end; }
   body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions .app-visit { max-width: 100%; }
+}
+
+/* Detail 01 — product header only. Existing palette, gallery and body remain intact. */
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-profile.ms-has-actions { grid-template-columns: minmax(0,1fr) fit-content(40%); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-profile.ms-has-logo.ms-has-actions { grid-template-columns: 96px minmax(0,1fr) fit-content(40%); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-copy .app-developer { display: block; color: var(--text-secondary); font: 400 12px/1.4 var(--font-family); margin: 0 0 8px; overflow-wrap: anywhere; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-copy .app-developer[hidden] { display: none; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions .ms-visit-icon { width: 16px; height: 16px; flex: 0 0 16px; }
+@media (max-width: 767px) {
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-profile.ms-has-actions { grid-template-columns: minmax(0,1fr); }
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-profile.ms-has-logo.ms-has-actions { grid-template-columns: 64px minmax(0,1fr); }
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions { grid-column: 1 / -1; justify-self: stretch; }
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions .app-visit { width: 100%; min-height: 44px; }
 }
