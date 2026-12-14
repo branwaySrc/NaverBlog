@@ -1101,3 +1101,53 @@ body:not(#layout) .ms-gallery-error, body:not(#layout) .ms-gallery-caption { mar
   body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-image-button > svg { width: 44px; height: 44px; }
   body:not(#layout) .ms-gallery-panel { padding: 12px; }
 }
+
+/* Detail 04 — readable authored content and native comments; gallery/profile unchanged. */
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-detail {
+  color: var(--text-primary); font: 400 14px/1.6 var(--font-family); overflow-wrap: anywhere;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-detail > section:not([hidden]) > h2 {
+  font: 650 22px/1.3 var(--font-family); color: var(--text-primary); margin: 0 0 16px;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-detail > section:not([hidden]) > h3 {
+  font: 600 16px/1.4 var(--font-family); color: var(--text-primary); margin: 24px 0 8px;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-detail > section > p,
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-detail > p {
+  max-width: 76ch; color: var(--text-primary); margin: 0 0 16px;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-detail > section > :is(ul,ol),
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-features > :is(ul,ol) {
+  margin: 0 0 16px; padding-inline-start: 24px;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-detail > section > :is(ul,ol) > li,
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-features > :is(ul,ol) > li {
+  padding-block: 4px; overflow-wrap: anywhere;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-detail > section > :is(ul,ol) > li::marker { color: var(--text-secondary); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-detail > section > :last-child:not(.app-screenshots) { margin-bottom: 0; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-info.ms-info-ready {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); margin: 0; padding: 0; min-width: 0;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-info-ready > :is(dt,dd) {
+  margin: 0; padding: 12px 0; min-width: 0; border-bottom: 1px solid var(--color-border); overflow-wrap: anywhere;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-info-ready > dt { padding-inline-end: 16px; color: var(--text-secondary); font: 400 14px/1.6 var(--font-family); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-info-ready > dd { text-align: end; color: var(--text-primary); font: 400 14px/1.6 var(--font-family); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-info-ready > :nth-last-child(-n+2) { border-bottom: 0; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-info-ready a { color: var(--color-accent-text); text-decoration: underline; text-underline-offset: 2px; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-additional-info { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-border); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-additional-info > h2 { margin: 0 0 16px; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-outer:has(> .ms-detail-enhanced) > #comments {
+  margin: 32px 0 0; padding: 24px 0 0; border-top: 1px solid var(--color-border); color: var(--text-primary); overflow-wrap: anywhere;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-outer:has(> .ms-detail-enhanced) > #comments h4 { font: 650 22px/1.3 var(--font-family); margin: 0 0 16px; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-outer:has(> .ms-detail-enhanced) > #comments :is(.comment-body,.comment-content) { font: 400 14px/1.6 var(--font-family); color: var(--text-primary); overflow-wrap: anywhere; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-outer:has(> .ms-detail-enhanced) > #comments :is(.comment-timestamp,.datetime) { color: var(--text-secondary); font: 400 12px/1.4 var(--font-family); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-outer:has(> .ms-detail-enhanced) > #comments iframe { max-width: 100%; }
+@media (max-width: 767px) {
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-info-ready > :is(dt,dd) { padding-block: 12px; }
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-info-ready > dt { padding-inline-end: 8px; }
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-info-ready > dd { text-align: start; }
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-additional-info { padding-top: 16px; }
+}

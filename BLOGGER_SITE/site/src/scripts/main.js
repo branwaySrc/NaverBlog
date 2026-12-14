@@ -176,7 +176,7 @@
       return /^(https?:)$/.test(url.protocol) ? url.href : '';
     } catch (_) { return ''; }
   };
-  const excluded = '.app-detail, .app-icon, .app-category, .app-pricing, .app-developer, .app-platform, .app-visit, img, picture, svg, video, audio, iframe, object, embed, script, style, noscript, button, input, [hidden]';
+  const excluded = '.app-detail, .app-icon, .app-category, .app-pricing, .app-developer, .app-platform, .app-language, .app-info, .app-visit, img, picture, svg, video, audio, iframe, object, embed, script, style, noscript, button, input, [hidden]';
   const getText = function (node) {
     if (!node) return '';
     const copy = node.cloneNode(true);
@@ -468,5 +468,61 @@
       img.addEventListener('load',sync);img.addEventListener('error',sync);sync();
       trigger.addEventListener('click',function () {if(!available(img))return;index=i;opener=trigger;render();dialog.showModal();close.focus();});
     });
+  });
+})();
+
+
+// Detail 04: use actual product metadata; keep authored descriptions, lists and comments in place.
+(function () {
+  if (document.body.id === 'layout') return;
+  const clean = function (node) { return node ? node.textContent.replace(/\s+/g, ' ').trim() : ''; };
+  document.querySelectorAll('.ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced').forEach(function (post) {
+    const body = Array.from(post.children).find(function (node) { return node.classList.contains('post-body'); });
+    if (!body) return;
+    const detail = body.querySelector('.app-detail');
+    const copy = body.querySelector('.ms-detail-copy');
+    if (!detail || !copy || detail.querySelector('.ms-info-ready')) return;
+    // An optional authored definition list is authoritative. Unknown structures stay untouched.
+    const manual = Array.from(detail.querySelectorAll('.app-info'));
+    if (manual.length > 1) return;
+    let list = manual[0] || document.createElement('dl');
+    if (list.tagName !== 'DL' || list.hidden) return;
+    const children = Array.from(list.children);
+    if (children.length % 2 || children.some(function (node, i) { return node.tagName !== (i % 2 ? 'DD' : 'DT'); }) || Array.from(list.childNodes).some(function (node) {return node.nodeType === 3 && clean(node);})) return;
+    const seen = new Set(children.filter(function (node) {return node.tagName === 'DT';}).map(clean));
+    const add = function (label, value, link) {
+      if (seen.has(label) || (!value && !link)) return false;
+      const term = document.createElement('dt'); term.textContent = label;
+      const desc = document.createElement('dd');
+      if (link) {
+        const a = document.createElement('a'); a.href = link.href;
+        a.textContent = '공식 사이트 방문';
+        if (link.target === '_blank') { a.target = '_blank'; a.rel = 'noopener'; }
+        desc.appendChild(a);
+      } else { desc.textContent = value; }
+      list.append(term, desc); seen.add(label); return true;
+    };
+    const fact = function (label) {
+      const match = Array.from(body.querySelectorAll('.ms-product-info .ms-product-fact')).find(function (node) { return clean(node.querySelector('dt')) === label; });
+      return match ? clean(match.querySelector('dd')) : '';
+    };
+    const direct = function (name) { return Array.from(copy.children).filter(function (node) {return node.classList.contains(name) && !node.hidden;}); };
+    add('개발사', direct('app-developer').map(clean).filter(Boolean).join(', '));
+    add('카테고리', fact('카테고리'));
+    add('가격 유형', fact('가격 유형'));
+    add('지원 플랫폼', fact('지원 환경'));
+    const language = direct('app-language');
+    // Move plain-text language out of the header only when it is successfully represented below.
+    const plain = language.filter(function (node) {return !node.children.length && clean(node);});
+    if (add('지원 언어', plain.map(clean).join(', '))) plain.forEach(function (node) { node.hidden = true; });
+    const visit = body.querySelector('.ms-detail-actions a.app-visit[href]');
+    if (visit && /^https?:\/\//i.test(visit.getAttribute('href').trim())) add('공식 웹사이트', '', visit);
+    if (!list.children.length) return;
+    list.classList.add('app-info', 'ms-info-ready');
+    if (!manual.length) {
+      const section = document.createElement('section'); section.className = 'ms-additional-info';
+      const title = document.createElement('h2'); title.textContent = '추가 정보';
+      section.append(title, list); detail.appendChild(section);
+    }
   });
 })();

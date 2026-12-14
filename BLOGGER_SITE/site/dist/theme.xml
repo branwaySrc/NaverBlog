@@ -1109,6 +1109,56 @@ body:not(#layout) .ms-gallery-error, body:not(#layout) .ms-gallery-caption { mar
   body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-image-button > svg { width: 44px; height: 44px; }
   body:not(#layout) .ms-gallery-panel { padding: 12px; }
 }
+
+/* Detail 04 — readable authored content and native comments; gallery/profile unchanged. */
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-detail {
+  color: var(--text-primary); font: 400 14px/1.6 var(--font-family); overflow-wrap: anywhere;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-detail > section:not([hidden]) > h2 {
+  font: 650 22px/1.3 var(--font-family); color: var(--text-primary); margin: 0 0 16px;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-detail > section:not([hidden]) > h3 {
+  font: 600 16px/1.4 var(--font-family); color: var(--text-primary); margin: 24px 0 8px;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-detail > section > p,
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-detail > p {
+  max-width: 76ch; color: var(--text-primary); margin: 0 0 16px;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-detail > section > :is(ul,ol),
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-features > :is(ul,ol) {
+  margin: 0 0 16px; padding-inline-start: 24px;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-detail > section > :is(ul,ol) > li,
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-features > :is(ul,ol) > li {
+  padding-block: 4px; overflow-wrap: anywhere;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-detail > section > :is(ul,ol) > li::marker { color: var(--text-secondary); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-detail > section > :last-child:not(.app-screenshots) { margin-bottom: 0; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-info.ms-info-ready {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); margin: 0; padding: 0; min-width: 0;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-info-ready > :is(dt,dd) {
+  margin: 0; padding: 12px 0; min-width: 0; border-bottom: 1px solid var(--color-border); overflow-wrap: anywhere;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-info-ready > dt { padding-inline-end: 16px; color: var(--text-secondary); font: 400 14px/1.6 var(--font-family); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-info-ready > dd { text-align: end; color: var(--text-primary); font: 400 14px/1.6 var(--font-family); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-info-ready > :nth-last-child(-n+2) { border-bottom: 0; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-info-ready a { color: var(--color-accent-text); text-decoration: underline; text-underline-offset: 2px; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-additional-info { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-border); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-additional-info > h2 { margin: 0 0 16px; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-outer:has(> .ms-detail-enhanced) > #comments {
+  margin: 32px 0 0; padding: 24px 0 0; border-top: 1px solid var(--color-border); color: var(--text-primary); overflow-wrap: anywhere;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-outer:has(> .ms-detail-enhanced) > #comments h4 { font: 650 22px/1.3 var(--font-family); margin: 0 0 16px; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-outer:has(> .ms-detail-enhanced) > #comments :is(.comment-body,.comment-content) { font: 400 14px/1.6 var(--font-family); color: var(--text-primary); overflow-wrap: anywhere; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-outer:has(> .ms-detail-enhanced) > #comments :is(.comment-timestamp,.datetime) { color: var(--text-secondary); font: 400 12px/1.4 var(--font-family); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-outer:has(> .ms-detail-enhanced) > #comments iframe { max-width: 100%; }
+@media (max-width: 767px) {
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-info-ready > :is(dt,dd) { padding-block: 12px; }
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-info-ready > dt { padding-inline-end: 8px; }
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-info-ready > dd { text-align: start; }
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-additional-info { padding-top: 16px; }
+}
 ]]></b:skin>
 
     <b:template-skin>
@@ -2683,7 +2733,7 @@ head.appendChild(script);
       return /^(https?:)$/.test(url.protocol) ? url.href : &#39;&#39;;
     } catch (_) { return &#39;&#39;; }
   };
-  const excluded = &#39;.app-detail, .app-icon, .app-category, .app-pricing, .app-developer, .app-platform, .app-visit, img, picture, svg, video, audio, iframe, object, embed, script, style, noscript, button, input, [hidden]&#39;;
+  const excluded = &#39;.app-detail, .app-icon, .app-category, .app-pricing, .app-developer, .app-platform, .app-language, .app-info, .app-visit, img, picture, svg, video, audio, iframe, object, embed, script, style, noscript, button, input, [hidden]&#39;;
   const getText = function (node) {
     if (!node) return &#39;&#39;;
     const copy = node.cloneNode(true);
@@ -2975,6 +3025,62 @@ head.appendChild(script);
       img.addEventListener(&#39;load&#39;,sync);img.addEventListener(&#39;error&#39;,sync);sync();
       trigger.addEventListener(&#39;click&#39;,function () {if(!available(img))return;index=i;opener=trigger;render();dialog.showModal();close.focus();});
     });
+  });
+})();
+
+
+// Detail 04: use actual product metadata; keep authored descriptions, lists and comments in place.
+(function () {
+  if (document.body.id === &#39;layout&#39;) return;
+  const clean = function (node) { return node ? node.textContent.replace(/\s+/g, &#39; &#39;).trim() : &#39;&#39;; };
+  document.querySelectorAll(&#39;.ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced&#39;).forEach(function (post) {
+    const body = Array.from(post.children).find(function (node) { return node.classList.contains(&#39;post-body&#39;); });
+    if (!body) return;
+    const detail = body.querySelector(&#39;.app-detail&#39;);
+    const copy = body.querySelector(&#39;.ms-detail-copy&#39;);
+    if (!detail || !copy || detail.querySelector(&#39;.ms-info-ready&#39;)) return;
+    // An optional authored definition list is authoritative. Unknown structures stay untouched.
+    const manual = Array.from(detail.querySelectorAll(&#39;.app-info&#39;));
+    if (manual.length &gt; 1) return;
+    let list = manual[0] || document.createElement(&#39;dl&#39;);
+    if (list.tagName !== &#39;DL&#39; || list.hidden) return;
+    const children = Array.from(list.children);
+    if (children.length % 2 || children.some(function (node, i) { return node.tagName !== (i % 2 ? &#39;DD&#39; : &#39;DT&#39;); }) || Array.from(list.childNodes).some(function (node) {return node.nodeType === 3 &amp;&amp; clean(node);})) return;
+    const seen = new Set(children.filter(function (node) {return node.tagName === &#39;DT&#39;;}).map(clean));
+    const add = function (label, value, link) {
+      if (seen.has(label) || (!value &amp;&amp; !link)) return false;
+      const term = document.createElement(&#39;dt&#39;); term.textContent = label;
+      const desc = document.createElement(&#39;dd&#39;);
+      if (link) {
+        const a = document.createElement(&#39;a&#39;); a.href = link.href;
+        a.textContent = &#39;공식 사이트 방문&#39;;
+        if (link.target === &#39;_blank&#39;) { a.target = &#39;_blank&#39;; a.rel = &#39;noopener&#39;; }
+        desc.appendChild(a);
+      } else { desc.textContent = value; }
+      list.append(term, desc); seen.add(label); return true;
+    };
+    const fact = function (label) {
+      const match = Array.from(body.querySelectorAll(&#39;.ms-product-info .ms-product-fact&#39;)).find(function (node) { return clean(node.querySelector(&#39;dt&#39;)) === label; });
+      return match ? clean(match.querySelector(&#39;dd&#39;)) : &#39;&#39;;
+    };
+    const direct = function (name) { return Array.from(copy.children).filter(function (node) {return node.classList.contains(name) &amp;&amp; !node.hidden;}); };
+    add(&#39;개발사&#39;, direct(&#39;app-developer&#39;).map(clean).filter(Boolean).join(&#39;, &#39;));
+    add(&#39;카테고리&#39;, fact(&#39;카테고리&#39;));
+    add(&#39;가격 유형&#39;, fact(&#39;가격 유형&#39;));
+    add(&#39;지원 플랫폼&#39;, fact(&#39;지원 환경&#39;));
+    const language = direct(&#39;app-language&#39;);
+    // Move plain-text language out of the header only when it is successfully represented below.
+    const plain = language.filter(function (node) {return !node.children.length &amp;&amp; clean(node);});
+    if (add(&#39;지원 언어&#39;, plain.map(clean).join(&#39;, &#39;))) plain.forEach(function (node) { node.hidden = true; });
+    const visit = body.querySelector(&#39;.ms-detail-actions a.app-visit[href]&#39;);
+    if (visit &amp;&amp; /^https?:\/\//i.test(visit.getAttribute(&#39;href&#39;).trim())) add(&#39;공식 웹사이트&#39;, &#39;&#39;, visit);
+    if (!list.children.length) return;
+    list.classList.add(&#39;app-info&#39;, &#39;ms-info-ready&#39;);
+    if (!manual.length) {
+      const section = document.createElement(&#39;section&#39;); section.className = &#39;ms-additional-info&#39;;
+      const title = document.createElement(&#39;h2&#39;); title.textContent = &#39;추가 정보&#39;;
+      section.append(title, list); detail.appendChild(section);
+    }
   });
 })();
 </script>
