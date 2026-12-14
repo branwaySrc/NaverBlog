@@ -19,11 +19,11 @@
             <a class='ms-brand' expr:href='data:blog.homepageUrl'><span aria-hidden='true' class='ms-brand-mark'>M</span><data:blog.title/></a>
             <form action='/search' class='ms-search' method='get' role='search'>
               <input aria-label='솔루션 검색' name='q' placeholder='솔루션 검색' required='required' type='search'/>
-              <button aria-label='검색' type='submit'><svg aria-hidden='true' fill='none' height='18' stroke='currentColor' stroke-width='1.8' viewBox='0 0 24 24' width='18' xmlns='http://www.w3.org/2000/svg'><circle cx='10.5' cy='10.5' r='6.5'/><path d='M16 16l5 5'/></svg></button>
+              <button aria-label='검색' type='submit'><svg aria-hidden="true" focusable="false" class="ms-ui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
             </form>
             <p class='ms-nav-heading'>WORKSPACE</p>
-            <a class='ms-nav-link' expr:href='data:blog.homepageUrl'>발견하기</a>
-            <a class='ms-nav-link' href='/search'>전체 솔루션</a>
+            <a class='ms-nav-link ms-nav-discover' expr:href='data:blog.homepageUrl'>발견하기</a>
+            <a class='ms-nav-link ms-nav-all' href='/search'>전체 솔루션</a>
             <p class='ms-nav-heading'>CATEGORIES</p>
           </nav>
           <macro:include id='main-column-right-sections' name='sections'>
