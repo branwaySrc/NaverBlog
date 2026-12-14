@@ -751,10 +751,6 @@ body:not(#layout) .ms-shell #ms-sidebar #Label1 > h2 { font: 600 14px/1.4 var(--
 body:not(#layout) .ms-shell #Label1 ul { padding: 0; margin: 0; list-style: none; }
 body:not(#layout) .ms-shell #Label1 li { margin: 0; }
 .ms-mobile-bar, .ms-close-menu { display: none; }
-.ms-intro { padding: 24px; margin-bottom: 32px; border: 1px solid var(--color-border); border-top: 2px solid var(--color-accent); background: var(--color-sidebar); border-radius: var(--radius-card); }
-.ms-intro .ms-nav-heading { margin: 0 0 12px; color: var(--color-accent-text); }
-.ms-intro h2 { font: 700 28px/1.2 var(--font-family); margin: 0 0 12px; }
-.ms-intro p { color: var(--text-secondary); }
 .ms-primary, .ms-card-link { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 8px 12px; border-radius: var(--radius-button); text-decoration: none; transition: background 150ms ease-out; }
 .ms-primary:link, .ms-primary:visited { background: var(--color-accent); color: var(--color-accent-foreground); }
 .ms-primary:hover { background: var(--color-accent-hover); text-decoration: none; }
@@ -863,7 +859,6 @@ body:not(#layout) .ms-shell #Label1 li > a::before, body:not(#layout) .ms-shell 
 .ms-menu-toggle::before { --ms-ui-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cline%20x1%3D%224%22%20x2%3D%2220%22%20y1%3D%2212%22%20y2%3D%2212%22%2F%3E%3Cline%20x1%3D%224%22%20x2%3D%2220%22%20y1%3D%226%22%20y2%3D%226%22%2F%3E%3Cline%20x1%3D%224%22%20x2%3D%2220%22%20y1%3D%2218%22%20y2%3D%2218%22%2F%3E%3C%2Fsvg%3E"); }
 .ms-menu-toggle[aria-expanded='true']::before, .ms-close-menu::before { --ms-ui-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%206%206%2018%22%2F%3E%3Cpath%20d%3D%22m6%206%2012%2012%22%2F%3E%3C%2Fsvg%3E"); }
 
-.ms-intro { padding: 0 0 24px; border: 0; border-bottom: 1px solid var(--color-border); border-radius: 0; background: transparent; }
 .ms-list-heading { margin-bottom: 16px; }
 body:not(#layout) .ms-catalog #Blog1 .blog-posts { column-gap: 24px; row-gap: 0; }
 body:not(#layout) .ms-catalog #Blog1 .ms-card {
@@ -877,6 +872,34 @@ body:not(#layout) .ms-catalog .mobile-post-outer { border: 0; border-bottom: 1px
 @media (max-width: 1023px) {
   .ms-nav-ready .ms-menu-toggle, .ms-nav-ready .ms-close-menu { display: inline-flex; align-items: center; gap: 8px; }
   body:not(#layout) .ms-shell #ms-sidebar .ms-search button { min-height: 44px; }
+}
+
+/* Phase 03 — homepage presentation only. Native Blogger widgets remain intact. */
+body:not(#layout) .ms-home .header-outer { display: none; }
+body:not(#layout) .ms-home .ms-discover-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 0 16px; margin: 0 0 24px; border-bottom: 1px solid var(--color-border); }
+body:not(#layout) .ms-home .ms-discover-header h1 { margin: 0; font: 700 32px/1.2 var(--font-family); color: var(--text-primary); }
+body:not(#layout) .ms-home .ms-discover-all { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; flex-shrink: 0; color: var(--color-accent-text); font: 500 14px/1.4 var(--font-family); text-decoration: none; }
+body:not(#layout) .ms-home .ms-discover-all:hover { text-decoration: underline; }
+body:not(#layout) .ms-home #main { gap: 32px; }
+body:not(#layout) .ms-home #main > .widget { margin: 0 !important; min-width: 0; }
+body:not(#layout) .ms-home #FeaturedPost1:not(:has(.post-summary > h3, .post-summary > p, .post-summary > img)) { display: none; }
+body:not(#layout) .ms-home #FeaturedPost1 { padding: 0 0 24px; border-bottom: 1px solid var(--color-border); }
+body:not(#layout) .ms-home #FeaturedPost1 > h2.title { margin: 0 0 16px; font: 650 22px/1.3 var(--font-family); }
+body:not(#layout) .ms-home #FeaturedPost1 .post-summary { display: grid; grid-template-columns: minmax(0,1fr); gap: 4px 16px; padding: 0; background: transparent; border: 0; align-items: start; align-content: start; }
+body:not(#layout) .ms-home #FeaturedPost1 .post-summary:has(> img) { grid-template-columns: 64px minmax(0,1fr); }
+body:not(#layout) .ms-home #FeaturedPost1 .post-summary > img { grid-column: 1; grid-row: 1 / span 2; width: 64px; height: 64px; max-width: 100%; object-fit: contain; border-radius: var(--radius-icon); background: var(--color-surface); padding: 0; border: 0; box-shadow: none; }
+body:not(#layout) .ms-home #FeaturedPost1 .post-summary > h3, body:not(#layout) .ms-home #FeaturedPost1 .post-summary > p { grid-column: 1; margin: 0; min-width: 0; overflow-wrap: anywhere; }
+body:not(#layout) .ms-home #FeaturedPost1 .post-summary:has(> img) > h3, body:not(#layout) .ms-home #FeaturedPost1 .post-summary:has(> img) > p { grid-column: 2; }
+body:not(#layout) .ms-home #FeaturedPost1 .post-summary > h3 { font: 650 22px/1.3 var(--font-family); }
+body:not(#layout) .ms-home #FeaturedPost1 .post-summary > h3 a { color: var(--text-primary); }
+body:not(#layout) .ms-home #FeaturedPost1 .post-summary > h3 a:hover { color: var(--color-accent-text); }
+body:not(#layout) .ms-home #FeaturedPost1 .post-summary > p { color: var(--text-secondary); font: 400 14px/1.6 var(--font-family); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+body:not(#layout) .ms-home #Blog1 .ms-list-heading { margin: 0 0 12px; }
+/* The homepage is already the home destination. Keep actual page-navigation links. */
+body:not(#layout) .ms-home #Blog1 .blog-pager .home-link, body:not(#layout) .ms-home #Blog1 .feed-links { display: none; }
+body:not(#layout) .ms-home #Blog1 .blog-pager:not(:has(.blog-pager-newer-link, .blog-pager-older-link, .blog-mobile-link a)) { display: none; }
+@media (max-width: 1023px) {
+  body:not(#layout) .ms-home .ms-discover-all { min-height: 44px; }
 }
 ]]></b:skin>
 
@@ -1026,7 +1049,7 @@ head.appendChild(script);
     </div>
   </div>
 
-  <div expr:class='&quot;content ms-shell&quot; + (data:blog.pageType in {&quot;index&quot;,&quot;archive&quot;} ? &quot; ms-catalog&quot; : &quot;&quot;)'>
+  <div expr:class='&quot;content ms-shell&quot; + (data:blog.pageType in {&quot;index&quot;,&quot;archive&quot;} ? &quot; ms-catalog&quot; : &quot;&quot;) + (data:blog.url == data:blog.homepageUrl ? &quot; ms-home&quot; : &quot;&quot;)'>
   <div class='content-fauxcolumns'>
     <div class='fauxcolumn-outer content-fauxcolumn-outer'>
     <div class='cap-top'>
@@ -1253,7 +1276,10 @@ head.appendChild(script);
         <div class='column-center-outer'>
         <div class='column-center-inner'>
           <b:if cond='data:blog.url == data:blog.homepageUrl'>
-            <div class='ms-intro'><p class='ms-nav-heading'>DIRECTORY / DISCOVER</p><h2>Find your next tool.</h2><p>일과 일상을 더 편리하게 만드는 디지털 솔루션.</p><a class='ms-primary' href='#Blog1'>솔루션 둘러보기</a></div>
+            <div class='ms-discover-header'>
+              <h1>발견하기</h1>
+              <a aria-label='전체 솔루션 보기' class='ms-discover-all' href='/search'>모두 보기 <svg aria-hidden='true' focusable='false' class='ms-ui-icon' xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h14'/><path d='m12 5 7 7-7 7'/></svg></a>
+            </div>
           </b:if>
           <b:section class='main' id='main' name='Main' showaddelement='no'>
             <b:widget id='FeaturedPost1' locked='false' title='최근 추천 솔루션' type='FeaturedPost'>

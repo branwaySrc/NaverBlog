@@ -47,7 +47,7 @@
     </div>
   </div>
 
-  <div expr:class='&quot;content ms-shell&quot; + (data:blog.pageType in {&quot;index&quot;,&quot;archive&quot;} ? &quot; ms-catalog&quot; : &quot;&quot;)'>
+  <div expr:class='&quot;content ms-shell&quot; + (data:blog.pageType in {&quot;index&quot;,&quot;archive&quot;} ? &quot; ms-catalog&quot; : &quot;&quot;) + (data:blog.url == data:blog.homepageUrl ? &quot; ms-home&quot; : &quot;&quot;)'>
   <div class='content-fauxcolumns'>
     <div class='fauxcolumn-outer content-fauxcolumn-outer'>
     <div class='cap-top'>
@@ -166,7 +166,10 @@
         <div class='column-center-outer'>
         <div class='column-center-inner'>
           <b:if cond='data:blog.url == data:blog.homepageUrl'>
-            <div class='ms-intro'><p class='ms-nav-heading'>DIRECTORY / DISCOVER</p><h2>Find your next tool.</h2><p>일과 일상을 더 편리하게 만드는 디지털 솔루션.</p><a class='ms-primary' href='#Blog1'>솔루션 둘러보기</a></div>
+            <div class='ms-discover-header'>
+              <h1>발견하기</h1>
+              <a aria-label='전체 솔루션 보기' class='ms-discover-all' href='/search'>모두 보기 <svg aria-hidden='true' focusable='false' class='ms-ui-icon' xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h14'/><path d='m12 5 7 7-7 7'/></svg></a>
+            </div>
           </b:if>
           <b:section class='main' id='main' name='Main' showaddelement='no'>
             @@FEATURED@@
