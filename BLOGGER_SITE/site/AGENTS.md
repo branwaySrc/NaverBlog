@@ -11,14 +11,14 @@
 - 컴포넌트 단위의 독립적인 구조를 유지한다.
 - `dist/theme.xml`을 직접 수정하지 않는다.
 
-## Blogger Native Engine
-- 사용자 제공 정상 Contempo 테마의 위젯 구조를 참조한다. 엔진은 src/engine/, 표현은 src/components/ 및 src/styles/로 분리한다.
-- page_body의 Blog1/FeaturedPost1, sidebar_bottom의 Label1과 기본 렌더링 상속(super.main, snippetedPosts)을 유지한다.
-- 홈페이지 추천 글의 중복 제외는 기본 테마와 동일한 방식으로 유지하고 검색·상세에서는 일반 게시글을 누락시키지 않는다.
-- 대표 이미지와 요약은 responsiveImage 및 postSnippet, 상세는 기본 postTitle/postBody 등 네이티브 includable을 재사용한다.
-- 엔진 변경은 별도 승인 대상으로 두며 일반 디자인 작업에서 엔진을 임의 대체하지 않는다.
-- XML/JS/빌드 정적 검증과 실제 Blogger 게시글 렌더링을 구분한다. 게시글 1개·복수, 상세·검색·라벨 및 모바일 동작을 실제 Blogger에서 확인하기 전 데이터 연동 완료로 처리하지 않는다.
-- 실제 배포는 기존에 성공한 HTML 편집기의 전체 코드 붙여넣기를 우선하며 복원 업로드 호환성은 별도 확인한다.
+## Blogger Native Engine — Simple Baseline
+- 사용자 제공 Blogger Simple 원본(2026-12-14, b:version='2')을 기준으로 한다. 최초 모듈화 빌드는 원본과 바이트 단위로 일치한다.
+- src/engine/의 Blog1, FeaturedPost1, Label1, macro:includable 및 section-contents와 기존 모바일·댓글·페이지 이동·데이터 바인딩을 보존한다.
+- Blogger Simple의 기존 b:version, 위젯 ID, 조건식, macro/mexpr 및 XML 이스케이프를 임의로 변경하거나 Contempo 렌더러를 섞지 않는다.
+- 네이티브 엔진과 결합된 스크립트는 해당 엔진에 유지한다. 독립 스크립트만 src/scripts/에 분리한다.
+- 엔진 변경은 별도 승인을 받는다. 디자인 수정은 한 번에 한 영역씩 적용하고 각 단계에서 실제 Blogger 게시글 표시, 상세, 검색·라벨, 모바일 동작을 검증한 뒤 다음 단계로 진행한다.
+- XML/JS/빌드 정적 검증과 실제 Blogger 렌더링을 구분한다. 원본의 macro/mexpr 네임스페이스가 일반 XML 검사기에서 선언되지 않은 경우 검사용 사본에서만 선언을 추가하며 배포 파일은 임의 변경하지 않는다.
+- Blogger HTML 편집기에서 전체 XML 붙여넣기를 우선한다. 복원 업로드 호환성은 별도 확인한다.
 
 ## Design System
 - UI·UX·스타일 작업 전 [STYLE_GUIDE.md](./STYLE_GUIDE.md)를 조회하고 정의된 규격을 준수한다.

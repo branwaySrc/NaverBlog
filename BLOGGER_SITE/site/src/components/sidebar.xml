@@ -1,7 +1,25 @@
-<aside class="ms-sidebar" id="ms-sidebar">
-  <a class="ms-brand" href="/"><span class="ms-brand-mark" aria-hidden="true">M</span><data:blog.title/></a>
-  <form action="/search" method="get" role="search"><input type="search" name="q" aria-label="솔루션 검색" placeholder="솔루션 검색" required="required"/><button type="submit" aria-label="검색"><span class="ms-search-icon" aria-hidden="true"></span></button></form>
-  <nav aria-label="탐색"><p class="ms-meta">WORKSPACE</p><a class="ms-nav" href="/">발견하기</a><a class="ms-nav" href="/search">전체 솔루션</a><p class="ms-meta">CATEGORIES</p>
-    <b:section id="sidebar_bottom" name="Sidebar (Bottom)" preferred="yes" showaddelement="false">@@LABELS@@</b:section>
-  </nav>
-</aside>
+<div class='column-left-outer'>
+        <div class='column-left-inner'>
+          <aside>
+          <macro:include id='main-column-left-sections' name='sections'>
+            <macro:param default='0' name='num'/>
+            <macro:param default='sidebar-left' name='idPrefix'/>
+            <macro:param default='sidebar' name='class'/>
+            <macro:param default='true' name='includeBottom'/>
+          </macro:include>
+          </aside>
+        </div>
+        </div>
+
+        <div class='column-right-outer'>
+        <div class='column-right-inner'>
+          <aside>
+          <macro:include id='main-column-right-sections' name='sections'>
+            <macro:param default='2' name='num'/>
+            <macro:param default='sidebar-right' name='idPrefix'/>
+            <macro:param default='sidebar' name='class'/>
+            <macro:param default='true' name='includeBottom'/>
+          </macro:include>
+          </aside>
+        </div>
+        </div>

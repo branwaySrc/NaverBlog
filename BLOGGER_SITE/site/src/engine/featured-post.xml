@@ -1,15 +1,38 @@
-<b:widget cond="data:view.isHomepage" id="FeaturedPost1" locked="true" title="최근 추천 솔루션" type="FeaturedPost" visible="true">
-  <b:widget-settings>
-    <b:widget-setting name="showSnippet">true</b:widget-setting>
-    <b:widget-setting name="showPostTitle">true</b:widget-setting>
-    <b:widget-setting name="showFirstImage">true</b:widget-setting>
-    <b:widget-setting name="useMostRecentPost">true</b:widget-setting>
-  </b:widget-settings>
-  <b:includable id="main" var="this">
-    <b:include name="widget-title"/>
-    <div class="widget-content"><b:include name="snippetedPosts"/></div>
-  </b:includable>
-  <b:includable id="snippetedPostContent">
-    <b:include data="post" name="msSolutionCard"/>
-  </b:includable>
-</b:widget>
+<b:widget id='FeaturedPost1' locked='false' title='최근 추천 솔루션' type='FeaturedPost'>
+              <b:widget-settings>
+                <b:widget-setting name='showSnippet'>true</b:widget-setting>
+                <b:widget-setting name='showPostTitle'>true</b:widget-setting>
+                <b:widget-setting name='showFirstImage'>true</b:widget-setting>
+                <b:widget-setting name='useMostRecentPost'>true</b:widget-setting>
+              </b:widget-settings>
+              <b:includable id='main'>
+  <!-- Only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <b:include name='content'/>
+
+  <b:include name='quickedit'/>
+</b:includable>
+              <b:includable id='content'>
+  <div class='post-summary'>
+    <b:if cond='data:showPostTitle and data:postTitle != &quot;&quot;'>
+      <h3><a expr:href='data:postUrl'><data:postTitle/></a></h3>
+    </b:if>
+    <b:if cond='data:showSnippet and data:postSummary != &quot;&quot;'>
+      <p>
+        <data:postSummary/>
+      </p>
+    </b:if>
+    <b:if cond='data:showFirstImage and data:postFirstImage != &quot;&quot;'>
+      <img class='image' expr:src='data:postFirstImage'/>
+    </b:if>
+  </div>
+
+  <style type='text/css'>
+    .image {
+      width: 100%;
+    }
+  </style>
+</b:includable>
+            </b:widget>
