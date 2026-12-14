@@ -176,7 +176,7 @@
       return /^(https?:)$/.test(url.protocol) ? url.href : '';
     } catch (_) { return ''; }
   };
-  const excluded = '.app-detail, .app-icon, .app-category, .app-pricing, .app-visit, img, picture, svg, video, audio, iframe, object, embed, script, style, noscript, button, input, [hidden]';
+  const excluded = '.app-detail, .app-icon, .app-category, .app-pricing, .app-developer, .app-platform, .app-visit, img, picture, svg, video, audio, iframe, object, embed, script, style, noscript, button, input, [hidden]';
   const getText = function (node) {
     if (!node) return '';
     const copy = node.cloneNode(true);
@@ -305,6 +305,32 @@
         }
       } catch (_) { /* Leave the original link intact if it cannot be parsed. */ }
     }
+    // Detail 02: present only authored product facts; retain native footer labels.
+    const info = document.createElement('dl');
+    info.className = 'ms-product-info';
+    info.setAttribute('aria-label', '제품 정보');
+    const addFact = function (className, label, fallback) {
+      const nodes = Array.from(copy.children).filter(function (node) { return node.classList.contains(className) && !node.hidden; });
+      const values = nodes.filter(function (node) { return node.textContent.trim(); });
+      nodes.filter(function (node) { return !node.textContent.trim() && !node.children.length; }).forEach(function (node) { node.hidden = true; });
+      if (!values.length && !fallback) return;
+      const item = document.createElement('div'); item.className = 'ms-product-fact';
+      const term = document.createElement('dt'); term.textContent = label;
+      const value = document.createElement('dd');
+      if (values.length) {
+        values.forEach(function (node, index) {
+          if (index) value.appendChild(document.createTextNode(', '));
+          value.appendChild(node);
+        });
+      } else { value.textContent = fallback; }
+      item.appendChild(term); item.appendChild(value); info.appendChild(item);
+    };
+    const footer = Array.from(post.children).find(function (node) { return node.classList.contains('post-footer'); });
+    const labels = footer ? Array.from(footer.querySelectorAll('.post-labels a[rel="tag"]')).map(function (node) { return node.textContent.trim(); }).filter(Boolean) : [];
+    addFact('app-pricing', '가격 유형', '');
+    addFact('app-category', '카테고리', Array.from(new Set(labels)).join(', '));
+    addFact('app-platform', '지원 환경', '');
+    if (info.children.length) profile.after(info);
     const back = document.createElement('a');
     back.className = 'ms-detail-back';
     back.href = '/search';

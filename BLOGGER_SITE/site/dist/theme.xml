@@ -1046,6 +1046,24 @@ body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions .ms-visit
   body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions { grid-column: 1 / -1; justify-self: stretch; }
   body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions .app-visit { width: 100%; min-height: 44px; }
 }
+
+/* Detail 02 — compact, data-driven product information strip. */
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-product-info {
+  display: flex; align-items: stretch; min-width: 0; margin: 24px 0 0;
+  padding: 16px 0 0; border-top: 1px solid var(--color-border);
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-product-fact {
+  flex: 1 1 0; min-width: 0; padding: 4px 16px; text-align: center; overflow-wrap: anywhere;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-product-fact + .ms-product-fact { border-inline-start: 1px solid var(--color-border); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-product-fact dt { margin: 0 0 8px; color: var(--text-secondary); font: 400 12px/1.4 var(--font-family); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-product-fact dd { margin: 0; color: var(--text-primary); font: 600 16px/1.4 var(--font-family); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-product-fact dd > :is(.app-pricing,.app-category,.app-platform) { margin: 0; padding: 0; font: inherit; color: inherit; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-copy > :is(.app-pricing,.app-category,.app-platform)[hidden] { display: none; }
+@media (max-width: 767px) {
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-product-fact { padding: 4px 8px; }
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-product-fact dd { font-size: 14px; }
+}
 ]]></b:skin>
 
     <b:template-skin>
@@ -2620,7 +2638,7 @@ head.appendChild(script);
       return /^(https?:)$/.test(url.protocol) ? url.href : &#39;&#39;;
     } catch (_) { return &#39;&#39;; }
   };
-  const excluded = &#39;.app-detail, .app-icon, .app-category, .app-pricing, .app-visit, img, picture, svg, video, audio, iframe, object, embed, script, style, noscript, button, input, [hidden]&#39;;
+  const excluded = &#39;.app-detail, .app-icon, .app-category, .app-pricing, .app-developer, .app-platform, .app-visit, img, picture, svg, video, audio, iframe, object, embed, script, style, noscript, button, input, [hidden]&#39;;
   const getText = function (node) {
     if (!node) return &#39;&#39;;
     const copy = node.cloneNode(true);
@@ -2749,6 +2767,32 @@ head.appendChild(script);
         }
       } catch (_) { /* Leave the original link intact if it cannot be parsed. */ }
     }
+    // Detail 02: present only authored product facts; retain native footer labels.
+    const info = document.createElement(&#39;dl&#39;);
+    info.className = &#39;ms-product-info&#39;;
+    info.setAttribute(&#39;aria-label&#39;, &#39;제품 정보&#39;);
+    const addFact = function (className, label, fallback) {
+      const nodes = Array.from(copy.children).filter(function (node) { return node.classList.contains(className) &amp;&amp; !node.hidden; });
+      const values = nodes.filter(function (node) { return node.textContent.trim(); });
+      nodes.filter(function (node) { return !node.textContent.trim() &amp;&amp; !node.children.length; }).forEach(function (node) { node.hidden = true; });
+      if (!values.length &amp;&amp; !fallback) return;
+      const item = document.createElement(&#39;div&#39;); item.className = &#39;ms-product-fact&#39;;
+      const term = document.createElement(&#39;dt&#39;); term.textContent = label;
+      const value = document.createElement(&#39;dd&#39;);
+      if (values.length) {
+        values.forEach(function (node, index) {
+          if (index) value.appendChild(document.createTextNode(&#39;, &#39;));
+          value.appendChild(node);
+        });
+      } else { value.textContent = fallback; }
+      item.appendChild(term); item.appendChild(value); info.appendChild(item);
+    };
+    const footer = Array.from(post.children).find(function (node) { return node.classList.contains(&#39;post-footer&#39;); });
+    const labels = footer ? Array.from(footer.querySelectorAll(&#39;.post-labels a[rel="tag"]&#39;)).map(function (node) { return node.textContent.trim(); }).filter(Boolean) : [];
+    addFact(&#39;app-pricing&#39;, &#39;가격 유형&#39;, &#39;&#39;);
+    addFact(&#39;app-category&#39;, &#39;카테고리&#39;, Array.from(new Set(labels)).join(&#39;, &#39;));
+    addFact(&#39;app-platform&#39;, &#39;지원 환경&#39;, &#39;&#39;);
+    if (info.children.length) profile.after(info);
     const back = document.createElement(&#39;a&#39;);
     back.className = &#39;ms-detail-back&#39;;
     back.href = &#39;/search&#39;;
