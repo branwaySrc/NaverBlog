@@ -331,11 +331,6 @@
     addFact('app-category', '카테고리', Array.from(new Set(labels)).join(', '));
     addFact('app-platform', '지원 환경', '');
     if (info.children.length) profile.after(info);
-    const back = document.createElement('a');
-    back.className = 'ms-detail-back';
-    back.href = '/search';
-    back.textContent = '← 전체 솔루션';
-    post.insertBefore(back, post.firstChild);
     post.classList.add('ms-detail-enhanced');
   });
 })();
@@ -538,10 +533,13 @@
     const heading = Array.from(comments.children).find(function (node) { return node.tagName === 'H4'; });
     if (!heading || comments.classList.contains('ms-comments-refined')) return;
     comments.classList.add('ms-comments-refined');
-    const label = heading.textContent.trim().replace(/\s+/g, ' ');
-    if (!heading.children.length && /^(?:댓글\s*(?:없음|0\s*개)|0\s*개의?\s*댓글|no comments|0 comments)\s*[:：]?$/i.test(label)) {
-      heading.textContent = '생각 공유하기';
-    }
+    // Keep the native comment section title independent of the comment count.
+    // Blogger may refresh the count text after posting; preserve the heading node.
+    const syncHeading = function () {
+      if (!heading.children.length && heading.textContent !== '생각 공유하기') heading.textContent = '생각 공유하기';
+    };
+    syncHeading();
+    if (typeof MutationObserver === 'function') new MutationObserver(syncHeading).observe(heading, {childList: true, characterData: true, subtree: true});
     const form = comments.querySelector('.comment-form');
     if (form && form.querySelector('#comment-editor')) {
       const intro = document.createElement('p');

@@ -916,8 +916,6 @@ body:not(#layout) .ms-shell:not(.ms-catalog):has(#Blog1 .ms-detail-enhanced) .he
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced { max-width: 960px; margin-inline: auto; }
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced > .post-header:empty,
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced > .post-header:has(> .post-header-line-1:only-child:empty) { margin: 0; }
-body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-back:link,
-body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-back:visited { display: inline-flex; align-items: center; min-height: 36px; margin-bottom: 16px; color: var(--color-accent-text); font: 500 14px/1.4 var(--font-family); }
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-profile { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; align-items: start; }
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-profile.ms-has-logo { grid-template-columns: 96px minmax(0,1fr); }
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-logo { display: grid; place-items: center; width: 96px; height: 96px; border-radius: var(--radius-icon); background: var(--color-surface); overflow: hidden; }
@@ -944,7 +942,6 @@ body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced > .post-
   body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-logo img { width: 64px; height: 64px; }
   body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-copy > .post-title { font: 700 28px/1.2 var(--font-family); }
   body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .app-screenshots { grid-template-columns: minmax(0,1fr); }
-  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-back,
   body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions .app-visit { min-height: 44px; }
 }
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-logo[hidden] { display: none; }
@@ -1015,7 +1012,6 @@ body:not(#layout) .ms-catalog #Blog1 .mobile-index-comment a { display: inline-f
   .ms-nav-ready body:not(#layout) .ms-shell #ms-sidebar.ms-open { visibility: visible; transition: transform 250ms ease-out, visibility 0s; }
   .ms-nav-ready body:not(#layout) .ms-shell #ms-sidebar .column-right-inner { padding-block-end: max(16px, env(safe-area-inset-bottom)); }
   body:not(#layout) .ms-shell .ms-card-link,
-  body:not(#layout) .ms-shell .ms-detail-back,
   body:not(#layout) .ms-shell .app-visit,
   body:not(#layout) .ms-shell .ms-results-reset,
   body:not(#layout) .ms-shell .blog-pager a { min-height: 44px; }
@@ -1183,6 +1179,9 @@ body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 #comments.ms-comments-refine
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 #comments.ms-comments-refined #comment-editor:focus-visible {
   outline: 2px solid var(--color-accent-text); outline-offset: 2px;
 }
+
+/* Detail Focus 02 — hide featured content only on single posts/static pages. */
+body:not(#layout) .ms-shell:not(.ms-catalog) #FeaturedPost1 { display: none !important; }
 ]]></b:skin>
 
     <b:template-skin>
@@ -2912,11 +2911,6 @@ head.appendChild(script);
     addFact(&#39;app-category&#39;, &#39;카테고리&#39;, Array.from(new Set(labels)).join(&#39;, &#39;));
     addFact(&#39;app-platform&#39;, &#39;지원 환경&#39;, &#39;&#39;);
     if (info.children.length) profile.after(info);
-    const back = document.createElement(&#39;a&#39;);
-    back.className = &#39;ms-detail-back&#39;;
-    back.href = &#39;/search&#39;;
-    back.textContent = &#39;← 전체 솔루션&#39;;
-    post.insertBefore(back, post.firstChild);
     post.classList.add(&#39;ms-detail-enhanced&#39;);
   });
 })();
@@ -3119,10 +3113,13 @@ head.appendChild(script);
     const heading = Array.from(comments.children).find(function (node) { return node.tagName === &#39;H4&#39;; });
     if (!heading || comments.classList.contains(&#39;ms-comments-refined&#39;)) return;
     comments.classList.add(&#39;ms-comments-refined&#39;);
-    const label = heading.textContent.trim().replace(/\s+/g, &#39; &#39;);
-    if (!heading.children.length &amp;&amp; /^(?:댓글\s*(?:없음|0\s*개)|0\s*개의?\s*댓글|no comments|0 comments)\s*[:：]?$/i.test(label)) {
-      heading.textContent = &#39;생각 공유하기&#39;;
-    }
+    // Keep the native comment section title independent of the comment count.
+    // Blogger may refresh the count text after posting; preserve the heading node.
+    const syncHeading = function () {
+      if (!heading.children.length &amp;&amp; heading.textContent !== &#39;생각 공유하기&#39;) heading.textContent = &#39;생각 공유하기&#39;;
+    };
+    syncHeading();
+    if (typeof MutationObserver === &#39;function&#39;) new MutationObserver(syncHeading).observe(heading, {childList: true, characterData: true, subtree: true});
     const form = comments.querySelector(&#39;.comment-form&#39;);
     if (form &amp;&amp; form.querySelector(&#39;#comment-editor&#39;)) {
       const intro = document.createElement(&#39;p&#39;);

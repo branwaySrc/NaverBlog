@@ -908,8 +908,6 @@ body:not(#layout) .ms-shell:not(.ms-catalog):has(#Blog1 .ms-detail-enhanced) .he
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced { max-width: 960px; margin-inline: auto; }
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced > .post-header:empty,
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced > .post-header:has(> .post-header-line-1:only-child:empty) { margin: 0; }
-body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-back:link,
-body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-back:visited { display: inline-flex; align-items: center; min-height: 36px; margin-bottom: 16px; color: var(--color-accent-text); font: 500 14px/1.4 var(--font-family); }
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-profile { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; align-items: start; }
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-profile.ms-has-logo { grid-template-columns: 96px minmax(0,1fr); }
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-logo { display: grid; place-items: center; width: 96px; height: 96px; border-radius: var(--radius-icon); background: var(--color-surface); overflow: hidden; }
@@ -936,7 +934,6 @@ body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced > .post-
   body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-logo img { width: 64px; height: 64px; }
   body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-copy > .post-title { font: 700 28px/1.2 var(--font-family); }
   body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .app-screenshots { grid-template-columns: minmax(0,1fr); }
-  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-back,
   body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions .app-visit { min-height: 44px; }
 }
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-logo[hidden] { display: none; }
@@ -1007,7 +1004,6 @@ body:not(#layout) .ms-catalog #Blog1 .mobile-index-comment a { display: inline-f
   .ms-nav-ready body:not(#layout) .ms-shell #ms-sidebar.ms-open { visibility: visible; transition: transform 250ms ease-out, visibility 0s; }
   .ms-nav-ready body:not(#layout) .ms-shell #ms-sidebar .column-right-inner { padding-block-end: max(16px, env(safe-area-inset-bottom)); }
   body:not(#layout) .ms-shell .ms-card-link,
-  body:not(#layout) .ms-shell .ms-detail-back,
   body:not(#layout) .ms-shell .app-visit,
   body:not(#layout) .ms-shell .ms-results-reset,
   body:not(#layout) .ms-shell .blog-pager a { min-height: 44px; }
@@ -1175,3 +1171,6 @@ body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 #comments.ms-comments-refine
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 #comments.ms-comments-refined #comment-editor:focus-visible {
   outline: 2px solid var(--color-accent-text); outline-offset: 2px;
 }
+
+/* Detail Focus 02 — hide featured content only on single posts/static pages. */
+body:not(#layout) .ms-shell:not(.ms-catalog) #FeaturedPost1 { display: none !important; }
