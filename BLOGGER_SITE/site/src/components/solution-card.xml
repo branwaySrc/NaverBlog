@@ -2,12 +2,11 @@
   <article class='post hentry ms-card' itemscope='itemscope' itemtype='http://schema.org/BlogPosting'>
     <meta expr:content='data:post.id' itemprop='postId'/>
     <a class='ms-card-icon' expr:href='data:post.url' expr:aria-label='data:post.title'>
+      <span aria-hidden='true' class='ms-card-fallback'>APP</span>
       <b:if cond='data:post.firstImageUrl'>
         <img alt='' expr:src='data:post.firstImageUrl' height='64' loading='lazy' width='64'/>
       <b:elseif cond='data:post.thumbnailUrl'/>
         <img alt='' expr:src='data:post.thumbnailUrl' height='64' loading='lazy' width='64'/>
-      <b:else/>
-        <span aria-hidden='true'>APP</span>
       </b:if>
     </a>
     <div class='ms-card-copy'>
@@ -17,10 +16,7 @@
       <b:elseif cond='data:post.snippet'/>
         <p class='ms-card-description' itemprop='description'><data:post.snippet/></p>
       </b:if>
-      <b:if cond='data:post.labels'>
-        <div class='ms-card-labels'><b:loop values='data:post.labels' var='label'><a expr:href='data:label.url' rel='tag'><data:label.name/></a></b:loop></div>
-      </b:if>
-      <a class='ms-card-link' expr:href='data:post.url'>상세보기 <span aria-hidden='true'>&#8594;</span></a>
     </div>
+    <a class='ms-card-link' expr:href='data:post.url'>상세보기 <span aria-hidden='true'>&#8594;</span></a>
   </article>
 </b:includable>

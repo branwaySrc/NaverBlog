@@ -44,3 +44,13 @@
   if (input) input.value = current.searchParams.get('q') || '';
   document.documentElement.classList.add('ms-nav-ready');
 })();
+
+// Recover from missing or broken card images, including cached failures.
+(function () {
+  document.querySelectorAll('.ms-card-icon img').forEach(function (img) {
+    const sync = function () { img.hidden = img.complete && img.naturalWidth === 0; };
+    img.addEventListener('error', function () { img.hidden = true; });
+    img.addEventListener('load', function () { img.hidden = false; });
+    sync();
+  });
+})();

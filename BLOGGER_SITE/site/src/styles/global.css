@@ -763,19 +763,27 @@ body:not(#layout) .ms-catalog #Blog1 .blog-posts { display: grid; grid-template-
 body:not(#layout) .ms-catalog #Blog1 .date-outer, body:not(#layout) .ms-catalog #Blog1 .date-posts { display: contents; }
 body:not(#layout) .ms-catalog #Blog1 .date-header, body:not(#layout) .ms-catalog #Blog1 .status-msg-wrap, body:not(#layout) .ms-catalog #Blog1 .inline-ad { grid-column: 1 / -1; }
 body:not(#layout) .ms-catalog #Blog1 .post-outer { min-width: 0; padding: 0; margin: 0; background: transparent; border: 0; }
-.ms-card { display: grid; grid-template-columns: 64px minmax(0,1fr); gap: 12px; height: 100%; padding: 12px; margin: 0; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-sidebar); }
+.ms-card { display: grid; grid-template-columns: 64px minmax(0,1fr) auto; align-items: center; gap: 12px; height: 100%; padding: 12px; margin: 0; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-sidebar); }
 .ms-card-icon { display: grid; place-items: center; width: 64px; height: 64px; background: var(--color-surface); border-radius: var(--radius-icon); color: var(--text-tertiary); overflow: hidden; font: 500 11px/1.4 var(--font-mono); }
-.ms-card-icon img { width: 64px; height: 64px; object-fit: contain; display: block; }
+.ms-card-icon .ms-card-fallback, .ms-card-icon img { grid-area: 1 / 1; }
+.ms-card-icon img { width: 64px; height: 64px; object-fit: contain; display: block; background: var(--color-surface); border: 0; padding: 0; box-shadow: none; }
+.ms-card-icon img[hidden] { display: none; }
 .ms-card-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
 .ms-card h3.post-title { font: 600 16px/1.4 var(--font-family); margin: 0; }
 .ms-card-description, .ms-card-summary { color: var(--text-secondary); font: 400 14px/1.6 var(--font-family); margin: 0; max-width: 100%; min-width: 0; }
 .ms-card-description, .ms-card-summary .app-description { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 0; }
 .ms-card-summary .app-icon, .ms-card-summary .app-category, .ms-card-summary .app-detail { display: none; }
 .ms-card-summary img, .ms-card-summary iframe, .ms-card-summary video { max-width: 100%; height: auto; }
-.ms-card-summary .app-pricing { display: inline-block; margin-top: 4px; color: var(--text-tertiary); font: 500 11px/1.4 var(--font-mono); }
-.ms-card-labels { display: flex; flex-wrap: wrap; gap: 4px 8px; font: 500 11px/1.4 var(--font-mono); }
-.ms-card-link:link, .ms-card-link:visited { color: var(--color-accent-text); background: var(--color-hover); font: 500 12px/1.4 var(--font-family); margin-top: auto; }
+.ms-card-summary .app-pricing { display: inline-block; margin-top: 0; color: var(--text-tertiary); font: 500 11px/1.4 var(--font-mono); }
+.ms-card-link:link, .ms-card-link:visited { color: var(--color-accent-text); background: var(--color-hover); font: 500 12px/1.4 var(--font-family); justify-self: end; align-self: center; white-space: nowrap; padding-inline: 8px; }
 .ms-card-link:hover { color: var(--text-primary); background: var(--color-accent-subtle); text-decoration: none; }
+/* Keep a readable text column in narrow cards without changing the outer grid. */
+body:not(#layout) .ms-catalog #Blog1 .post-outer:has(> .ms-card) { container-type: inline-size; }
+@container (max-width: 320px) {
+  .ms-card { grid-template-columns: 64px minmax(0,1fr); row-gap: 4px; }
+  .ms-card-icon { align-self: start; }
+  .ms-card-link { grid-column: 2; }
+}
 body:not(#layout) .ms-shell .blog-pager { margin-top: 32px; }
 body:not(#layout) .ms-shell .post-body img, body:not(#layout) .ms-shell .post-body iframe, body:not(#layout) .ms-shell .post-body video { max-width: 100%; }
 body:not(#layout) .ms-shell .post-body img { height: auto; }
