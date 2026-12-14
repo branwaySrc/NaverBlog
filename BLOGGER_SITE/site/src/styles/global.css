@@ -90,3 +90,24 @@ a:focus-visible,button:focus-visible,input:focus-visible {outline:2px solid var(
 @media(max-width:1023px) {.ms-mobile {display:flex;position:sticky;top:0;z-index:21;align-items:center;gap:12px;padding:8px 16px;background:var(--color-sidebar);border-bottom:1px solid var(--color-border);font-weight:600}.ms-mobile button {width:44px;height:44px}.ms-sidebar {top:61px;max-width:100%;visibility:hidden;transform:translateX(-100%);transition:transform 250ms ease-out,visibility 250ms}.ms-sidebar.ms-active {visibility:visible;transform:none}.ms-main {margin:0;padding:24px}.ms-sidebar input,.ms-sidebar button,.ms-nav,.ms-button,.ms-open {min-height:44px}}
 @media(max-width:767px) {.ms-grid,.ms-editorial {grid-template-columns:1fr}.ms-main {padding:16px}.ms-link {display:inline-flex;align-items:center;min-height:44px}}
 @media(prefers-reduced-motion:reduce) {a,button,input,.ms-sidebar {transition:none}}
+/* Blogger native widget adapters: presentation only. */
+#main {outline:none}
+#page_body .widget {margin:0 0 32px}
+#page_body .widget > .title,#page_body .widget > h2 {font:650 22px/1.3 var(--font-family);margin:0 0 16px}
+.ms-list #Blog1 .blog-posts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.ms-list #Blog1 .post-outer-container,.ms-list #Blog1 .post-outer {min-width:0;margin:0;padding:0;background:none;border:0;box-shadow:none}
+#FeaturedPost1 .widget-content {min-width:0}
+#FeaturedPost1 .ms-card {border-top:3px solid var(--color-accent)}
+.ms-summary .snippet-container,.ms-summary .snippet-item,.ms-summary p {margin:0;padding:0}
+.ms-summary .snippet-fade {display:none}
+.ms-detail .post-title {font:700 32px/1.2 var(--font-family);margin:12px 0 16px}
+.ms-detail .post-body {font:400 14px/1.6 var(--font-family);overflow-wrap:anywhere}
+.ms-detail .post-body a {color:var(--color-accent-text);text-decoration:underline}
+.ms-detail .post-body img,.ms-detail .post-body video,.ms-detail .post-body iframe {max-width:100%}
+.ms-detail .post-body img {height:auto}
+.ms-detail .post-body pre {overflow:auto}
+.blog-pager {display:flex;flex-wrap:wrap;gap:16px;margin-top:32px;color:var(--color-accent-text)}
+#Label1 > .title,#Label1 > h2 {display:none}
+#Label1 ul {padding:0;list-style:none}
+@media(min-width:1440px) {.ms-list #Blog1 .blog-posts {grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:767px) {.ms-list #Blog1 .blog-posts {grid-template-columns:1fr}}

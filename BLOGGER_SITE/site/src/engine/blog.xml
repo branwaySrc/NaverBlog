@@ -1,0 +1,35 @@
+<b:widget id="Blog1" locked="true" title="블로그 게시물" type="Blog" visible="true">
+  <b:widget-settings>
+    <b:widget-setting name="showDateHeader">false</b:widget-setting>
+    <b:widget-setting name="showShareButtons">true</b:widget-setting>
+    <b:widget-setting name="showCommentLink">true</b:widget-setting>
+    <b:widget-setting name="showAuthor">false</b:widget-setting>
+    <b:widget-setting name="showAuthorProfile">false</b:widget-setting>
+    <b:widget-setting name="showLabels">true</b:widget-setting>
+    <b:widget-setting name="showTimestamp">true</b:widget-setting>
+    <b:widget-setting name="showInlineAds">false</b:widget-setting>
+  </b:widget-settings>
+  <b:includable id="main">
+    <b:include name="noContentPlaceholder"/>
+    <b:with value='data:widgets.FeaturedPost filter (w =&gt; w.sectionId == "page_body") map (w =&gt; w.postId)' var="featuredPostIds">
+      <b:with value="data:view.isHomepage ? data:posts filter (post =&gt; post.id not in data:featuredPostIds) : data:posts" var="posts">
+        <b:include name="super.main"/>
+      </b:with>
+    </b:with>
+  </b:includable>
+  <b:includable id="post" var="post">
+    <b:if cond="data:view.isSingleItem">
+      <div class="ms-detail post">
+        <a class="ms-link" expr:href="data:blog.homepageUrl">← 발견하기</a>
+        <b:include data="post" name="postMeta"/>
+        <b:include data="post" name="postTitle"/>
+        <b:include name="headerByline"/>
+        <b:include data="post" name="postBody"/>
+        <b:include data="post" name="postFooter"/>
+      </div>
+    <b:else/>
+      <b:include data="post" name="postMeta"/>
+      <b:include data="post" name="msSolutionCard"/>
+    </b:if>
+  </b:includable>
+</b:widget>

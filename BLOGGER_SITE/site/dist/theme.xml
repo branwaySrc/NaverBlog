@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:b="http://www.google.com/2005/gml/b" xmlns:data="http://www.google.com/2005/gml/data" xmlns:expr="http://www.google.com/2005/gml/expr" b:layoutsVersion="3" b:defaultwidgetversion="2" b:responsive="true" expr:lang="data:blog.locale">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:b="http://www.google.com/2005/gml/b" xmlns:data="http://www.google.com/2005/gml/data" xmlns:expr="http://www.google.com/2005/gml/expr" b:css="false" b:layoutsVersion="3" b:defaultwidgetversion="2" b:responsive="true" expr:dir="data:blog.languageDirection" expr:lang="data:blog.locale">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <b:include data="blog" name="all-head-content"/>
@@ -98,19 +98,71 @@ a:focus-visible,button:focus-visible,input:focus-visible {outline:2px solid var(
 @media(max-width:1023px) {.ms-mobile {display:flex;position:sticky;top:0;z-index:21;align-items:center;gap:12px;padding:8px 16px;background:var(--color-sidebar);border-bottom:1px solid var(--color-border);font-weight:600}.ms-mobile button {width:44px;height:44px}.ms-sidebar {top:61px;max-width:100%;visibility:hidden;transform:translateX(-100%);transition:transform 250ms ease-out,visibility 250ms}.ms-sidebar.ms-active {visibility:visible;transform:none}.ms-main {margin:0;padding:24px}.ms-sidebar input,.ms-sidebar button,.ms-nav,.ms-button,.ms-open {min-height:44px}}
 @media(max-width:767px) {.ms-grid,.ms-editorial {grid-template-columns:1fr}.ms-main {padding:16px}.ms-link {display:inline-flex;align-items:center;min-height:44px}}
 @media(prefers-reduced-motion:reduce) {a,button,input,.ms-sidebar {transition:none}}
+/* Blogger native widget adapters: presentation only. */
+#main {outline:none}
+#page_body .widget {margin:0 0 32px}
+#page_body .widget > .title,#page_body .widget > h2 {font:650 22px/1.3 var(--font-family);margin:0 0 16px}
+.ms-list #Blog1 .blog-posts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.ms-list #Blog1 .post-outer-container,.ms-list #Blog1 .post-outer {min-width:0;margin:0;padding:0;background:none;border:0;box-shadow:none}
+#FeaturedPost1 .widget-content {min-width:0}
+#FeaturedPost1 .ms-card {border-top:3px solid var(--color-accent)}
+.ms-summary .snippet-container,.ms-summary .snippet-item,.ms-summary p {margin:0;padding:0}
+.ms-summary .snippet-fade {display:none}
+.ms-detail .post-title {font:700 32px/1.2 var(--font-family);margin:12px 0 16px}
+.ms-detail .post-body {font:400 14px/1.6 var(--font-family);overflow-wrap:anywhere}
+.ms-detail .post-body a {color:var(--color-accent-text);text-decoration:underline}
+.ms-detail .post-body img,.ms-detail .post-body video,.ms-detail .post-body iframe {max-width:100%}
+.ms-detail .post-body img {height:auto}
+.ms-detail .post-body pre {overflow:auto}
+.blog-pager {display:flex;flex-wrap:wrap;gap:16px;margin-top:32px;color:var(--color-accent-text)}
+#Label1 > .title,#Label1 > h2 {display:none}
+#Label1 ul {padding:0;list-style:none}
+@media(min-width:1440px) {.ms-list #Blog1 .blog-posts {grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:767px) {.ms-list #Blog1 .blog-posts {grid-template-columns:1fr}}
 ]]></b:skin>
+  <b:defaultmarkups>
+  <b:defaultmarkup type="Blog,FeaturedPost">
+    <b:includable id="msSolutionCard" var="post">
+      <article class="ms-card">
+  <a class="ms-icon" expr:href="data:post.url" expr:aria-label="data:post.title">
+    <b:if cond="data:post.featuredImage">
+      <b:include data='{ image: data:post.featuredImage, imageSizes: [32, 64, 128, 256], imageRatio: "1:1", sourceSizes: "64px" }' name="responsiveImage"/>
+    <b:else/><span class="ms-meta" aria-hidden="true">APP</span></b:if>
+  </a>
+  <div class="ms-card-copy">
+    <h3><a expr:href="data:post.url"><b:if cond="data:post.title"><data:post.title/><b:else/>제목 없는 솔루션</b:if></a></h3>
+    <div class="ms-summary"><b:include data="post" name="postSnippet"/></div>
+    <b:if cond="data:post.labels"><div class="ms-labels"><b:loop values="data:post.labels" var="label"><a expr:href="data:label.url"><data:label.name/></a></b:loop></div></b:if>
+    <a class="ms-open" expr:href="data:post.url">상세보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+    </b:includable>
+  </b:defaultmarkup>
+</b:defaultmarkups>
 </head>
 <body>
-  <a class="ms-skip" href="#ms-main">본문 바로가기</a>
+  <b:class cond="data:view.isMultipleItems" name="ms-list"/>
+  <a class="ms-skip" href="#main">본문 바로가기</a>
   <header class="ms-mobile"><button type="button" id="ms-toggle" aria-controls="ms-sidebar" aria-expanded="false" aria-label="메뉴 열기"><span class="ms-menu-icon" aria-hidden="true"></span></button><a href="/"><data:blog.title/></a></header>
   <aside class="ms-sidebar" id="ms-sidebar">
   <a class="ms-brand" href="/"><span class="ms-brand-mark" aria-hidden="true">M</span><data:blog.title/></a>
   <form action="/search" method="get" role="search"><input type="search" name="q" aria-label="솔루션 검색" placeholder="솔루션 검색" required="required"/><button type="submit" aria-label="검색"><span class="ms-search-icon" aria-hidden="true"></span></button></form>
   <nav aria-label="탐색"><p class="ms-meta">WORKSPACE</p><a class="ms-nav" href="/">발견하기</a><a class="ms-nav" href="/search">전체 솔루션</a><p class="ms-meta">CATEGORIES</p>
-    <b:section id="categories" maxwidgets="1" showaddelement="no"><b:widget id="Label1" type="Label" version="2" locked="true" title="카테고리" visible="true" mobile="yes"><b:includable id="main"><b:loop values="data:labels" var="label"><a class="ms-nav" expr:href="data:label.url"><data:label.name/><span class="ms-meta"><data:label.count/></span></a></b:loop></b:includable></b:widget></b:section>
+    <b:section id="sidebar_bottom" name="Sidebar (Bottom)" preferred="yes" showaddelement="false"><b:widget id="Label1" locked="false" title="카테고리" type="Label" visible="true">
+  <b:widget-settings>
+    <b:widget-setting name="sorting">ALPHA</b:widget-setting>
+    <b:widget-setting name="display">LIST</b:widget-setting>
+    <b:widget-setting name="showType">ALL</b:widget-setting>
+    <b:widget-setting name="showFreqNumbers">false</b:widget-setting>
+  </b:widget-settings>
+  <b:includable id="main" var="this"><b:include name="super.main"/></b:includable>
+  <b:includable id="list">
+    <b:loop values="data:this.labels" var="label"><a class="ms-nav" expr:href="data:label.url"><data:label.name/></a></b:loop>
+  </b:includable>
+</b:widget></b:section>
   </nav>
 </aside>
-  <main class="ms-main" id="ms-main">
+  <main class="ms-main" id="main" tabindex="-1">
     <b:if cond="data:view.isHomepage">
       <header class="ms-intro"><span class="ms-meta">DIRECTORY / DISCOVER</span><h1>Find your next tool.</h1><p>일과 일상을 더 편리하게 만드는 디지털 솔루션.</p></header>
       <div class="ms-editorial">
@@ -118,35 +170,61 @@ a:focus-visible,button:focus-visible,input:focus-visible {outline:2px solid var(
         <section class="ms-guide"><span class="ms-meta">02 / EXPLORE</span><h2>필요한 도구 찾기</h2><p>검색과 카테고리로 원하는 솔루션을 찾아보세요.</p><a class="ms-link" href="/search">전체 솔루션 →</a></section>
       </div>
     </b:if>
-    <b:section id="main" class="main" maxwidgets="1" showaddelement="no">
-      <b:widget id="Blog1" type="Blog" version="2" locked="true" title="솔루션" visible="true" mobile="yes">
-        <b:includable id="main" var="this">
-          <b:if cond="data:view.isSingleItem">
-            <b:loop values="data:posts" var="post">
-              <article class="ms-detail"><a class="ms-link" href="/">← 발견하기</a><h1><data:post.title/></h1><div class="ms-post"><data:post.body/></div></article>
-            </b:loop>
-          <b:else/>
-            <section id="ms-solutions">
-              <h2 class="ms-section-title"><b:if cond="data:view.isHomepage">최근 등록된 솔루션<b:else/><data:view.title/></b:if></h2>
-              <b:if cond="data:posts">
-                <div class="ms-grid"><b:loop values="data:posts" var="post"><article class="ms-card">
-  <a class="ms-icon" expr:href="data:post.url" expr:aria-label="data:post.title"><b:if cond="data:post.featuredImage"><img expr:src="data:post.featuredImage" alt="" width="64" height="64" loading="lazy"/><b:else/><span class="ms-meta" aria-hidden="true">APP</span></b:if></a>
-  <div class="ms-card-copy">
-    <h3><a expr:href="data:post.url"><b:if cond="data:post.title"><data:post.title/><b:else/>제목 없는 솔루션</b:if></a></h3>
-    <b:if cond="data:post.snippets.short"><p class="ms-summary"><data:post.snippets.short/></p></b:if>
-    <b:if cond="data:post.labels"><div class="ms-labels"><b:loop values="data:post.labels" var="label"><a expr:href="data:label.url"><data:label.name/></a></b:loop></div></b:if>
-    <a class="ms-open" expr:href="data:post.url">상세보기 <span aria-hidden="true">→</span></a>
-  </div>
-</article></b:loop></div>
-              <b:else/>
-                <p class="ms-empty">표시할 게시글이 없습니다. <a class="ms-link" href="/search">전체 솔루션 확인</a></p>
-              </b:if>
-            </section>
-            <nav class="ms-pagination" aria-label="게시글 페이지"><b:if cond="data:newerPageUrl"><a class="ms-link" expr:href="data:newerPageUrl">← 이전</a></b:if><b:if cond="data:olderPageUrl"><a class="ms-link" expr:href="data:olderPageUrl">다음 →</a></b:if></nav>
-          </b:if>
-        </b:includable>
-      </b:widget>
-    </b:section>
+    <div id="ms-solutions">
+      <b:if cond="data:view.isMultipleItems"><h2 class="ms-section-title"><b:if cond="data:view.isHomepage">등록된 솔루션<b:else/><data:view.title/></b:if></h2></b:if>
+      <b:section class="main" id="page_body" name="Page Body" showaddelement="false">
+        <b:widget cond="data:view.isHomepage" id="FeaturedPost1" locked="true" title="최근 추천 솔루션" type="FeaturedPost" visible="true">
+  <b:widget-settings>
+    <b:widget-setting name="showSnippet">true</b:widget-setting>
+    <b:widget-setting name="showPostTitle">true</b:widget-setting>
+    <b:widget-setting name="showFirstImage">true</b:widget-setting>
+    <b:widget-setting name="useMostRecentPost">true</b:widget-setting>
+  </b:widget-settings>
+  <b:includable id="main" var="this">
+    <b:include name="widget-title"/>
+    <div class="widget-content"><b:include name="snippetedPosts"/></div>
+  </b:includable>
+  <b:includable id="snippetedPostContent">
+    <b:include data="post" name="msSolutionCard"/>
+  </b:includable>
+</b:widget>
+        <b:widget id="Blog1" locked="true" title="블로그 게시물" type="Blog" visible="true">
+  <b:widget-settings>
+    <b:widget-setting name="showDateHeader">false</b:widget-setting>
+    <b:widget-setting name="showShareButtons">true</b:widget-setting>
+    <b:widget-setting name="showCommentLink">true</b:widget-setting>
+    <b:widget-setting name="showAuthor">false</b:widget-setting>
+    <b:widget-setting name="showAuthorProfile">false</b:widget-setting>
+    <b:widget-setting name="showLabels">true</b:widget-setting>
+    <b:widget-setting name="showTimestamp">true</b:widget-setting>
+    <b:widget-setting name="showInlineAds">false</b:widget-setting>
+  </b:widget-settings>
+  <b:includable id="main">
+    <b:include name="noContentPlaceholder"/>
+    <b:with value='data:widgets.FeaturedPost filter (w =&gt; w.sectionId == "page_body") map (w =&gt; w.postId)' var="featuredPostIds">
+      <b:with value="data:view.isHomepage ? data:posts filter (post =&gt; post.id not in data:featuredPostIds) : data:posts" var="posts">
+        <b:include name="super.main"/>
+      </b:with>
+    </b:with>
+  </b:includable>
+  <b:includable id="post" var="post">
+    <b:if cond="data:view.isSingleItem">
+      <div class="ms-detail post">
+        <a class="ms-link" expr:href="data:blog.homepageUrl">← 발견하기</a>
+        <b:include data="post" name="postMeta"/>
+        <b:include data="post" name="postTitle"/>
+        <b:include name="headerByline"/>
+        <b:include data="post" name="postBody"/>
+        <b:include data="post" name="postFooter"/>
+      </div>
+    <b:else/>
+      <b:include data="post" name="postMeta"/>
+      <b:include data="post" name="msSolutionCard"/>
+    </b:if>
+  </b:includable>
+</b:widget>
+      </b:section>
+    </div>
     <footer class="ms-footer"><span>© <data:blog.title/></span><span class="ms-meta">DISCOVER / BUILD BETTER</span></footer>
   </main>
   <script type="text/javascript"><![CDATA[

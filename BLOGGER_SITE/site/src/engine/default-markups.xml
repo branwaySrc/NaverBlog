@@ -1,0 +1,7 @@
+<b:defaultmarkups>
+  <b:defaultmarkup type="Blog,FeaturedPost">
+    <b:includable id="msSolutionCard" var="post">
+      @@CARD@@
+    </b:includable>
+  </b:defaultmarkup>
+</b:defaultmarkups>

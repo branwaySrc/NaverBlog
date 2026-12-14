@@ -1,0 +1,15 @@
+<b:widget cond="data:view.isHomepage" id="FeaturedPost1" locked="true" title="최근 추천 솔루션" type="FeaturedPost" visible="true">
+  <b:widget-settings>
+    <b:widget-setting name="showSnippet">true</b:widget-setting>
+    <b:widget-setting name="showPostTitle">true</b:widget-setting>
+    <b:widget-setting name="showFirstImage">true</b:widget-setting>
+    <b:widget-setting name="useMostRecentPost">true</b:widget-setting>
+  </b:widget-settings>
+  <b:includable id="main" var="this">
+    <b:include name="widget-title"/>
+    <div class="widget-content"><b:include name="snippetedPosts"/></div>
+  </b:includable>
+  <b:includable id="snippetedPostContent">
+    <b:include data="post" name="msSolutionCard"/>
+  </b:includable>
+</b:widget>

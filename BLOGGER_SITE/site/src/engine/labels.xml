@@ -1,0 +1,12 @@
+<b:widget id="Label1" locked="false" title="카테고리" type="Label" visible="true">
+  <b:widget-settings>
+    <b:widget-setting name="sorting">ALPHA</b:widget-setting>
+    <b:widget-setting name="display">LIST</b:widget-setting>
+    <b:widget-setting name="showType">ALL</b:widget-setting>
+    <b:widget-setting name="showFreqNumbers">false</b:widget-setting>
+  </b:widget-settings>
+  <b:includable id="main" var="this"><b:include name="super.main"/></b:includable>
+  <b:includable id="list">
+    <b:loop values="data:this.labels" var="label"><a class="ms-nav" expr:href="data:label.url"><data:label.name/></a></b:loop>
+  </b:includable>
+</b:widget>
