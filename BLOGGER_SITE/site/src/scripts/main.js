@@ -43,6 +43,7 @@
     menu.setAttribute('aria-expanded', String(open));
     menu.textContent = open ? '메뉴 닫기' : '메뉴';
     if (open) {
+      sidebar.inert = false;
       sidebar.setAttribute('role', 'dialog');
       sidebar.setAttribute('aria-modal', 'true');
       sidebar.setAttribute('aria-label', '솔루션 탐색 메뉴');
@@ -56,6 +57,8 @@
       sidebar.removeAttribute('aria-modal');
       sidebar.removeAttribute('aria-label');
       if (restore && mobile.matches) menu.focus();
+      // Prevent focus entering a closing drawer during its visibility transition.
+      sidebar.inert = mobile.matches;
     }
   };
   menu.addEventListener('click', function () { setOpen(!sidebar.classList.contains('ms-open'), true); });
@@ -159,10 +162,12 @@
     }
   }
   document.documentElement.classList.add('ms-nav-ready');
+  setOpen(false, false);
 })();
 
 // Extract only list metadata. Never mutate the full post or Blogger widgets.
 (function () {
+  if (document.body.id === 'layout') return;
   const cleanText = function (value) { return String(value || '').replace(/\s+/g, ' ').trim(); };
   const imageUrl = function (value) {
     if (!value) return '';
@@ -186,6 +191,11 @@
     const description = card.querySelector('.ms-card-description');
     const pricing = card.querySelector('.ms-card-pricing');
     const icon = card.querySelector('.ms-card-icon');
+    const title = card.querySelector('.post-title');
+    const name = cleanText(title && title.textContent) || '솔루션';
+    const link = card.querySelector('.ms-card-link');
+    if (link) link.setAttribute('aria-label', name + ' 상세보기');
+    if (icon) icon.setAttribute('aria-label', name + ' 상세보기');
     let img = icon && icon.querySelector('img');
     if (source) {
       const summary = source.querySelector('.app-summary') || source;
