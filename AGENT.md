@@ -12,7 +12,14 @@ DIR: /
 - terminal ls / terminal tree: 현재 경로의 직속 목록/하위 트리 메타데이터. terminal pwd: DIR 출력, 조회 없음.
 - skill list: 현재 Router의 SKILL 목록(직속 *.skill.md 파일명만); skill init [NAME]: 해당 목록의 선택된 Skill만 조회해 선언된 MODE·DIR·REF로 전환. 실제 파일/허용 모드(IDLE 제외 STORAGE/EXECUTION/SEARCH)·범위 검증. skill kill: 작업·승인 해제, IDLE 및 현재 Router로 복귀. 같은 Skill 재선택은 재조회 없이 유지.
 - DIR/Skill 변경 시 이전 작업·승인·대기 메뉴 무효화. reload 성공 시 하위 지침 캐시와 작업·승인을 해제하고 루트 IDLE 메뉴로 복귀. 실패는 Bootstrap 규칙을 따른다.
-- 저장 준비 Yes는 목적지 메뉴(DOC 지식, BLOG 프롬프트, 루트 관리)를 표시한다. 명시적 대상 > 작업 유형 추천 > DIR. 버튼은 대상·주제·저장 준비 의도를 제출하여 해당 storage Skill을 선택한다. 단순 cd/선택만으로 저장하지 않는다.
+- 저장 준비 Yes는 목적지 메뉴(DOC 지식, BLOG 프롬프트, 루트 관리)를 표시한다. 명시적 대상 > 작업 유형 추천 > DIR. 버튼은 대상·주제·저장 준비 의도를 제출하여 해당 storage Skill을 선택한다. 단순 cd/선택만으로 저장하지 않는다. BRAINSTORMING의 제한적 명시 선택 예외는 아래 규칙만 따른다.
+
+## BRAINSTORMING — 제한적 명시 선택
+- 예외: 독립 명령 `terminal cd /BRAINSTORMING` (실제 경로로 정규화된 동등한 명령/메뉴 선택 포함)은 해당 루트 디렉터리 이동과 critical Skill의 명시적 선택을 함께 의미한다. 최신 실제 경로, [BRAINSTORMING/AGENT.md](./BRAINSTORMING/AGENT.md), [critical.skill.md](./BRAINSTORMING/SKILL/critical.skill.md)의 MODE=EXECUTION, DIR=/BRAINSTORMING, SCOPE를 검증한 뒤에만 전환한다. Worker는 첫 실질 질문 또는 Skill의 명시적 실행 단계에서 지연 로드한다. 진입 시 질문 평가를 자동 실행하지 않는다. 실패 시 기존 상태 유지 및 원인 보고.
+- STRICT는 새 전역 MODE가 아니라 DIR=/BRAINSTORMING, REF=/BRAINSTORMING/SKILL/critical.skill.md, MODE=EXECUTION의 동시 충족 시에만 적용되는 내부 상태다. 해당 Router IDLE에서 `skill init critical`로 재진입할 수 있다. 다른 DIR의 동일 이름 Skill로 대체하지 않는다. 동일 활성 상태의 재선택은 캐시 및 질문 상태 유지.
+- 실제 DIR/Skill 변경(하위 탐색 포함), skill kill, terminal reload/kill, SAVED_로의 chat save/load/list 이동 성공 시 질문 상태·점수·선택지·STRICT 지침의 향후 참조를 해제한다. 진입 실패/잘못된 경로는 기존 상태 유지. chat status/kill은 기존 규칙대로 처리하며 STRICT를 변경하지 않는다. 명시적 GUARD 동안 질문 훈련을 중지하고 종료 후 기존 MODE/DIR/REF 및 질문 상태를 복원한다.
+- Terminal/Skill/chat/GUARD 명령, 승인, 인용된 명령, 자료 및 UI 선택은 질문 평가 대상이 아니다. 질문 훈련은 실제 GitHub 쓰기 권한이나 작업 승인을 부여하지 않는다. 저장 요청은 기존 Storage 절차로 위임하며 이전 질문 점수나 답변 선택은 저장 승인으로 해석하지 않는다.
+- 위 경로 이외에는 기존 Routing 및 Global Gate가 그대로 적용된다. rootref.md는 유일한 초기 진입점이다.
 
 ## Chat Persistence
 - ACTIVE의 모든 DIR에서 독립된 chat save / chat load [파일명] / chat list 명령을 명시적 SAVED_ Router/Skill 선택으로 처리한다. 현재 작업·승인·메뉴를 해제하고 /SAVED_ 경로를 검증한 뒤 [SAVED_/AGENT.md](./SAVED_/AGENT.md) 및 선택된 Skill만 로드한다. save=STORAGE, load/list=SEARCH. 같은 Router/Skill은 재사용한다. 조회 실패 시 기존 DIR/MODE/REF를 유지하고 작업을 실행하지 않는다.

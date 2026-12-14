@@ -5,7 +5,7 @@
 |---|---|
 | [rootref.md](./rootref.md) | 유일한 초기 설정용 Bootstrap, 세션 및 저장 제안 |
 | [AGENT.md](./AGENT.md) | 루트 Directory Bridge, 전역 GUARD·공통 통제 |
-| [BLOG/AGENT.md](./BLOG/AGENT.md), [DOC/AGENT.md](./DOC/AGENT.md), [SAVED_/AGENT.md](./SAVED_/AGENT.md) | 로컬 Skill Router, MODE=IDLE |
+| [BLOG/AGENT.md](./BLOG/AGENT.md), [DOC/AGENT.md](./DOC/AGENT.md), [SAVED_/AGENT.md](./SAVED_/AGENT.md), [BRAINSTORMING/AGENT.md](./BRAINSTORMING/AGENT.md) | 로컬 Skill Router, MODE=IDLE (BRAINSTORMING 진입 예외는 아래 참조) |
 | *.skill.md | 선택된 작업의 절차·작성 규칙·제약·결과 관리 |
 | *.worker.md | 실제 호출되는 세부 실행 지침 |
 | *.prompt.md | 저장용 프롬프트·템플릿, 비실행 데이터 |
@@ -24,6 +24,10 @@ flowchart TD
     BOOT["rootref · INACTIVE / GENERAL"] -->|terminal init| ROOT["ROOT AGENT · IDLE"]
     ROOT -->|cd /BLOG| BLOG["BLOG AGENT · IDLE"]
     ROOT -->|cd /DOC| DOC["DOC AGENT · IDLE"]
+    ROOT -->|cd /BRAINSTORMING 명시 선택| BRAIN["BRAINSTORMING Router"]
+    BRAIN --> CRIT["critical · EXECUTION / STRICT"]
+    CRIT --> CW["critical.worker · TEACHER / ANALYST"]
+    CRIT -. 이동·kill·reload .-> ROOT
     ROOT -->|cd /SAVED_ 또는 chat 명령| CHATS["SAVED_ AGENT · IDLE"]
     CHATS -->|save 선택| CS["save · STORAGE"]
     CHATS -->|load/list 선택| CL["load · SEARCH"]
@@ -57,6 +61,7 @@ flowchart TD
 | /DOC | [search](./DOC/SKILL/search.skill.md) | SEARCH | 읽기 전용 지식 검색 |
 | /SAVED_ | [save](./SAVED_/SKILL/save.skill.md) | STORAGE | 대화 요약·버전·분기·인덱스 저장 |
 | /SAVED_ | [load](./SAVED_/SKILL/load.skill.md) | SEARCH | 대화 인덱스 조회 및 선택 복원 |
+| /BRAINSTORMING | [critical](./BRAINSTORMING/SKILL/critical.skill.md) | EXECUTION | 질문 평가·반복 개선·비판적 분석, 쓰기 금지 |
 
 ## Terminal / Skill Commands
 모든 프로젝트의 초기 설정에는 rootref.md 최신 원문만 복사한다. 신규 대화는 자동 GitHub 조회 없이 시작한다. 제작은 terminal init → terminal cd /BLOG → skill init createpost 순서로 진입한다. 별도 Bootstrap 또는 Skill 직접 초기화는 허용하지 않는다.
@@ -64,6 +69,7 @@ flowchart TD
 |---|---|
 | terminal init | 루트 AGENT 로드, IDLE, 실제 루트 폴더 메뉴 |
 | terminal cd [PATH] | 실제 디렉터리 검증, 해당 Router 및 Skill 목록 |
+| terminal cd /BRAINSTORMING | 명시적 이동 + critical 선택, STRICT 활성화 |
 | terminal cd / | 루트 복귀 |
 | terminal cd .. | 상위 이동 |
 | terminal ls | 직속 파일·폴더 목록 |
@@ -80,8 +86,16 @@ flowchart TD
 - 버튼은 명령을 새 사용자 메시지로 전달한다. 미지원 시 텍스트 명령을 제공한다. 폴더 및 Skill 목록은 실제 트리·파일명만 사용하며 선택 전 Skill 본문 조회 금지. 내부 SKILL 폴더는 별도 메뉴로 표시.
 - DIR은 탐색 경로, REF는 현재 Router/선택 Skill. 세션 상태와 CreatePost 작업 상태는 별개다. 매 응답에 MODE/DIR/REF를 결과물 밖에 표시한다.
 - 기존 ACTIVE에서 init 반복 시 재조회 없음. 상위 지침은 반복 조회하지 않고 현재 지침을 재사용한다. DIR/Skill 변경 시 이전 작업·승인 무효화. 명시적 reload 또는 변경 전 최신 버전 검증이 예외다.
-- GUARD는 ACTIVE의 모든 MODE에서 사용 가능하며 기존 작업으로 복귀한다. 콘텐츠 제작도 동일 Terminal 세션에서 수행한다. 모든 MODE는 명시적 Skill 선택으로 전환하며 하위 AGENT에서는 IDLE이다.
+- GUARD는 ACTIVE의 모든 MODE에서 사용 가능하며 기존 작업으로 복귀한다. 콘텐츠 제작도 동일 Terminal 세션에서 수행한다. 모든 MODE는 명시적 Skill 선택으로 전환하며 하위 AGENT에서는 IDLE이다. 단, BRAINSTORMING의 정확한 진입 명령은 이동과 critical의 명시적 선택을 결합한다.
 - ChatGPT 문맥 기반의 논리적 상태 관리이며 실제 셸이나 독립 프로세스가 아니다. 이미 읽은 토큰을 물리적으로 제거하지 않는다.
+
+## BRAINSTORMING — 질문 훈련
+- `terminal init → terminal cd /BRAINSTORMING`으로 진입한다. 이미 ACTIVE라면 cd만 수행한다. 정확한 경로와 critical Skill을 검증한 경우에만 EXECUTION/STRICT 활성화. 첫 질문에서 [critical.worker.md](./BRAINSTORMING/WORKER/critical.worker.md)를 지연 로드한다.
+- OBJECTIVE/FACT/HYPOTHESIS/CONSTRAINT/FALSIFICATION/EXPERIMENT/DECISION을 100점 루브릭으로 평가한다. 80점 이상 및 핵심 결핍 없음이면 READY, 사용자가 분석 실행 또는 추가 개선을 선택한다. 질문이 짧거나 단순하면 해당되지 않는 항목은 제외하며 점수는 정성적 품질 판단이다.
+- 질문 상태는 현재 대화에만 유지한다. 버튼은 최신 질문에 대한 명시적 선택으로 연결하고 미지원 환경에서는 명령 또는 번호를 표시한다. 분석 실행/추가 고도화/질문 복사/새 질문은 저장 승인과 무관하다.
+- DIR/Skill 변경, skill kill, terminal reload/kill, SAVED_로의 이동 성공 시 STRICT 및 질문 상태를 해제한다. 하위 탐색은 STRICT가 아니다. 잘못된 이동은 상태 유지. 명시적 GUARD 후 기존 상태 복원. chat status/kill은 기존 규칙을 유지한다.
+- 다른 영역과 GENERAL에는 질문 평가를 강제하지 않는다. 기존 Storage 승인·GUARD 및 BLOG 제작 규칙을 변경하지 않는다.
+- 참고 기록: [질문 품질 향상 및 비판적 의사결정 프레임워크](./DOC/질문%20품질%20향상%20및%20비판적%20의사결정%20프레임워크.doc.md) (비실행 데이터).
 
 ## Chat Persistence
 - [SAVED_ 인덱스](./SAVED_/README.md)는 DOC의 정제된 지식과 달리 신규 Chat으로 이어갈 대화 체크포인트를 관리한다. 새 Chat에서도 rootref 기반 terminal init 후 chat load를 명시적으로 실행한다.
@@ -115,6 +129,7 @@ flowchart TD
 | 일반 대화, No, status/help/kill | 없음 |
 | init | 루트 AGENT 및 루트 트리 |
 | cd /BLOG, /DOC 또는 /SAVED_ | 해당 Router 및 Skill 파일명 목록 |
+| cd /BRAINSTORMING | 실제 경로·Router·critical Skill 확인 (Worker 지연 조회) |
 | chat save/load/list | 필요한 SAVED_ Router/Skill, 인덱스 및 선택된 파일 |
 | chat status/kill | 없음 |
 | Skill 선택 | 해당 Skill 본문만 |
@@ -136,6 +151,7 @@ Yes는 저장 준비 동의, No는 현재 제안만 종료하고 이후 재제�
 | guard init /GUARD.worker.md | GUARD Worker 감사 |
 | guard init /DOC | DOC 감사 |
 | guard init /SAVED_ | 대화 저장 구조·버전·인덱스 감사 |
+| guard init /BRAINSTORMING | STRICT 진입·해제·질문 평가·선택 게이트 감사 |
 | guard init "/DOC/BLOG_STRATEGY" | 특정 폴더 감사 |
 | guard init /DOC/SKILL/storage.skill.md | 특정 Skill 감사 |
 | guard init / guard --help | 대상 메뉴 (단독 guard init 또는 guard --help) |
