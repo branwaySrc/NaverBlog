@@ -339,3 +339,134 @@
     post.classList.add('ms-detail-enhanced');
   });
 })();
+
+
+// Detail 03: progressive screenshot gallery. Never replace authored captions or links.
+(function () {
+  if (document.body.id === 'layout') return;
+  const root = '.ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-detail';
+  const make = function (tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  };
+  const button = function (label, className, glyph) {
+    const node = make('button', className);
+    node.type = 'button'; node.setAttribute('aria-label', label);
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    Object.entries({viewBox:'0 0 24 24', width:'18', height:'18', fill:'none', stroke:'currentColor', 'stroke-width':'2', 'stroke-linecap':'round', 'stroke-linejoin':'round', 'aria-hidden':'true', focusable:'false'}).forEach(function (entry) { svg.setAttribute(entry[0],entry[1]); });
+    const paths = {prev:['m15 18-6-6 6-6'],next:['m9 18 6-6-6-6'],close:['M18 6 6 18','m6 6 12 12'],zoom:['M15 3h6v6','M10 14 21 3','M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6']};
+    paths[glyph].forEach(function (d) {const path=document.createElementNS(ns,'path');path.setAttribute('d',d);svg.appendChild(path);});
+    node.appendChild(svg);return node;
+  };
+  document.querySelectorAll(root+' .app-screenshots').forEach(function (gallery) {
+    if (gallery.classList.contains('ms-gallery-ready') || gallery.parentElement.closest('.app-screenshots')) return;
+    const images = Array.from(gallery.querySelectorAll('img'));
+    if (!images.length) {
+      // Omit an empty screenshot-only section, not authored text or other media.
+      if (gallery.textContent.trim() || gallery.querySelector('a, video, audio, iframe, object, embed, svg, canvas, button, input')) return;
+      const section=gallery.parentElement;
+      const headingOnly=section.tagName==='SECTION' && Array.from(section.children).every(function (node) { return node===gallery || /^H[1-6]$/.test(node.tagName); }) && !Array.from(section.childNodes).some(function (node) {return node.nodeType===3 && node.textContent.trim();});
+      (headingOnly ? section : gallery).hidden=true;
+      return;
+    }
+    // Accept one image per direct child (img, figure, Blogger separator, linked image).
+    // Unstructured multi-image wrappers stay in the existing readable layout.
+    const slides=Array.from(gallery.children);
+    if (slides.some(function (node) {return (node.matches('img') ? 1 : node.querySelectorAll('img').length)!==1;}) || slides.length!==images.length || Array.from(gallery.childNodes).some(function (node) {return node.nodeType===3 && node.textContent.trim();})) return;
+    gallery.classList.add('ms-gallery-ready');
+    gallery.classList.toggle('ms-gallery-multiple',images.length>1);
+    if (images.length>1) {
+      gallery.setAttribute('role','region');gallery.setAttribute('aria-label','스크린샷 목록');gallery.tabIndex=0;
+      const toolbar=make('div','ms-gallery-toolbar');
+      const count=make('span','ms-gallery-count',images.length+'장');
+      const prev=button('이전 스크린샷','ms-gallery-control','prev');
+      const next=button('다음 스크린샷','ms-gallery-control','next');
+      toolbar.append(count,prev,next); gallery.before(toolbar);
+      const update=function () {
+        const max=Math.max(0,gallery.scrollWidth-gallery.clientWidth);
+        const pos=Math.abs(gallery.scrollLeft);
+        prev.disabled=pos<=1;next.disabled=pos>=max-1;
+        toolbar.classList.toggle('ms-gallery-fits',max<=1);
+      };
+      const move=function (direction) {
+        const step=gallery.firstElementChild.getBoundingClientRect().width + (parseFloat(getComputedStyle(gallery).columnGap)||0);
+        const rtl=getComputedStyle(gallery).direction==='rtl'?-1:1;
+        gallery.scrollBy({left:direction*rtl*step,behavior:'instant'});
+        update();
+      };
+      prev.addEventListener('click',function () {move(-1);}); next.addEventListener('click',function () {move(1);});
+      gallery.addEventListener('scroll',update,{passive:true});
+      gallery.addEventListener('keydown',function (event) {
+        if(event.target!==gallery || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+        event.preventDefault(); move(event.key==='ArrowLeft'?-1:1);
+      });
+      if (typeof ResizeObserver==='function') new ResizeObserver(update).observe(gallery);
+      else window.addEventListener('resize',update);
+      images.forEach(function (img) {img.addEventListener('load',update);});
+      requestAnimationFrame(update);
+    }
+    const dialog=make('dialog','ms-gallery-dialog');
+    // Unsupported browsers retain the native screenshot layout/links.
+    if(typeof dialog.showModal!=='function') return;
+    dialog.setAttribute('aria-label','스크린샷 확대 보기');
+    const panel=make('div','ms-gallery-panel');
+    const bar=make('div','ms-gallery-dialog-bar');
+    const status=make('span','ms-gallery-status'); status.setAttribute('aria-live','polite');
+    const close=button('확대 보기 닫기','ms-gallery-control','close');
+    const prev=button('이전 이미지','ms-gallery-control','prev');
+    const next=button('다음 이미지','ms-gallery-control','next');
+    const stage=make('div','ms-gallery-stage');
+    const large=make('img','ms-gallery-large');
+    const error=make('p','ms-gallery-error','이미지를 불러올 수 없습니다.');error.hidden=true;
+    const caption=make('p','ms-gallery-caption');caption.hidden=true;
+    stage.append(large,error);bar.append(status,prev,next,close);panel.append(bar,stage,caption);dialog.append(panel);document.body.append(dialog);
+    let index=0, opener=null;
+    const available=function (img) {return !!(img.currentSrc||img.getAttribute('src')) && !(img.complete && img.naturalWidth===0);};
+    const render=function () {
+      const img=images[index];
+      status.textContent=(index+1)+' / '+images.length;
+      prev.disabled=index===0; next.disabled=index===images.length-1;
+      prev.hidden=next.hidden=images.length===1;
+      const fig=img.closest('figure'); const authored=fig && fig.querySelector('figcaption');
+      const label=(authored && authored.textContent.trim()) || img.alt || '';
+      caption.textContent=label;caption.hidden=!label;
+      large.alt=img.alt||label;error.hidden=true;large.hidden=false;
+      if(available(img)) large.src=img.currentSrc||img.src;
+      else {large.removeAttribute('src');large.hidden=true;error.hidden=false;}
+    };
+    large.addEventListener('error',function () {large.hidden=true;error.hidden=false;});
+    large.addEventListener('load',function () {large.hidden=false;error.hidden=true;});
+    const change=function (delta) {const target=index+delta;if(target>=0 && target<images.length){index=target;render();}};
+    prev.addEventListener('click',function () {change(-1);});next.addEventListener('click',function () {change(1);});
+    close.addEventListener('click',function () {dialog.close();});
+    dialog.addEventListener('click',function (event) {if(event.target===dialog)dialog.close();});
+    dialog.addEventListener('keydown',function (event) {
+      if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();change(event.key==='ArrowLeft'?-1:1);}
+    });
+    dialog.addEventListener('close',function () {large.removeAttribute('src');if(opener && opener.isConnected) opener.focus({preventScroll:true});});
+    images.forEach(function (img,i) {
+      const original=slides[i];
+      const trigger=button((i+1)+'번째 스크린샷 확대 보기','ms-gallery-zoom','zoom');
+      const media=img.closest('picture')||img;
+      const linked=img.closest('a, button, label, [role="button"], [contenteditable="true"]');
+      if(linked){
+        // Existing links retain their exact destination and normal click behavior.
+        if(original===linked || original.tagName==='PICTURE') {
+          const wrapper=make('div','ms-gallery-slide'); original.before(wrapper); wrapper.append(original,trigger);
+        } else {original.classList.add('ms-gallery-slide');original.append(trigger);}
+        trigger.classList.add('ms-gallery-zoom-separate');
+      } else {
+        trigger.classList.add('ms-gallery-image-button');
+        media.before(trigger);trigger.prepend(media);
+        // Direct img/picture becomes the slide's button; wrapped figures keep captions.
+        (original===media?trigger:original).classList.add('ms-gallery-slide');
+      }
+      const sync=function () {trigger.disabled=!available(img);};
+      img.addEventListener('load',sync);img.addEventListener('error',sync);sync();
+      trigger.addEventListener('click',function () {if(!available(img))return;index=i;opener=trigger;render();dialog.showModal();close.focus();});
+    });
+  });
+})();

@@ -1,4 +1,4 @@
-# Solution Post Guide v1.4
+# Solution Post Guide v1.5
 
 Blogger Simple 기반 솔루션 디렉터리의 게시글 작성 규격. 한 게시글은 한 솔루션을 소개한다.
 
@@ -26,7 +26,11 @@ Blogger Simple 기반 솔루션 디렉터리의 게시글 작성 규격. 한 게
   <section>
     <h2>스크린샷</h2>
     <div class="app-screenshots">
-      <img src="https://example.com/screenshot.png" alt="사용 화면" />
+      <figure>
+        <img src="https://example.com/screenshot.png" alt="사용 화면" />
+        <figcaption>사용 화면 설명</figcaption>
+      </figure>
+      <img src="https://example.com/screenshot-2.png" alt="두 번째 사용 화면" />
     </div>
   </section>
   <section>
@@ -47,7 +51,7 @@ Blogger Simple 기반 솔루션 디렉터리의 게시글 작성 규격. 한 게
 - Jump Break 없는 기존 글: Blogger가 snippet을 제공하면 요약을 표시하며, 없는 경우 제목·이미지·상세 링크를 유지한다. 전체 본문을 목록에 추가 로딩하지 않는다.
 - 상세 및 정적 페이지: 원래 Blog1 본문·댓글 렌더링을 그대로 사용한다. app-summary가 있는 글에 한해 기존 제목·로고·요약·가격·공식 사이트 링크를 앱 프로필로 재배치한다. 실제 로고가 없거나 실패하면 로고 공간을 생략한다. 유효한 절대 HTTP(S) 주소의 app-visit 링크만 상단으로 이동하며 없는 항목은 생성하지 않는다. PC에서는 우측, 768px 미만에서는 프로필 아래 전체 너비로 배치한다. app-developer가 있으면 간략한 소개 아래에 표시한다. JavaScript 없이도 기존 제목과 본문은 표시된다. 일반 글은 프로필로 변환하지 않는다.
 - 제품 정보(Detail 02): 프로필 아래 가격 유형, 카테고리, 지원 환경 순으로 실제 등록된 항목만 표시한다. 기존 app-pricing, app-category와 신규 app-platform을 이동해 중복 표시하지 않는다. 명시적인 카테고리 값이 없으면 현재 게시글의 기본 footer에 표시된 rel=tag 라벨명을 사용하고, 라벨이 표시되지 않으면 카테고리를 생략한다. 라벨 링크와 댓글은 원래 위치에 유지한다. 모든 값이 없으면 정보 영역도 생성하지 않는다. JavaScript가 없으면 작성한 원문이 그대로 표시된다.
-- 상세 영역의 section 및 app-screenshots는 선택 사항이다. app-screenshots는 데스크톱 2열, 768px 미만 1열이며 이미지 원래 비율을 유지한다. 이전 HTML 규격도 그대로 읽을 수 있다.
+- 스크린샷(Detail 03): app-detail 내부 section에 app-screenshots를 배치하고, 각 직접 자식에 이미지 한 장씩 작성한다(img, figure와 선택적 figcaption, 이미지 링크 또는 Blogger separator 허용). 이미지가 한 장이면 일반 이미지로, 여러 장이면 PC 최대 2장씩 보이는 가로 목록과 모바일 좌우 스와이프로 표시한다. 화면에 모두 들어가면 이동 버튼을 숨긴다. 이미지 또는 별도 확대 버튼으로 네이티브 dialog를 열고, 화살표·Escape·닫기 버튼으로 조작할 수 있다. 기존 이미지 링크는 유지하며 링크가 있는 이미지에는 별도 확대 버튼을 제공한다. 원본 비율, 캡션 및 alt를 유지한다. 이미지가 없는 전용 섹션은 숨기되 다른 본문이 있는 섹션은 보존한다. 복잡한 다중 이미지 래퍼나 JavaScript 비활성화 환경은 기존 그리드/본문을 유지한다. 실제 이미지 주소를 사용하고 외부 라이브러리를 넣지 않는다.
 - Blogger 네이티브 모바일 모드: 기존 mobile-index-post 및 상세 렌더링을 보존한다. 모바일 요약 데이터와 가격 표시 여부는 Blogger 제공 범위에 따른다.
 - 추천 위젯은 원본 그대로 유지한다. 추천글과 일반 목록의 중복을 강제 제거하지 않는다.
 - 실제 Blogger에서 글 1개/복수, Jump Break/일반 글, 이미지·라벨 없음, 상세, 검색, 라벨, 모바일, 페이지 이동을 확인한다.

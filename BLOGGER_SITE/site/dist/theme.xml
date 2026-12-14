@@ -1064,6 +1064,51 @@ body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-copy > :is(.app-p
   body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-product-fact { padding: 4px 8px; }
   body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-product-fact dd { font-size: 14px; }
 }
+
+/* Detail 03 — native scrolling, authored screenshots, accessible native dialog. */
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-screenshots[hidden],
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-detail section[hidden] { display: none; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-screenshots.ms-gallery-ready {
+  display: flex; gap: 16px; align-items: flex-start; min-width: 0; max-width: 100%;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-screenshots.ms-gallery-multiple {
+  overflow-x: auto; scroll-snap-type: x proximity; padding: 4px 0 8px; scrollbar-width: thin;
+  scrollbar-color: var(--color-border) var(--color-background);
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-ready > * { flex: 0 0 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-multiple > * { flex-basis: calc((100% - 16px) / 2); scroll-snap-align: start; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-ready img { display: block; width: 100% !important; height: auto !important; max-width: 100%; object-fit: contain; box-sizing: border-box; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-ready picture { display: block; max-width: 100%; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-ready .separator { max-width: 100%; margin: 0 !important; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-ready .separator a { display: block; max-width: 100%; margin: 0 !important; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-toolbar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 0 0 8px; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-count { color: var(--text-secondary); font: 400 12px/1.4 var(--font-family); margin-inline-end: auto; }
+body:not(#layout) .ms-gallery-control, body:not(#layout) .ms-gallery-zoom-separate { display: inline-flex; align-items: center; justify-content: center; width: 36px; min-height: 36px; padding: 8px; box-sizing: border-box; border: 0; border-radius: var(--radius-button); background: var(--color-hover); color: var(--text-primary); cursor: pointer; }
+body:not(#layout) .ms-gallery-control:disabled, body:not(#layout) .ms-gallery-zoom-separate:disabled { color: var(--text-disabled); background: var(--color-surface); cursor: default; }
+body:not(#layout) .ms-gallery-control:not(:disabled):hover, body:not(#layout) .ms-gallery-zoom-separate:not(:disabled):hover { color: var(--color-accent-text); }
+body:not(#layout) .ms-gallery-control[hidden], body:not(#layout) .ms-gallery-toolbar.ms-gallery-fits .ms-gallery-control { display: none; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-zoom-separate { margin-top: 8px; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-image-button { display: block; position: relative; width: 100%; max-width: 100%; padding: 0; border: 0; background: transparent; border-radius: var(--radius-card); text-align: start; cursor: zoom-in; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-image-button > svg { position: absolute; inset-inline-end: 8px; bottom: 8px; padding: 8px; width: 36px; height: 36px; box-sizing: border-box; background: var(--color-sidebar); color: var(--text-primary); border-radius: var(--radius-button); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-image-button:disabled { cursor: default; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-image-button:disabled > svg { display: none; }
+body:not(#layout) .ms-gallery-control:focus-visible, body:not(#layout) .ms-gallery-zoom:focus-visible, body:not(#layout) .ms-gallery-ready:focus-visible { outline: 2px solid var(--color-accent-text); outline-offset: -2px; }
+body:not(#layout) > .ms-gallery-dialog { box-sizing: border-box; width: min(1120px, calc(100% - 32px)); max-width: calc(100% - 32px); max-height: calc(100% - 32px); padding: 0; margin: auto; overflow: auto; color: var(--text-primary); background: var(--color-background); border: 1px solid var(--color-border); border-radius: var(--radius-card); }
+body:not(#layout) > .ms-gallery-dialog::backdrop { background: var(--color-background); opacity: .9; }
+body:has(> .ms-gallery-dialog[open]) { overflow: hidden; }
+body:not(#layout) .ms-gallery-panel { padding: 16px; }
+body:not(#layout) .ms-gallery-dialog-bar { display: flex; gap: 8px; align-items: center; margin-bottom: 16px; }
+body:not(#layout) .ms-gallery-status { margin-inline-end: auto; font: 400 12px/1.4 var(--font-family); color: var(--text-secondary); }
+body:not(#layout) .ms-gallery-stage { display: grid; place-items: center; min-width: 0; }
+body:not(#layout) .ms-gallery-large { display: block; width: auto; height: auto; max-width: 100%; max-height: 70vh; object-fit: contain; margin: 0 auto; padding: 0; border: 0; box-shadow: none; }
+body:not(#layout) .ms-gallery-large[hidden], body:not(#layout) .ms-gallery-error[hidden], body:not(#layout) .ms-gallery-caption[hidden] { display: none; }
+body:not(#layout) .ms-gallery-error, body:not(#layout) .ms-gallery-caption { margin: 12px 0 0; color: var(--text-secondary); font: 400 14px/1.6 var(--font-family); overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-multiple > * { flex-basis: 88%; }
+  body:not(#layout) .ms-gallery-control, body:not(#layout) .ms-gallery-zoom-separate { width: 44px; min-height: 44px; }
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-image-button > svg { width: 44px; height: 44px; }
+  body:not(#layout) .ms-gallery-panel { padding: 12px; }
+}
 ]]></b:skin>
 
     <b:template-skin>
@@ -2799,6 +2844,137 @@ head.appendChild(script);
     back.textContent = &#39;← 전체 솔루션&#39;;
     post.insertBefore(back, post.firstChild);
     post.classList.add(&#39;ms-detail-enhanced&#39;);
+  });
+})();
+
+
+// Detail 03: progressive screenshot gallery. Never replace authored captions or links.
+(function () {
+  if (document.body.id === &#39;layout&#39;) return;
+  const root = &#39;.ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-detail&#39;;
+  const make = function (tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  };
+  const button = function (label, className, glyph) {
+    const node = make(&#39;button&#39;, className);
+    node.type = &#39;button&#39;; node.setAttribute(&#39;aria-label&#39;, label);
+    const ns = &#39;http://www.w3.org/2000/svg&#39;;
+    const svg = document.createElementNS(ns, &#39;svg&#39;);
+    Object.entries({viewBox:&#39;0 0 24 24&#39;, width:&#39;18&#39;, height:&#39;18&#39;, fill:&#39;none&#39;, stroke:&#39;currentColor&#39;, &#39;stroke-width&#39;:&#39;2&#39;, &#39;stroke-linecap&#39;:&#39;round&#39;, &#39;stroke-linejoin&#39;:&#39;round&#39;, &#39;aria-hidden&#39;:&#39;true&#39;, focusable:&#39;false&#39;}).forEach(function (entry) { svg.setAttribute(entry[0],entry[1]); });
+    const paths = {prev:[&#39;m15 18-6-6 6-6&#39;],next:[&#39;m9 18 6-6-6-6&#39;],close:[&#39;M18 6 6 18&#39;,&#39;m6 6 12 12&#39;],zoom:[&#39;M15 3h6v6&#39;,&#39;M10 14 21 3&#39;,&#39;M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6&#39;]};
+    paths[glyph].forEach(function (d) {const path=document.createElementNS(ns,&#39;path&#39;);path.setAttribute(&#39;d&#39;,d);svg.appendChild(path);});
+    node.appendChild(svg);return node;
+  };
+  document.querySelectorAll(root+&#39; .app-screenshots&#39;).forEach(function (gallery) {
+    if (gallery.classList.contains(&#39;ms-gallery-ready&#39;) || gallery.parentElement.closest(&#39;.app-screenshots&#39;)) return;
+    const images = Array.from(gallery.querySelectorAll(&#39;img&#39;));
+    if (!images.length) {
+      // Omit an empty screenshot-only section, not authored text or other media.
+      if (gallery.textContent.trim() || gallery.querySelector(&#39;a, video, audio, iframe, object, embed, svg, canvas, button, input&#39;)) return;
+      const section=gallery.parentElement;
+      const headingOnly=section.tagName===&#39;SECTION&#39; &amp;&amp; Array.from(section.children).every(function (node) { return node===gallery || /^H[1-6]$/.test(node.tagName); }) &amp;&amp; !Array.from(section.childNodes).some(function (node) {return node.nodeType===3 &amp;&amp; node.textContent.trim();});
+      (headingOnly ? section : gallery).hidden=true;
+      return;
+    }
+    // Accept one image per direct child (img, figure, Blogger separator, linked image).
+    // Unstructured multi-image wrappers stay in the existing readable layout.
+    const slides=Array.from(gallery.children);
+    if (slides.some(function (node) {return (node.matches(&#39;img&#39;) ? 1 : node.querySelectorAll(&#39;img&#39;).length)!==1;}) || slides.length!==images.length || Array.from(gallery.childNodes).some(function (node) {return node.nodeType===3 &amp;&amp; node.textContent.trim();})) return;
+    gallery.classList.add(&#39;ms-gallery-ready&#39;);
+    gallery.classList.toggle(&#39;ms-gallery-multiple&#39;,images.length&gt;1);
+    if (images.length&gt;1) {
+      gallery.setAttribute(&#39;role&#39;,&#39;region&#39;);gallery.setAttribute(&#39;aria-label&#39;,&#39;스크린샷 목록&#39;);gallery.tabIndex=0;
+      const toolbar=make(&#39;div&#39;,&#39;ms-gallery-toolbar&#39;);
+      const count=make(&#39;span&#39;,&#39;ms-gallery-count&#39;,images.length+&#39;장&#39;);
+      const prev=button(&#39;이전 스크린샷&#39;,&#39;ms-gallery-control&#39;,&#39;prev&#39;);
+      const next=button(&#39;다음 스크린샷&#39;,&#39;ms-gallery-control&#39;,&#39;next&#39;);
+      toolbar.append(count,prev,next); gallery.before(toolbar);
+      const update=function () {
+        const max=Math.max(0,gallery.scrollWidth-gallery.clientWidth);
+        const pos=Math.abs(gallery.scrollLeft);
+        prev.disabled=pos&lt;=1;next.disabled=pos&gt;=max-1;
+        toolbar.classList.toggle(&#39;ms-gallery-fits&#39;,max&lt;=1);
+      };
+      const move=function (direction) {
+        const step=gallery.firstElementChild.getBoundingClientRect().width + (parseFloat(getComputedStyle(gallery).columnGap)||0);
+        const rtl=getComputedStyle(gallery).direction===&#39;rtl&#39;?-1:1;
+        gallery.scrollBy({left:direction*rtl*step,behavior:&#39;instant&#39;});
+        update();
+      };
+      prev.addEventListener(&#39;click&#39;,function () {move(-1);}); next.addEventListener(&#39;click&#39;,function () {move(1);});
+      gallery.addEventListener(&#39;scroll&#39;,update,{passive:true});
+      gallery.addEventListener(&#39;keydown&#39;,function (event) {
+        if(event.target!==gallery || ![&#39;ArrowLeft&#39;,&#39;ArrowRight&#39;].includes(event.key)) return;
+        event.preventDefault(); move(event.key===&#39;ArrowLeft&#39;?-1:1);
+      });
+      if (typeof ResizeObserver===&#39;function&#39;) new ResizeObserver(update).observe(gallery);
+      else window.addEventListener(&#39;resize&#39;,update);
+      images.forEach(function (img) {img.addEventListener(&#39;load&#39;,update);});
+      requestAnimationFrame(update);
+    }
+    const dialog=make(&#39;dialog&#39;,&#39;ms-gallery-dialog&#39;);
+    // Unsupported browsers retain the native screenshot layout/links.
+    if(typeof dialog.showModal!==&#39;function&#39;) return;
+    dialog.setAttribute(&#39;aria-label&#39;,&#39;스크린샷 확대 보기&#39;);
+    const panel=make(&#39;div&#39;,&#39;ms-gallery-panel&#39;);
+    const bar=make(&#39;div&#39;,&#39;ms-gallery-dialog-bar&#39;);
+    const status=make(&#39;span&#39;,&#39;ms-gallery-status&#39;); status.setAttribute(&#39;aria-live&#39;,&#39;polite&#39;);
+    const close=button(&#39;확대 보기 닫기&#39;,&#39;ms-gallery-control&#39;,&#39;close&#39;);
+    const prev=button(&#39;이전 이미지&#39;,&#39;ms-gallery-control&#39;,&#39;prev&#39;);
+    const next=button(&#39;다음 이미지&#39;,&#39;ms-gallery-control&#39;,&#39;next&#39;);
+    const stage=make(&#39;div&#39;,&#39;ms-gallery-stage&#39;);
+    const large=make(&#39;img&#39;,&#39;ms-gallery-large&#39;);
+    const error=make(&#39;p&#39;,&#39;ms-gallery-error&#39;,&#39;이미지를 불러올 수 없습니다.&#39;);error.hidden=true;
+    const caption=make(&#39;p&#39;,&#39;ms-gallery-caption&#39;);caption.hidden=true;
+    stage.append(large,error);bar.append(status,prev,next,close);panel.append(bar,stage,caption);dialog.append(panel);document.body.append(dialog);
+    let index=0, opener=null;
+    const available=function (img) {return !!(img.currentSrc||img.getAttribute(&#39;src&#39;)) &amp;&amp; !(img.complete &amp;&amp; img.naturalWidth===0);};
+    const render=function () {
+      const img=images[index];
+      status.textContent=(index+1)+&#39; / &#39;+images.length;
+      prev.disabled=index===0; next.disabled=index===images.length-1;
+      prev.hidden=next.hidden=images.length===1;
+      const fig=img.closest(&#39;figure&#39;); const authored=fig &amp;&amp; fig.querySelector(&#39;figcaption&#39;);
+      const label=(authored &amp;&amp; authored.textContent.trim()) || img.alt || &#39;&#39;;
+      caption.textContent=label;caption.hidden=!label;
+      large.alt=img.alt||label;error.hidden=true;large.hidden=false;
+      if(available(img)) large.src=img.currentSrc||img.src;
+      else {large.removeAttribute(&#39;src&#39;);large.hidden=true;error.hidden=false;}
+    };
+    large.addEventListener(&#39;error&#39;,function () {large.hidden=true;error.hidden=false;});
+    large.addEventListener(&#39;load&#39;,function () {large.hidden=false;error.hidden=true;});
+    const change=function (delta) {const target=index+delta;if(target&gt;=0 &amp;&amp; target&lt;images.length){index=target;render();}};
+    prev.addEventListener(&#39;click&#39;,function () {change(-1);});next.addEventListener(&#39;click&#39;,function () {change(1);});
+    close.addEventListener(&#39;click&#39;,function () {dialog.close();});
+    dialog.addEventListener(&#39;click&#39;,function (event) {if(event.target===dialog)dialog.close();});
+    dialog.addEventListener(&#39;keydown&#39;,function (event) {
+      if(event.key===&#39;ArrowLeft&#39;||event.key===&#39;ArrowRight&#39;){event.preventDefault();change(event.key===&#39;ArrowLeft&#39;?-1:1);}
+    });
+    dialog.addEventListener(&#39;close&#39;,function () {large.removeAttribute(&#39;src&#39;);if(opener &amp;&amp; opener.isConnected) opener.focus({preventScroll:true});});
+    images.forEach(function (img,i) {
+      const original=slides[i];
+      const trigger=button((i+1)+&#39;번째 스크린샷 확대 보기&#39;,&#39;ms-gallery-zoom&#39;,&#39;zoom&#39;);
+      const media=img.closest(&#39;picture&#39;)||img;
+      const linked=img.closest(&#39;a, button, label, [role="button"], [contenteditable="true"]&#39;);
+      if(linked){
+        // Existing links retain their exact destination and normal click behavior.
+        if(original===linked || original.tagName===&#39;PICTURE&#39;) {
+          const wrapper=make(&#39;div&#39;,&#39;ms-gallery-slide&#39;); original.before(wrapper); wrapper.append(original,trigger);
+        } else {original.classList.add(&#39;ms-gallery-slide&#39;);original.append(trigger);}
+        trigger.classList.add(&#39;ms-gallery-zoom-separate&#39;);
+      } else {
+        trigger.classList.add(&#39;ms-gallery-image-button&#39;);
+        media.before(trigger);trigger.prepend(media);
+        // Direct img/picture becomes the slide&#39;s button; wrapped figures keep captions.
+        (original===media?trigger:original).classList.add(&#39;ms-gallery-slide&#39;);
+      }
+      const sync=function () {trigger.disabled=!available(img);};
+      img.addEventListener(&#39;load&#39;,sync);img.addEventListener(&#39;error&#39;,sync);sync();
+      trigger.addEventListener(&#39;click&#39;,function () {if(!available(img))return;index=i;opener=trigger;render();dialog.showModal();close.focus();});
+    });
   });
 })();
 </script>

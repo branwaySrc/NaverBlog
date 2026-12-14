@@ -1056,3 +1056,48 @@ body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-copy > :is(.app-p
   body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-product-fact { padding: 4px 8px; }
   body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-product-fact dd { font-size: 14px; }
 }
+
+/* Detail 03 — native scrolling, authored screenshots, accessible native dialog. */
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-screenshots[hidden],
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-detail section[hidden] { display: none; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-screenshots.ms-gallery-ready {
+  display: flex; gap: 16px; align-items: flex-start; min-width: 0; max-width: 100%;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-screenshots.ms-gallery-multiple {
+  overflow-x: auto; scroll-snap-type: x proximity; padding: 4px 0 8px; scrollbar-width: thin;
+  scrollbar-color: var(--color-border) var(--color-background);
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-ready > * { flex: 0 0 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-multiple > * { flex-basis: calc((100% - 16px) / 2); scroll-snap-align: start; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-ready img { display: block; width: 100% !important; height: auto !important; max-width: 100%; object-fit: contain; box-sizing: border-box; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-ready picture { display: block; max-width: 100%; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-ready .separator { max-width: 100%; margin: 0 !important; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-ready .separator a { display: block; max-width: 100%; margin: 0 !important; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-toolbar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 0 0 8px; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-count { color: var(--text-secondary); font: 400 12px/1.4 var(--font-family); margin-inline-end: auto; }
+body:not(#layout) .ms-gallery-control, body:not(#layout) .ms-gallery-zoom-separate { display: inline-flex; align-items: center; justify-content: center; width: 36px; min-height: 36px; padding: 8px; box-sizing: border-box; border: 0; border-radius: var(--radius-button); background: var(--color-hover); color: var(--text-primary); cursor: pointer; }
+body:not(#layout) .ms-gallery-control:disabled, body:not(#layout) .ms-gallery-zoom-separate:disabled { color: var(--text-disabled); background: var(--color-surface); cursor: default; }
+body:not(#layout) .ms-gallery-control:not(:disabled):hover, body:not(#layout) .ms-gallery-zoom-separate:not(:disabled):hover { color: var(--color-accent-text); }
+body:not(#layout) .ms-gallery-control[hidden], body:not(#layout) .ms-gallery-toolbar.ms-gallery-fits .ms-gallery-control { display: none; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-zoom-separate { margin-top: 8px; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-image-button { display: block; position: relative; width: 100%; max-width: 100%; padding: 0; border: 0; background: transparent; border-radius: var(--radius-card); text-align: start; cursor: zoom-in; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-image-button > svg { position: absolute; inset-inline-end: 8px; bottom: 8px; padding: 8px; width: 36px; height: 36px; box-sizing: border-box; background: var(--color-sidebar); color: var(--text-primary); border-radius: var(--radius-button); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-image-button:disabled { cursor: default; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-image-button:disabled > svg { display: none; }
+body:not(#layout) .ms-gallery-control:focus-visible, body:not(#layout) .ms-gallery-zoom:focus-visible, body:not(#layout) .ms-gallery-ready:focus-visible { outline: 2px solid var(--color-accent-text); outline-offset: -2px; }
+body:not(#layout) > .ms-gallery-dialog { box-sizing: border-box; width: min(1120px, calc(100% - 32px)); max-width: calc(100% - 32px); max-height: calc(100% - 32px); padding: 0; margin: auto; overflow: auto; color: var(--text-primary); background: var(--color-background); border: 1px solid var(--color-border); border-radius: var(--radius-card); }
+body:not(#layout) > .ms-gallery-dialog::backdrop { background: var(--color-background); opacity: .9; }
+body:has(> .ms-gallery-dialog[open]) { overflow: hidden; }
+body:not(#layout) .ms-gallery-panel { padding: 16px; }
+body:not(#layout) .ms-gallery-dialog-bar { display: flex; gap: 8px; align-items: center; margin-bottom: 16px; }
+body:not(#layout) .ms-gallery-status { margin-inline-end: auto; font: 400 12px/1.4 var(--font-family); color: var(--text-secondary); }
+body:not(#layout) .ms-gallery-stage { display: grid; place-items: center; min-width: 0; }
+body:not(#layout) .ms-gallery-large { display: block; width: auto; height: auto; max-width: 100%; max-height: 70vh; object-fit: contain; margin: 0 auto; padding: 0; border: 0; box-shadow: none; }
+body:not(#layout) .ms-gallery-large[hidden], body:not(#layout) .ms-gallery-error[hidden], body:not(#layout) .ms-gallery-caption[hidden] { display: none; }
+body:not(#layout) .ms-gallery-error, body:not(#layout) .ms-gallery-caption { margin: 12px 0 0; color: var(--text-secondary); font: 400 14px/1.6 var(--font-family); overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-multiple > * { flex-basis: 88%; }
+  body:not(#layout) .ms-gallery-control, body:not(#layout) .ms-gallery-zoom-separate { width: 44px; min-height: 44px; }
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-gallery-image-button > svg { width: 44px; height: 44px; }
+  body:not(#layout) .ms-gallery-panel { padding: 12px; }
+}
