@@ -980,6 +980,61 @@ body:not(#layout) .ms-search-results #Blog1 .blog-pager a:hover { background: va
   body:not(#layout) .ms-search-results #Blog1 .ms-results-header > .ms-results-reset { grid-column: 1; grid-row: auto; justify-self: start; }
   body:not(#layout) .ms-search-results #Blog1 .ms-results-reset:link, body:not(#layout) .ms-search-results #Blog1 .ms-results-reset:visited, body:not(#layout) .ms-search-results #Blog1 .blog-pager a { min-height: 44px; }
 }
+
+/* Phase 06 — responsive and native mobile presentation. Existing widgets stay intact. */
+body:not(#layout) .ms-shell .ms-drawer-backdrop { display: none; }
+body:not(#layout) .ms-catalog #Blog1 .mobile-date-outer { display: contents; }
+body:not(#layout) .ms-catalog #Blog1 .mobile-post-outer > a {
+  display: grid; grid-template-columns: minmax(0,1fr) 24px; gap: 4px 12px;
+  min-height: 64px; align-items: center; color: var(--text-primary); text-decoration: none;
+}
+body:not(#layout) .ms-catalog #Blog1 .mobile-index-title { grid-column: 1; min-width: 0; overflow-wrap: anywhere; }
+body:not(#layout) .ms-catalog #Blog1 .mobile-index-contents { grid-column: 1; display: flex; align-items: center; gap: 12px; min-width: 0; }
+body:not(#layout) .ms-catalog #Blog1 .mobile-index-thumbnail { float: none; flex: 0 0 64px; width: 64px; height: 64px; margin: 0; overflow: hidden; border-radius: var(--radius-icon); background: var(--color-surface); }
+body:not(#layout) .ms-catalog #Blog1 .mobile-index-thumbnail img { display: block; border: 0; padding: 0; box-shadow: none; }
+body:not(#layout) .ms-catalog #Blog1 .mobile-index-contents .post-body { min-width: 0; margin: 0; color: var(--text-secondary); font: 400 14px/1.6 var(--font-family); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+body:not(#layout) .ms-catalog #Blog1 .mobile-index-arrow { grid-column: 2; grid-row: 1 / span 2; float: none; margin: 0; color: var(--color-accent-text); font: 500 22px/1.4 var(--font-family); }
+body:not(#layout) .ms-catalog #Blog1 .mobile-index-comment { margin-top: 4px; }
+body:not(#layout) .ms-catalog #Blog1 .mobile-index-comment:empty { display: none; }
+body:not(#layout) .ms-catalog #Blog1 .mobile-index-comment a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 1023px) {
+  html.ms-drawer-open, html.ms-drawer-open body { overflow: hidden; }
+  body:not(#layout) .ms-shell .ms-mobile-bar {
+    position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: auto minmax(0,1fr) auto;
+    gap: 8px; min-height: 64px; padding: 8px 0; margin-bottom: 16px;
+    background: var(--color-background); border-bottom: 1px solid var(--color-border);
+  }
+  body:not(#layout) .ms-shell .ms-mobile-bar > a:not(.ms-mobile-search) {
+    grid-column: 2; justify-content: center; min-width: 0; font: 600 16px/1.4 var(--font-family);
+    color: var(--text-primary); overflow-wrap: anywhere; text-align: center;
+  }
+  body:not(#layout) .ms-shell .ms-mobile-bar .ms-mobile-search { grid-column: 3; white-space: nowrap; font: 500 14px/1.4 var(--font-family); }
+  body:not(#layout) .ms-shell .ms-menu-toggle, body:not(#layout) .ms-shell .ms-close-menu { min-height: 44px; min-width: 44px; }
+  body:not(#layout) .ms-shell .ms-drawer-backdrop:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 19; background: var(--color-background); opacity: .72; touch-action: none; }
+  .ms-nav-ready body:not(#layout) .ms-shell #ms-sidebar { overflow-y: auto; overscroll-behavior: contain; transition: transform 250ms ease-out, visibility 0s linear 250ms; }
+  .ms-nav-ready body:not(#layout) .ms-shell #ms-sidebar.ms-open { visibility: visible; transition: transform 250ms ease-out, visibility 0s; }
+  .ms-nav-ready body:not(#layout) .ms-shell #ms-sidebar .column-right-inner { padding-block-end: max(16px, env(safe-area-inset-bottom)); }
+  body:not(#layout) .ms-shell .ms-card-link,
+  body:not(#layout) .ms-shell .ms-detail-back,
+  body:not(#layout) .ms-shell .app-visit,
+  body:not(#layout) .ms-shell .ms-results-reset,
+  body:not(#layout) .ms-shell .blog-pager a { min-height: 44px; }
+  body:not(#layout) .ms-shell .blog-pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  body:not(#layout) .ms-shell .blog-pager > * { float: none; margin: 0; }
+  body:not(#layout) .ms-shell .blog-pager a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; padding: 8px 12px; }
+  body:not(#layout) .ms-shell .post-body table { display: block; overflow-x: auto; }
+  body:not(#layout) .ms-shell .post-body iframe, body:not(#layout) .ms-shell .post-body video { max-width: 100%; }
+  body:not(#layout) .ms-shell #comments, body:not(#layout) .ms-shell #comments iframe { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+}
+@media (max-width: 767px) {
+  body:not(#layout) .ms-shell .content-inner { padding: 16px; }
+  body:not(#layout) .ms-shell .ms-mobile-bar { margin-bottom: 16px; }
+  body:not(#layout) .ms-catalog #Blog1 .ms-card { grid-template-columns: 64px minmax(0,1fr); gap: 4px 12px; }
+  body:not(#layout) .ms-catalog #Blog1 .ms-card-icon { grid-row: 1 / span 2; align-self: start; }
+  body:not(#layout) .ms-catalog #Blog1 .ms-card-copy { grid-column: 2; }
+  body:not(#layout) .ms-catalog #Blog1 .ms-card-link { grid-column: 2; justify-self: end; }
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions .app-visit { max-width: 100%; }
+}
 ]]></b:skin>
 
     <b:template-skin>
@@ -2386,27 +2441,76 @@ head.appendChild(script);
   const menu = document.getElementById(&#39;ms-menu-toggle&#39;);
   const sidebar = document.getElementById(&#39;ms-sidebar&#39;);
   const closeMenu = document.getElementById(&#39;ms-close-menu&#39;);
-  if (!menu || !sidebar) return;
+  if (!menu || !sidebar || document.body.id === &#39;layout&#39;) return;
   const mobile = window.matchMedia(&#39;(max-width: 1023px)&#39;);
+  // Phase 06: the native sidebar remains usable without JavaScript.
+  const root = document.documentElement;
+  const backdrop = document.createElement(&#39;div&#39;);
+  backdrop.className = &#39;ms-drawer-backdrop&#39;;
+  backdrop.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+  backdrop.hidden = true;
+  sidebar.before(backdrop);
+  const inertNodes = [];
+  const restoreBackground = function () {
+    inertNodes.splice(0).forEach(function (node) { node.inert = false; });
+  };
+  const isolateBackground = function () {
+    for (let node = sidebar; node &amp;&amp; node !== document.body; node = node.parentElement) {
+      Array.from(node.parentElement.children).forEach(function (sibling) {
+        if (sibling === node || sibling === backdrop || sibling.inert || /^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(sibling.tagName)) return;
+        sibling.inert = true;
+        inertNodes.push(sibling);
+      });
+    }
+  };
+  const focusable = function () {
+    return Array.from(sidebar.querySelectorAll(&#39;a[href], button, input, select, textarea, [tabindex]&#39;)).filter(function (node) {
+      return !node.disabled &amp;&amp; node.tabIndex &gt;= 0 &amp;&amp; node.getClientRects().length &amp;&amp; getComputedStyle(node).visibility === &#39;visible&#39;;
+    });
+  };
   const setOpen = function (open, restore) {
+    open = !!open &amp;&amp; mobile.matches;
     sidebar.classList.toggle(&#39;ms-open&#39;, open);
+    root.classList.toggle(&#39;ms-drawer-open&#39;, open);
+    backdrop.hidden = !open;
     menu.setAttribute(&#39;aria-expanded&#39;, String(open));
     menu.textContent = open ? &#39;메뉴 닫기&#39; : &#39;메뉴&#39;;
-    if (open &amp;&amp; mobile.matches) {
-      const first = closeMenu || sidebar.querySelector(&#39;a, input, button&#39;);
+    if (open) {
+      sidebar.setAttribute(&#39;role&#39;, &#39;dialog&#39;);
+      sidebar.setAttribute(&#39;aria-modal&#39;, &#39;true&#39;);
+      sidebar.setAttribute(&#39;aria-label&#39;, &#39;솔루션 탐색 메뉴&#39;);
+      restoreBackground();
+      isolateBackground();
+      const first = closeMenu || focusable()[0];
       if (first) first.focus();
-    } else if (restore &amp;&amp; mobile.matches) menu.focus();
+    } else {
+      restoreBackground();
+      sidebar.removeAttribute(&#39;role&#39;);
+      sidebar.removeAttribute(&#39;aria-modal&#39;);
+      sidebar.removeAttribute(&#39;aria-label&#39;);
+      if (restore &amp;&amp; mobile.matches) menu.focus();
+    }
   };
   menu.addEventListener(&#39;click&#39;, function () { setOpen(!sidebar.classList.contains(&#39;ms-open&#39;), true); });
   if (closeMenu) closeMenu.addEventListener(&#39;click&#39;, function () { setOpen(false, true); });
+  backdrop.addEventListener(&#39;click&#39;, function () { setOpen(false, true); });
   document.addEventListener(&#39;keydown&#39;, function (event) {
-    if (event.key === &#39;Escape&#39; &amp;&amp; sidebar.classList.contains(&#39;ms-open&#39;)) setOpen(false, true);
+    if (!sidebar.classList.contains(&#39;ms-open&#39;)) return;
+    if (event.key === &#39;Escape&#39;) { event.preventDefault(); setOpen(false, true); }
+    if (event.key === &#39;Tab&#39;) {
+      const items = focusable();
+      const first = items[0], last = items[items.length - 1];
+      if (!first) { event.preventDefault(); return; }
+      if (event.shiftKey &amp;&amp; (document.activeElement === first || !sidebar.contains(document.activeElement))) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey &amp;&amp; (document.activeElement === last || !sidebar.contains(document.activeElement))) {
+        event.preventDefault(); first.focus();
+      }
+    }
   });
-  document.addEventListener(&#39;click&#39;, function (event) {
-    if (mobile.matches &amp;&amp; sidebar.classList.contains(&#39;ms-open&#39;) &amp;&amp; !sidebar.contains(event.target) &amp;&amp; !menu.contains(event.target)) setOpen(false, false);
-  });
-  if (mobile.addEventListener) mobile.addEventListener(&#39;change&#39;, function () { setOpen(false, false); });
-  else mobile.addListener(function () { setOpen(false, false); });
+  const resize = function () { setOpen(false, mobile.matches &amp;&amp; sidebar.contains(document.activeElement)); };
+  if (mobile.addEventListener) mobile.addEventListener(&#39;change&#39;, resize);
+  else mobile.addListener(resize);
   const current = new URL(window.location.href);
   // Route identity ignores Blogger pagination and mobile-view parameters.
   const pathOf = function (url) { return url.pathname.replace(/\/+$/, &#39;&#39;) || &#39;/&#39;; };
@@ -2440,8 +2544,14 @@ head.appendChild(script);
   // Enhance the existing list heading, never the Blogger query or result data.
   const catalog = document.querySelector(&#39;.ms-shell.ms-catalog&#39;);
   const blog = catalog &amp;&amp; catalog.querySelector(&#39;#Blog1&#39;);
-  const heading = blog &amp;&amp; blog.querySelector(&#39;.ms-list-heading&#39;);
+  let heading = blog &amp;&amp; blog.querySelector(&#39;.ms-list-heading&#39;);
   const posts = blog &amp;&amp; blog.querySelector(&#39;.blog-posts&#39;);
+  if (document.body.id !== &#39;layout&#39; &amp;&amp; posts &amp;&amp; !heading &amp;&amp; document.body.classList.contains(&#39;mobile&#39;) &amp;&amp; (isSearchPath || isHome)) {
+    heading = document.createElement(&#39;h2&#39;);
+    heading.className = &#39;ms-list-heading&#39;;
+    heading.textContent = &#39;등록된 솔루션&#39;;
+    posts.before(heading);
+  }
   if (document.body.id !== &#39;layout&#39; &amp;&amp; isSearchPath &amp;&amp; heading &amp;&amp; posts) {
     const hasPosts = !!posts.querySelector(&#39;.post-outer, .mobile-post-outer, .ms-card, .mobile-index-post, .post.hentry&#39;);
     catalog.classList.add(&#39;ms-search-results&#39;);

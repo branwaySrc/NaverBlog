@@ -8,27 +8,76 @@
   const menu = document.getElementById('ms-menu-toggle');
   const sidebar = document.getElementById('ms-sidebar');
   const closeMenu = document.getElementById('ms-close-menu');
-  if (!menu || !sidebar) return;
+  if (!menu || !sidebar || document.body.id === 'layout') return;
   const mobile = window.matchMedia('(max-width: 1023px)');
+  // Phase 06: the native sidebar remains usable without JavaScript.
+  const root = document.documentElement;
+  const backdrop = document.createElement('div');
+  backdrop.className = 'ms-drawer-backdrop';
+  backdrop.setAttribute('aria-hidden', 'true');
+  backdrop.hidden = true;
+  sidebar.before(backdrop);
+  const inertNodes = [];
+  const restoreBackground = function () {
+    inertNodes.splice(0).forEach(function (node) { node.inert = false; });
+  };
+  const isolateBackground = function () {
+    for (let node = sidebar; node && node !== document.body; node = node.parentElement) {
+      Array.from(node.parentElement.children).forEach(function (sibling) {
+        if (sibling === node || sibling === backdrop || sibling.inert || /^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(sibling.tagName)) return;
+        sibling.inert = true;
+        inertNodes.push(sibling);
+      });
+    }
+  };
+  const focusable = function () {
+    return Array.from(sidebar.querySelectorAll('a[href], button, input, select, textarea, [tabindex]')).filter(function (node) {
+      return !node.disabled && node.tabIndex >= 0 && node.getClientRects().length && getComputedStyle(node).visibility === 'visible';
+    });
+  };
   const setOpen = function (open, restore) {
+    open = !!open && mobile.matches;
     sidebar.classList.toggle('ms-open', open);
+    root.classList.toggle('ms-drawer-open', open);
+    backdrop.hidden = !open;
     menu.setAttribute('aria-expanded', String(open));
     menu.textContent = open ? '메뉴 닫기' : '메뉴';
-    if (open && mobile.matches) {
-      const first = closeMenu || sidebar.querySelector('a, input, button');
+    if (open) {
+      sidebar.setAttribute('role', 'dialog');
+      sidebar.setAttribute('aria-modal', 'true');
+      sidebar.setAttribute('aria-label', '솔루션 탐색 메뉴');
+      restoreBackground();
+      isolateBackground();
+      const first = closeMenu || focusable()[0];
       if (first) first.focus();
-    } else if (restore && mobile.matches) menu.focus();
+    } else {
+      restoreBackground();
+      sidebar.removeAttribute('role');
+      sidebar.removeAttribute('aria-modal');
+      sidebar.removeAttribute('aria-label');
+      if (restore && mobile.matches) menu.focus();
+    }
   };
   menu.addEventListener('click', function () { setOpen(!sidebar.classList.contains('ms-open'), true); });
   if (closeMenu) closeMenu.addEventListener('click', function () { setOpen(false, true); });
+  backdrop.addEventListener('click', function () { setOpen(false, true); });
   document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && sidebar.classList.contains('ms-open')) setOpen(false, true);
+    if (!sidebar.classList.contains('ms-open')) return;
+    if (event.key === 'Escape') { event.preventDefault(); setOpen(false, true); }
+    if (event.key === 'Tab') {
+      const items = focusable();
+      const first = items[0], last = items[items.length - 1];
+      if (!first) { event.preventDefault(); return; }
+      if (event.shiftKey && (document.activeElement === first || !sidebar.contains(document.activeElement))) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !sidebar.contains(document.activeElement))) {
+        event.preventDefault(); first.focus();
+      }
+    }
   });
-  document.addEventListener('click', function (event) {
-    if (mobile.matches && sidebar.classList.contains('ms-open') && !sidebar.contains(event.target) && !menu.contains(event.target)) setOpen(false, false);
-  });
-  if (mobile.addEventListener) mobile.addEventListener('change', function () { setOpen(false, false); });
-  else mobile.addListener(function () { setOpen(false, false); });
+  const resize = function () { setOpen(false, mobile.matches && sidebar.contains(document.activeElement)); };
+  if (mobile.addEventListener) mobile.addEventListener('change', resize);
+  else mobile.addListener(resize);
   const current = new URL(window.location.href);
   // Route identity ignores Blogger pagination and mobile-view parameters.
   const pathOf = function (url) { return url.pathname.replace(/\/+$/, '') || '/'; };
@@ -62,8 +111,14 @@
   // Enhance the existing list heading, never the Blogger query or result data.
   const catalog = document.querySelector('.ms-shell.ms-catalog');
   const blog = catalog && catalog.querySelector('#Blog1');
-  const heading = blog && blog.querySelector('.ms-list-heading');
+  let heading = blog && blog.querySelector('.ms-list-heading');
   const posts = blog && blog.querySelector('.blog-posts');
+  if (document.body.id !== 'layout' && posts && !heading && document.body.classList.contains('mobile') && (isSearchPath || isHome)) {
+    heading = document.createElement('h2');
+    heading.className = 'ms-list-heading';
+    heading.textContent = '등록된 솔루션';
+    posts.before(heading);
+  }
   if (document.body.id !== 'layout' && isSearchPath && heading && posts) {
     const hasPosts = !!posts.querySelector('.post-outer, .mobile-post-outer, .ms-card, .mobile-index-post, .post.hentry');
     catalog.classList.add('ms-search-results');
