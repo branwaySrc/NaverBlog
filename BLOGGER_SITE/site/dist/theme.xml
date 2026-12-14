@@ -6,41 +6,166 @@
   <b:include data="blog" name="all-head-content"/>
   <title><data:view.title.escaped/></title>
   <b:skin><![CDATA[
-:root{color-scheme:dark;--ms-bg:#171719;--ms-side:#222225;--ms-line:#36363b;--ms-text:#f5f5f7;--ms-muted:#a4a4ad;--ms-blue:#79b3ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--ms-bg);color:var(--ms-text);line-height:1.5}a{color:inherit;text-decoration:none}button,input{font:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--ms-blue);outline-offset:3px}.ms-skip{position:absolute;top:-100px;left:12px;z-index:99}.ms-skip:focus{top:12px;background:#111;padding:10px}.ms-sidebar{position:fixed;inset:0 auto 0 0;width:244px;background:var(--ms-side);border-right:1px solid var(--ms-line);padding:28px 18px;overflow:auto;z-index:10}.ms-brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:750;margin-bottom:28px;overflow-wrap:anywhere}.ms-brand span{background:#326be2;border-radius:11px;padding:2px 9px;color:#fff}.ms-sidebar form{display:flex;gap:6px;margin-bottom:28px}.ms-sidebar input{min-width:0;width:100%;background:#323237;border:0;border-radius:8px;padding:9px;color:inherit}.ms-sidebar button,.ms-mobile button{background:#333339;color:var(--ms-blue);border:0;border-radius:8px;padding:7px;cursor:pointer}.ms-sidebar nav p,.ms-intro span,.ms-hero span{font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--ms-muted)}.ms-nav{display:flex;justify-content:space-between;padding:10px;border-radius:8px;font-size:14px}.ms-nav:hover,.ms-nav[aria-current=page]{background:#36363d;color:var(--ms-blue)}.ms-nav span{color:var(--ms-muted)}.ms-main{margin-left:244px;padding:36px 40px;max-width:1550px}.ms-intro h1{font-size:40px;letter-spacing:-1.4px;margin:6px 0}.ms-intro p,.ms-empty{color:var(--ms-muted)}.ms-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:270px;background:radial-gradient(ellipse at 90% 20%,#365a92,transparent 60%),linear-gradient(130deg,#26354c,#202438);border-radius:22px;padding:32px;margin:24px 0 34px;overflow:hidden}.ms-hero h2{font-size:36px;line-height:1.18;letter-spacing:-1px;margin:10px 0}.ms-hero p{color:#cbd8ea}.ms-button{display:inline-block;border-radius:99px;padding:9px 17px;background:#edf3ff;color:#26334a;font-weight:700;font-size:14px}.ms-art{display:grid;grid-template-columns:repeat(2,72px);gap:14px;transform:rotate(-8deg);padding:10px}.ms-art i{display:grid;place-items:center;width:72px;height:72px;border-radius:20px;background:linear-gradient(140deg,#7b8eff,#3c49b7);font-style:normal;font-size:28px;font-weight:bold;box-shadow:0 12px 24px #0004}.ms-art i:nth-child(2){background:#258b8d}.ms-art i:nth-child(3){background:#bf6b42}.ms-art i:nth-child(4){background:#7256b9}.ms-section-title{border-top:1px solid var(--ms-line);padding-top:20px;margin:0 0 8px;font-size:24px}.ms-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}.ms-card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:13px;align-items:center;padding:18px 0;border-bottom:1px solid var(--ms-line)}.ms-icon{display:grid;place-items:center;width:64px;height:64px;border-radius:15px;background:#343e55;color:#cbdfff;font-size:26px;overflow:hidden}.ms-icon img{width:100%;height:100%;object-fit:cover}.ms-card h3{margin:0 0 3px;font-size:15px;overflow-wrap:anywhere}.ms-labels{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--ms-muted);margin-bottom:7px}.ms-open{display:inline-block;background:#333338;color:var(--ms-blue);border-radius:99px;padding:3px 14px;font-size:12px;font-weight:bold}.ms-pagination,.ms-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:30px;color:var(--ms-muted)}.ms-footer{border-top:1px solid var(--ms-line);padding-top:20px;font-size:12px}.ms-detail{max-width:860px;margin:auto}.ms-detail a{color:var(--ms-blue)}.ms-detail h1{overflow-wrap:anywhere;font-size:36px}.ms-post{overflow-wrap:anywhere;line-height:1.8}.ms-post img,.ms-post video,.ms-post iframe{max-width:100%}.ms-post img{height:auto}.ms-post pre{overflow:auto}.ms-mobile{display:none}@media(max-width:1080px){.ms-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ms-main{padding:28px}}@media(max-width:760px){.ms-mobile{display:flex;position:sticky;top:0;z-index:9;align-items:center;gap:14px;padding:10px 18px;background:var(--ms-side);border-bottom:1px solid var(--ms-line)}.ms-sidebar{display:none;top:51px}.ms-sidebar.ms-active{display:block}.ms-main{margin:0;padding:22px 18px}.ms-hero{padding:22px;min-height:225px}.ms-hero h2{font-size:28px}.ms-art{display:none}.ms-intro h1{font-size:32px}}@media(max-width:500px){.ms-grid{grid-template-columns:1fr}}
+:root {
+  color-scheme: dark;
+  --color-background: #111113;
+  --color-sidebar: #19191c;
+  --color-surface: #27272b;
+  --color-hover: #2c2c2e;
+  --color-border: #38383e;
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a1a6;
+  --text-tertiary: #8e8e93;
+  --text-disabled: #636366;
+  --color-accent: #0064ff;
+  --color-accent-hover: #0055dd;
+  --color-accent-active: #0048bb;
+  --color-accent-subtle: #10223d;
+  --color-accent-text: #7daeff;
+  --color-accent-foreground: #ffffff;
+  --color-success: #30d158;
+  --color-warning: #ffd60a;
+  --color-error: #ff453a;
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  --radius-button: 4px;
+  --radius-card: 6px;
+  --radius-icon: 8px;
+}
+* {box-sizing:border-box}
+body {margin:0;background:var(--color-background);color:var(--text-primary);font:400 14px/1.6 var(--font-family)}
+a {color:inherit;text-decoration:none}
+button,input {font:inherit}
+a,button,input {transition:background-color 150ms ease-out,color 150ms ease-out}
+a:focus-visible,button:focus-visible,input:focus-visible {outline:2px solid var(--color-accent-text);outline-offset:2px}
+.ms-meta {font:500 11px/1.4 var(--font-mono);color:var(--text-tertiary);letter-spacing:.06em}
+.ms-skip {position:fixed;left:16px;top:0;transform:translateY(-150%);z-index:50;padding:12px;background:var(--color-background)}
+.ms-skip:focus {transform:none}
+.ms-sidebar {position:fixed;inset:0 auto 0 0;width:240px;padding:24px 16px;overflow:auto;background:var(--color-sidebar);border-right:1px solid var(--color-border);z-index:20}
+.ms-brand {display:flex;align-items:center;gap:12px;font-size:22px;font-weight:650;line-height:1.3;margin-bottom:32px;overflow-wrap:anywhere}
+.ms-brand-mark {display:grid;place-items:center;flex:none;width:32px;height:32px;background:var(--color-accent);color:var(--color-accent-foreground);border-radius:var(--radius-button);font-size:16px;font-weight:600}
+.ms-sidebar form {display:flex;gap:4px;margin-bottom:32px}
+.ms-sidebar input {width:100%;min-width:0;height:36px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-button);padding:8px;color:var(--text-primary)}
+.ms-sidebar input::placeholder {color:var(--text-secondary)}
+.ms-sidebar button,.ms-mobile button {display:grid;place-items:center;flex:none;width:36px;height:36px;background:var(--color-surface);color:var(--text-primary);border:1px solid var(--color-border);border-radius:var(--radius-button);cursor:pointer}
+.ms-search-icon {position:relative;width:12px;height:12px;border:2px solid currentColor;border-radius:50%}
+.ms-search-icon::after {content:"";position:absolute;right:-4px;bottom:-3px;width:5px;height:2px;background:currentColor;transform:rotate(45deg)}
+.ms-menu-icon {width:16px;height:12px;border-block:2px solid currentColor;position:relative}
+.ms-menu-icon::after {content:"";position:absolute;top:3px;left:0;width:16px;height:2px;background:currentColor}
+.ms-sidebar nav p {margin:24px 0 8px}
+.ms-nav {display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;padding:8px 12px;border-left:3px solid transparent;border-radius:var(--radius-button);font:500 14px/1.4 var(--font-family);overflow-wrap:anywhere;color:var(--text-secondary)}
+.ms-nav:hover {background:var(--color-hover);color:var(--text-primary)}
+.ms-nav[aria-current=page] {border-left-color:var(--color-accent);background:var(--color-accent-subtle);color:var(--color-accent-text)}
+.ms-main {margin-left:240px;max-width:1440px;padding:32px;min-width:0}
+.ms-intro {border-bottom:1px solid var(--color-border);padding-bottom:24px;margin-bottom:32px}
+.ms-intro h1,.ms-detail h1 {font:700 32px/1.2 var(--font-family);margin:12px 0 8px;overflow-wrap:anywhere}
+.ms-intro p,.ms-hero p,.ms-guide p {margin:0;color:var(--text-secondary)}
+.ms-editorial {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;margin-bottom:32px}
+.ms-hero,.ms-guide {min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px;border:1px solid var(--color-border);border-radius:var(--radius-card);background:var(--color-sidebar)}
+.ms-hero {border-top:3px solid var(--color-accent)}
+.ms-hero h2 {font:700 28px/1.2 var(--font-family);margin:0}
+.ms-guide h2,.ms-section-title {font:650 22px/1.3 var(--font-family);margin:0}
+.ms-hero .ms-meta,.ms-guide .ms-meta,.ms-link {color:var(--color-accent-text)}
+.ms-button,.ms-open {display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:8px 12px;border-radius:var(--radius-button);font:600 14px/1.4 var(--font-family);margin-top:4px}
+.ms-button {background:var(--color-accent);color:var(--color-accent-foreground)}
+.ms-button:hover {background:var(--color-accent-hover)}
+.ms-button:active {background:var(--color-accent-active)}
+.ms-guide .ms-link {margin-top:auto}
+.ms-section-title {margin-bottom:16px}
+.ms-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.ms-card {min-width:0;display:grid;grid-template-columns:64px minmax(0,1fr);align-items:start;gap:12px;padding:12px;border:1px solid var(--color-border);border-radius:var(--radius-card);background:var(--color-sidebar)}
+.ms-icon {display:grid;place-items:center;width:64px;height:64px;background:var(--color-surface);border-radius:var(--radius-icon);overflow:hidden}
+.ms-icon img {width:100%;height:100%;object-fit:cover}
+.ms-card-copy {min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.ms-card h3 {font:600 16px/1.4 var(--font-family);margin:0;overflow-wrap:anywhere}
+.ms-card h3 a:hover,.ms-labels a:hover {color:var(--color-accent-text)}
+.ms-summary {font:400 14px/1.6 var(--font-family);margin:0;color:var(--text-secondary);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.ms-labels {display:flex;flex-wrap:wrap;gap:8px;font:500 11px/1.4 var(--font-mono);color:var(--text-secondary);overflow-wrap:anywhere}
+.ms-open {background:var(--color-hover);color:var(--color-accent-text);font-size:12px}
+.ms-open:hover {background:var(--color-accent-subtle)}
+.ms-empty {color:var(--text-secondary);margin:16px 0}
+.ms-pagination,.ms-footer {display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:32px}
+.ms-footer {padding-top:16px;border-top:1px solid var(--color-border);font-size:12px;color:var(--text-secondary)}
+.ms-link:hover {text-decoration:underline}
+.ms-detail {max-width:100%;overflow-wrap:anywhere}
+.ms-post {font:400 14px/1.6 var(--font-family);overflow-wrap:anywhere}
+.ms-post a {color:var(--color-accent-text);text-decoration:underline}
+.ms-post img,.ms-post video,.ms-post iframe {max-width:100%}
+.ms-post img {height:auto}
+.ms-post pre,.ms-post table {max-width:100%;overflow:auto}
+.ms-mobile {display:none}
+@media(min-width:1440px) {.ms-grid {grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1023px) {.ms-mobile {display:flex;position:sticky;top:0;z-index:21;align-items:center;gap:12px;padding:8px 16px;background:var(--color-sidebar);border-bottom:1px solid var(--color-border);font-weight:600}.ms-mobile button {width:44px;height:44px}.ms-sidebar {top:61px;max-width:100%;visibility:hidden;transform:translateX(-100%);transition:transform 250ms ease-out,visibility 250ms}.ms-sidebar.ms-active {visibility:visible;transform:none}.ms-main {margin:0;padding:24px}.ms-sidebar input,.ms-sidebar button,.ms-nav,.ms-button,.ms-open {min-height:44px}}
+@media(max-width:767px) {.ms-grid,.ms-editorial {grid-template-columns:1fr}.ms-main {padding:16px}.ms-link {display:inline-flex;align-items:center;min-height:44px}}
+@media(prefers-reduced-motion:reduce) {a,button,input,.ms-sidebar {transition:none}}
 ]]></b:skin>
 </head>
 <body>
   <a class="ms-skip" href="#ms-main">본문 바로가기</a>
-  <header class="ms-mobile"><button type="button" id="ms-toggle" aria-controls="ms-sidebar" aria-expanded="false" aria-label="메뉴">☰</button><a href="/"><data:blog.title/></a></header>
+  <header class="ms-mobile"><button type="button" id="ms-toggle" aria-controls="ms-sidebar" aria-expanded="false" aria-label="메뉴 열기"><span class="ms-menu-icon" aria-hidden="true"></span></button><a href="/"><data:blog.title/></a></header>
   <aside class="ms-sidebar" id="ms-sidebar">
-  <a class="ms-brand" href="/"><span aria-hidden="true">▦</span><data:blog.title/></a>
-  <form action="/search" method="get" role="search"><input type="search" name="q" aria-label="솔루션 검색" placeholder="솔루션 검색" required="required"/><button type="submit">검색</button></form>
-  <nav aria-label="탐색"><p>DISCOVER</p><a class="ms-nav" href="/">⌂　발견하기</a><a class="ms-nav" href="/search">▦　전체 솔루션</a><p>CATEGORIES</p>
-    <b:section id="categories" maxwidgets="1" showaddelement="no"><b:widget id="Label1" type="Label" version="2" locked="true" title="카테고리" visible="true"><b:includable id="main"><b:loop values="data:labels" var="label"><a class="ms-nav" expr:href="data:label.url"><data:label.name/><span><data:label.count/></span></a></b:loop></b:includable></b:widget></b:section>
+  <a class="ms-brand" href="/"><span class="ms-brand-mark" aria-hidden="true">M</span><data:blog.title/></a>
+  <form action="/search" method="get" role="search"><input type="search" name="q" aria-label="솔루션 검색" placeholder="솔루션 검색" required="required"/><button type="submit" aria-label="검색"><span class="ms-search-icon" aria-hidden="true"></span></button></form>
+  <nav aria-label="탐색"><p class="ms-meta">WORKSPACE</p><a class="ms-nav" href="/">발견하기</a><a class="ms-nav" href="/search">전체 솔루션</a><p class="ms-meta">CATEGORIES</p>
+    <b:section id="categories" maxwidgets="1" showaddelement="no"><b:widget id="Label1" type="Label" version="2" locked="true" title="카테고리" visible="true" mobile="yes"><b:includable id="main"><b:loop values="data:labels" var="label"><a class="ms-nav" expr:href="data:label.url"><data:label.name/><span class="ms-meta"><data:label.count/></span></a></b:loop></b:includable></b:widget></b:section>
   </nav>
 </aside>
   <main class="ms-main" id="ms-main">
     <b:if cond="data:view.isHomepage">
-      <header class="ms-intro"><span>DISCOVER / SOFTWARE</span><h1>발견하기</h1><p>당신의 작업을 바꾸는 디지털 솔루션.</p></header>
-      <section class="ms-hero"><div><span>CURATED DIRECTORY</span><h2>더 좋은 도구로,<br/>더 나은 일상을.</h2><p>AI, 디자인, 개발부터 업무 생산성까지.</p><a class="ms-button" href="#ms-solutions">솔루션 둘러보기</a></div><div class="ms-art" aria-hidden="true"><i>AI</i><i>✦</i><i>⌘</i><i>↗</i></div></section>
+      <header class="ms-intro"><span class="ms-meta">DIRECTORY / DISCOVER</span><h1>Find your next tool.</h1><p>일과 일상을 더 편리하게 만드는 디지털 솔루션.</p></header>
+      <div class="ms-editorial">
+        <section class="ms-hero"><span class="ms-meta">01 / DISCOVER</span><h2>더 나은 도구를 발견하다.</h2><p>AI, 디자인, 개발, 생산성 도구를 한곳에서 탐색하세요.</p><a class="ms-button" href="#ms-solutions">솔루션 둘러보기</a></section>
+        <section class="ms-guide"><span class="ms-meta">02 / EXPLORE</span><h2>필요한 도구 찾기</h2><p>검색과 카테고리로 원하는 솔루션을 찾아보세요.</p><a class="ms-link" href="/search">전체 솔루션 →</a></section>
+      </div>
     </b:if>
     <b:section id="main" class="main" maxwidgets="1" showaddelement="no">
-      <b:widget id="Blog1" type="Blog" version="2" locked="true" title="솔루션" visible="true">
+      <b:widget id="Blog1" type="Blog" version="2" locked="true" title="솔루션" visible="true" mobile="yes">
         <b:includable id="main" var="this">
           <b:if cond="data:view.isSingleItem">
-            <b:loop values="data:posts" var="post"><article class="ms-detail"><a href="/">← 발견하기</a><h1><data:post.title/></h1><div class="ms-post"><data:post.body/></div></article></b:loop>
+            <b:loop values="data:posts" var="post">
+              <article class="ms-detail"><a class="ms-link" href="/">← 발견하기</a><h1><data:post.title/></h1><div class="ms-post"><data:post.body/></div></article>
+            </b:loop>
           <b:else/>
-            <section id="ms-solutions"><h2 class="ms-section-title"><b:if cond="data:view.isHomepage">새로운 솔루션<b:else/><data:view.title/></b:if></h2><div class="ms-grid"><b:loop values="data:posts" var="post"><b:include data="post" name="solutionCard"/></b:loop></div><b:if cond="not data:posts"><p class="ms-empty">아직 등록된 솔루션이 없습니다.</p></b:if></section>
-            <nav class="ms-pagination" aria-label="게시글 페이지"><b:if cond="data:newerPageUrl"><a expr:href="data:newerPageUrl">← 이전</a></b:if><b:if cond="data:olderPageUrl"><a expr:href="data:olderPageUrl">다음 →</a></b:if></nav>
+            <section id="ms-solutions">
+              <h2 class="ms-section-title"><b:if cond="data:view.isHomepage">최근 등록된 솔루션<b:else/><data:view.title/></b:if></h2>
+              <b:if cond="data:posts">
+                <div class="ms-grid"><b:loop values="data:posts" var="post"><article class="ms-card">
+  <a class="ms-icon" expr:href="data:post.url" expr:aria-label="data:post.title"><b:if cond="data:post.featuredImage"><img expr:src="data:post.featuredImage" alt="" width="64" height="64" loading="lazy"/><b:else/><span class="ms-meta" aria-hidden="true">APP</span></b:if></a>
+  <div class="ms-card-copy">
+    <h3><a expr:href="data:post.url"><b:if cond="data:post.title"><data:post.title/><b:else/>제목 없는 솔루션</b:if></a></h3>
+    <b:if cond="data:post.snippets.short"><p class="ms-summary"><data:post.snippets.short/></p></b:if>
+    <b:if cond="data:post.labels"><div class="ms-labels"><b:loop values="data:post.labels" var="label"><a expr:href="data:label.url"><data:label.name/></a></b:loop></div></b:if>
+    <a class="ms-open" expr:href="data:post.url">상세보기 <span aria-hidden="true">→</span></a>
+  </div>
+</article></b:loop></div>
+              <b:else/>
+                <p class="ms-empty">표시할 게시글이 없습니다. <a class="ms-link" href="/search">전체 솔루션 확인</a></p>
+              </b:if>
+            </section>
+            <nav class="ms-pagination" aria-label="게시글 페이지"><b:if cond="data:newerPageUrl"><a class="ms-link" expr:href="data:newerPageUrl">← 이전</a></b:if><b:if cond="data:olderPageUrl"><a class="ms-link" expr:href="data:olderPageUrl">다음 →</a></b:if></nav>
           </b:if>
         </b:includable>
-        <b:includable id="solutionCard" var="post"><article class="ms-card"><a class="ms-icon" expr:href="data:post.url" expr:aria-label="data:post.title"><b:if cond="data:post.featuredImage"><img expr:src='resizeImage(data:post.featuredImage, 160, "1:1")' alt="" width="64" height="64" loading="lazy"/><b:else/>✦</b:if></a><div class="ms-card-copy"><h3><a expr:href="data:post.url"><data:post.title/></a></h3><div class="ms-labels"><b:loop values="data:post.labels" var="label"><a expr:href="data:label.url"><data:label.name/></a></b:loop></div><a class="ms-open" expr:href="data:post.url">보기</a></div></article></b:includable>
       </b:widget>
     </b:section>
-    <footer class="ms-footer"><span>© <data:blog.title/></span><span>Discover tools. Work smarter.</span></footer>
+    <footer class="ms-footer"><span>© <data:blog.title/></span><span class="ms-meta">DISCOVER / BUILD BETTER</span></footer>
   </main>
   <script type="text/javascript"><![CDATA[
-(()=>{const toggle=document.getElementById('ms-toggle'),sidebar=document.getElementById('ms-sidebar');if(!toggle||!sidebar)return;const setOpen=open=>{sidebar.classList.toggle('ms-active',open);toggle.setAttribute('aria-expanded',String(open));};toggle.addEventListener('click',()=>setOpen(!sidebar.classList.contains('ms-active')));document.addEventListener('keydown',event=>{if(event.key==='Escape'){setOpen(false);if(toggle.offsetWidth)toggle.focus();}});document.addEventListener('click',event=>{if(sidebar.classList.contains('ms-active')&&!sidebar.contains(event.target)&&!toggle.contains(event.target))setOpen(false);});for(const link of sidebar.querySelectorAll('a.ms-nav'))if(link.href===location.origin+location.pathname+location.search)link.setAttribute('aria-current','page');})();
+(()=>{
+  const toggle=document.getElementById('ms-toggle');
+  const sidebar=document.getElementById('ms-sidebar');
+  if(!toggle||!sidebar)return;
+  const mobile=matchMedia('(max-width: 1023px)');
+  const setOpen=open=>{sidebar.classList.toggle('ms-active',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');};
+  const close=restore=>{setOpen(false);if(restore&&mobile.matches)toggle.focus();};
+  toggle.addEventListener('click',()=>setOpen(!sidebar.classList.contains('ms-active')));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sidebar.classList.contains('ms-active'))close(true);});
+  document.addEventListener('click',e=>{if(mobile.matches&&sidebar.classList.contains('ms-active')&&!sidebar.contains(e.target)&&!toggle.contains(e.target))close(false);});
+  mobile.addEventListener('change',()=>close(false));
+  const normalize=value=>{const url=new URL(value,location.href);url.searchParams.delete('m');url.searchParams.delete('max-results');return url.pathname.replace(/\/$/,'')+'?'+url.searchParams.toString();};
+  for(const link of sidebar.querySelectorAll('a.ms-nav'))if(normalize(link.href)===normalize(location.href))link.setAttribute('aria-current','page');
+  const search=sidebar.querySelector('input[name="q"]');
+  if(search)search.value=new URLSearchParams(location.search).get('q')||'';
+})();
 ]]></script>
 </body>
 </html>

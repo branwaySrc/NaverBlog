@@ -15,20 +15,31 @@
   @@SIDEBAR@@
   <main class="ms-main" id="ms-main">
     <b:if cond="data:view.isHomepage">
-      <header class="ms-intro"><span>DISCOVER / SOFTWARE</span><h1>발견하기</h1><p>당신의 작업을 바꾸는 디지털 솔루션.</p></header>
-      <section class="ms-hero"><div><span>CURATED DIRECTORY</span><h2>더 좋은 도구로,<br/>더 나은 일상을.</h2><p>AI, 디자인, 개발부터 업무 생산성까지.</p><a class="ms-button" href="#ms-solutions">솔루션 둘러보기</a></div><div class="ms-art" aria-hidden="true"><i>AI</i><i>✦</i><i>⌘</i><i>↗</i></div></section>
+      <header class="ms-intro"><span class="ms-meta">DIRECTORY / DISCOVER</span><h1>Find your next tool.</h1><p>일과 일상을 더 편리하게 만드는 디지털 솔루션.</p></header>
+      <div class="ms-editorial">
+        <section class="ms-hero"><span class="ms-meta">01 / DISCOVER</span><h2>더 나은 도구를 발견하다.</h2><p>AI, 디자인, 개발, 생산성 도구를 한곳에서 탐색하세요.</p><a class="ms-button" href="#ms-solutions">솔루션 둘러보기</a></section>
+        <section class="ms-guide"><span class="ms-meta">02 / EXPLORE</span><h2>필요한 도구 찾기</h2><p>검색과 카테고리로 원하는 솔루션을 찾아보세요.</p><a class="ms-link" href="/search">전체 솔루션 →</a></section>
+      </div>
     </b:if>
     <b:section id="main" class="main" maxwidgets="1" showaddelement="no">
-      <b:widget id="Blog1" type="Blog" version="2" locked="true" title="솔루션" visible="true">
+      <b:widget id="Blog1" type="Blog" version="2" locked="true" title="솔루션" visible="true" mobile="yes">
         <b:includable id="main" var="this">
           <b:if cond="data:view.isSingleItem">
-            <b:loop values="data:posts" var="post"><article class="ms-detail"><a href="/">← 발견하기</a><h1><data:post.title/></h1><div class="ms-post"><data:post.body/></div></article></b:loop>
+            <b:loop values="data:posts" var="post">
+              <article class="ms-detail"><a class="ms-link" href="/">← 발견하기</a><h1><data:post.title/></h1><div class="ms-post"><data:post.body/></div></article>
+            </b:loop>
           <b:else/>
-            <section id="ms-solutions"><h2 class="ms-section-title"><b:if cond="data:view.isHomepage">새로운 솔루션<b:else/><data:view.title/></b:if></h2><div class="ms-grid"><b:loop values="data:posts" var="post"><b:include data="post" name="solutionCard"/></b:loop></div><b:if cond="not data:posts"><p class="ms-empty">아직 등록된 솔루션이 없습니다.</p></b:if></section>
-            <nav class="ms-pagination" aria-label="게시글 페이지"><b:if cond="data:newerPageUrl"><a expr:href="data:newerPageUrl">← 이전</a></b:if><b:if cond="data:olderPageUrl"><a expr:href="data:olderPageUrl">다음 →</a></b:if></nav>
+            <section id="ms-solutions">
+              <h2 class="ms-section-title"><b:if cond="data:view.isHomepage">최근 등록된 솔루션<b:else/><data:view.title/></b:if></h2>
+              <b:if cond="data:posts">
+                <div class="ms-grid"><b:loop values="data:posts" var="post">@@CARD@@</b:loop></div>
+              <b:else/>
+                <p class="ms-empty">표시할 게시글이 없습니다. <a class="ms-link" href="/search">전체 솔루션 확인</a></p>
+              </b:if>
+            </section>
+            <nav class="ms-pagination" aria-label="게시글 페이지"><b:if cond="data:newerPageUrl"><a class="ms-link" expr:href="data:newerPageUrl">← 이전</a></b:if><b:if cond="data:olderPageUrl"><a class="ms-link" expr:href="data:olderPageUrl">다음 →</a></b:if></nav>
           </b:if>
         </b:includable>
-        @@CARD@@
       </b:widget>
     </b:section>
     @@FOOTER@@
