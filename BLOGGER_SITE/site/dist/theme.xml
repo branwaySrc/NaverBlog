@@ -955,6 +955,31 @@ body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-outer:has(> .ms-detail
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .app-screenshots > :only-child { grid-column: 1 / -1; }
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-logo a { height: 100%; }
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-logo img { width: 100% !important; height: 100% !important; }
+
+/* Phase 05: search / category presentation, native Blogger routes and pager untouched. */
+body:not(#layout) .ms-shell.ms-search-results .header-outer,
+body:not(#layout) .ms-shell.ms-search-results #FeaturedPost1,
+body:not(#layout) .ms-shell.ms-search-results #Blog1 .status-msg-wrap,
+body:not(#layout) .ms-shell.ms-search-results #Blog1 .feed-links { display: none; }
+body:not(#layout) .ms-search-results #Blog1 { margin: 0 !important; min-width: 0; }
+body:not(#layout) .ms-search-results #Blog1 .ms-results-header { margin: 0 0 24px; padding: 0 0 16px; border-bottom: 1px solid var(--color-border); display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 16px; align-items: center; }
+body:not(#layout) .ms-search-results #Blog1 .ms-results-header .ms-list-heading { grid-column: 1; margin: 0; font: 700 32px/1.2 var(--font-family); color: var(--text-primary); overflow-wrap: anywhere; }
+body:not(#layout) .ms-search-results #Blog1 .ms-results-context { grid-column: 1; margin: 0; font: 400 14px/1.6 var(--font-family); color: var(--text-secondary); overflow-wrap: anywhere; }
+body:not(#layout) .ms-search-results #Blog1 .ms-results-reset:link, body:not(#layout) .ms-search-results #Blog1 .ms-results-reset:visited { display: inline-flex; align-items: center; min-height: 36px; color: var(--color-accent-text); font: 500 14px/1.4 var(--font-family); text-decoration: none; }
+body:not(#layout) .ms-search-results #Blog1 .ms-results-header > .ms-results-reset { grid-column: 2; grid-row: 1 / span 2; justify-self: end; }
+body:not(#layout) .ms-search-results #Blog1 .ms-results-reset:hover { text-decoration: underline; }
+body:not(#layout) .ms-search-results #Blog1 .ms-results-empty { grid-column: 1 / -1; min-width: 0; padding: 32px 0; border-bottom: 1px solid var(--color-border); }
+body:not(#layout) .ms-search-results #Blog1 .ms-results-empty h2 { margin: 0 0 8px; font: 650 22px/1.3 var(--font-family); color: var(--text-primary); }
+body:not(#layout) .ms-search-results #Blog1 .ms-results-empty p { margin: 0 0 12px; color: var(--text-secondary); font: 400 14px/1.6 var(--font-family); }
+body:not(#layout) .ms-search-results #Blog1 .blog-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 24px; padding: 16px 0; border-top: 1px solid var(--color-border); }
+body:not(#layout) .ms-search-results #Blog1 .blog-pager > * { float: none; margin: 0; min-width: 0; }
+body:not(#layout) .ms-search-results #Blog1 .blog-pager a { display: inline-flex; align-items: center; min-height: 36px; padding: 8px 12px; border-radius: var(--radius-button); background: var(--color-surface); color: var(--color-accent-text); font: 500 14px/1.4 var(--font-family); }
+body:not(#layout) .ms-search-results #Blog1 .blog-pager a:hover { background: var(--color-hover); }
+@media (max-width: 767px) {
+  body:not(#layout) .ms-search-results #Blog1 .ms-results-header { grid-template-columns: minmax(0,1fr); }
+  body:not(#layout) .ms-search-results #Blog1 .ms-results-header > .ms-results-reset { grid-column: 1; grid-row: auto; justify-self: start; }
+  body:not(#layout) .ms-search-results #Blog1 .ms-results-reset:link, body:not(#layout) .ms-search-results #Blog1 .ms-results-reset:visited, body:not(#layout) .ms-search-results #Blog1 .blog-pager a { min-height: 44px; }
+}
 ]]></b:skin>
 
     <b:template-skin>
@@ -2383,18 +2408,79 @@ head.appendChild(script);
   if (mobile.addEventListener) mobile.addEventListener(&#39;change&#39;, function () { setOpen(false, false); });
   else mobile.addListener(function () { setOpen(false, false); });
   const current = new URL(window.location.href);
-  const normalize = function (url) {
-    const value = new URL(url, current.href);
-    value.searchParams.delete(&#39;m&#39;);
-    value.searchParams.delete(&#39;max-results&#39;);
-    return value.pathname.replace(/\/$/, &#39;&#39;) + &#39;?&#39; + value.searchParams.toString();
+  // Route identity ignores Blogger pagination and mobile-view parameters.
+  const pathOf = function (url) { return url.pathname.replace(/\/+$/, &#39;&#39;) || &#39;/&#39;; };
+  const decodeLabel = function (path) {
+    const prefix = &#39;/search/label/&#39;;
+    if (!path.startsWith(prefix)) return &#39;&#39;;
+    try { return decodeURIComponent(path.slice(prefix.length)); }
+    catch (_) { return path.slice(prefix.length); }
   };
-  sidebar.querySelectorAll(&#39;a.ms-nav-link, #Label1 a&#39;).forEach(function (link) {
-    if (normalize(link.href) === normalize(current.href)) link.setAttribute(&#39;aria-current&#39;, &#39;page&#39;);
+  const path = pathOf(current);
+  const labelName = decodeLabel(path);
+  const query = (current.searchParams.get(&#39;q&#39;) || &#39;&#39;).trim();
+  const isSearchPath = path === &#39;/search&#39; || !!labelName;
+  const isHome = path === &#39;/&#39;;
+  const kind = isSearchPath ? (labelName ? &#39;label&#39; : query ? &#39;query&#39; : &#39;all&#39;) : isHome ? &#39;home&#39; : &#39;&#39;;
+  sidebar.querySelectorAll(&#39;a.ms-nav-link, #Label1 a, #Label1 li &gt; span:first-child, #Label1 .label-size &gt; span:first-child&#39;).forEach(function (link) {
+    link.removeAttribute(&#39;aria-current&#39;);
+    let active = false;
+    if (link.classList.contains(&#39;ms-nav-discover&#39;)) active = kind === &#39;home&#39;;
+    else if (link.classList.contains(&#39;ms-nav-all&#39;)) active = kind === &#39;all&#39; || kind === &#39;query&#39;;
+    else if (kind === &#39;label&#39;) {
+      if (link.tagName === &#39;A&#39;) {
+        try { active = decodeLabel(pathOf(new URL(link.href, current.href))) === labelName; }
+        catch (_) { active = false; }
+      } else active = link.textContent.trim() === labelName;
+    }
+    if (active) link.setAttribute(&#39;aria-current&#39;, &#39;page&#39;);
   });
-  sidebar.querySelectorAll(&#39;#Label1 li &gt; span:first-child&#39;).forEach(function (label) { label.setAttribute(&#39;aria-current&#39;, &#39;page&#39;); });
   const input = sidebar.querySelector(&#39;input[name="q"]&#39;);
   if (input) input.value = current.searchParams.get(&#39;q&#39;) || &#39;&#39;;
+  // Enhance the existing list heading, never the Blogger query or result data.
+  const catalog = document.querySelector(&#39;.ms-shell.ms-catalog&#39;);
+  const blog = catalog &amp;&amp; catalog.querySelector(&#39;#Blog1&#39;);
+  const heading = blog &amp;&amp; blog.querySelector(&#39;.ms-list-heading&#39;);
+  const posts = blog &amp;&amp; blog.querySelector(&#39;.blog-posts&#39;);
+  if (document.body.id !== &#39;layout&#39; &amp;&amp; isSearchPath &amp;&amp; heading &amp;&amp; posts) {
+    const hasPosts = !!posts.querySelector(&#39;.post-outer, .mobile-post-outer, .ms-card, .mobile-index-post, .post.hentry&#39;);
+    catalog.classList.add(&#39;ms-search-results&#39;);
+    const header = document.createElement(&#39;div&#39;);
+    header.className = &#39;ms-results-header&#39;;
+    heading.before(header);
+    header.appendChild(heading);
+    heading.textContent = kind === &#39;label&#39; ? labelName : kind === &#39;query&#39; ? &#39;검색 결과&#39; : &#39;전체 솔루션&#39;;
+    if (kind === &#39;query&#39; || kind === &#39;label&#39;) {
+      const context = document.createElement(&#39;p&#39;);
+      context.className = &#39;ms-results-context&#39;;
+      context.textContent = kind === &#39;query&#39; ? &#39;“&#39; + query + &#39;”&#39; : &#39;카테고리&#39;;
+      if (kind === &#39;label&#39;) header.insertBefore(context, heading);
+      else header.appendChild(context);
+      const reset = document.createElement(&#39;a&#39;);
+      reset.className = &#39;ms-results-reset&#39;;
+      reset.href = &#39;/search&#39;;
+      reset.textContent = &#39;전체 솔루션 보기&#39;;
+      if (hasPosts) header.appendChild(reset);
+    }
+    // Keep native message markup as a fallback; only replace its presentation here.
+    if (!hasPosts) {
+      const empty = document.createElement(&#39;div&#39;);
+      empty.className = &#39;ms-results-empty&#39;;
+      const title = document.createElement(&#39;h2&#39;);
+      title.textContent = kind === &#39;query&#39; ? &#39;검색 결과가 없습니다.&#39; : &#39;등록된 솔루션이 없습니다.&#39;;
+      const description = document.createElement(&#39;p&#39;);
+      description.textContent = kind === &#39;query&#39; ? &#39;다른 검색어로 검색하거나 전체 솔루션을 확인해 보세요.&#39; : &#39;다른 카테고리 또는 전체 솔루션을 확인해 보세요.&#39;;
+      empty.append(title, description);
+      if (kind !== &#39;all&#39;) {
+        const link = document.createElement(&#39;a&#39;);
+        link.className = &#39;ms-results-reset&#39;;
+        link.href = &#39;/search&#39;;
+        link.textContent = &#39;전체 솔루션 보기&#39;;
+        empty.appendChild(link);
+      }
+      posts.appendChild(empty);
+    }
+  }
   document.documentElement.classList.add(&#39;ms-nav-ready&#39;);
 })();
 

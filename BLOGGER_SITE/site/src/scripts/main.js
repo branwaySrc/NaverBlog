@@ -30,18 +30,79 @@
   if (mobile.addEventListener) mobile.addEventListener('change', function () { setOpen(false, false); });
   else mobile.addListener(function () { setOpen(false, false); });
   const current = new URL(window.location.href);
-  const normalize = function (url) {
-    const value = new URL(url, current.href);
-    value.searchParams.delete('m');
-    value.searchParams.delete('max-results');
-    return value.pathname.replace(/\/$/, '') + '?' + value.searchParams.toString();
+  // Route identity ignores Blogger pagination and mobile-view parameters.
+  const pathOf = function (url) { return url.pathname.replace(/\/+$/, '') || '/'; };
+  const decodeLabel = function (path) {
+    const prefix = '/search/label/';
+    if (!path.startsWith(prefix)) return '';
+    try { return decodeURIComponent(path.slice(prefix.length)); }
+    catch (_) { return path.slice(prefix.length); }
   };
-  sidebar.querySelectorAll('a.ms-nav-link, #Label1 a').forEach(function (link) {
-    if (normalize(link.href) === normalize(current.href)) link.setAttribute('aria-current', 'page');
+  const path = pathOf(current);
+  const labelName = decodeLabel(path);
+  const query = (current.searchParams.get('q') || '').trim();
+  const isSearchPath = path === '/search' || !!labelName;
+  const isHome = path === '/';
+  const kind = isSearchPath ? (labelName ? 'label' : query ? 'query' : 'all') : isHome ? 'home' : '';
+  sidebar.querySelectorAll('a.ms-nav-link, #Label1 a, #Label1 li > span:first-child, #Label1 .label-size > span:first-child').forEach(function (link) {
+    link.removeAttribute('aria-current');
+    let active = false;
+    if (link.classList.contains('ms-nav-discover')) active = kind === 'home';
+    else if (link.classList.contains('ms-nav-all')) active = kind === 'all' || kind === 'query';
+    else if (kind === 'label') {
+      if (link.tagName === 'A') {
+        try { active = decodeLabel(pathOf(new URL(link.href, current.href))) === labelName; }
+        catch (_) { active = false; }
+      } else active = link.textContent.trim() === labelName;
+    }
+    if (active) link.setAttribute('aria-current', 'page');
   });
-  sidebar.querySelectorAll('#Label1 li > span:first-child').forEach(function (label) { label.setAttribute('aria-current', 'page'); });
   const input = sidebar.querySelector('input[name="q"]');
   if (input) input.value = current.searchParams.get('q') || '';
+  // Enhance the existing list heading, never the Blogger query or result data.
+  const catalog = document.querySelector('.ms-shell.ms-catalog');
+  const blog = catalog && catalog.querySelector('#Blog1');
+  const heading = blog && blog.querySelector('.ms-list-heading');
+  const posts = blog && blog.querySelector('.blog-posts');
+  if (document.body.id !== 'layout' && isSearchPath && heading && posts) {
+    const hasPosts = !!posts.querySelector('.post-outer, .mobile-post-outer, .ms-card, .mobile-index-post, .post.hentry');
+    catalog.classList.add('ms-search-results');
+    const header = document.createElement('div');
+    header.className = 'ms-results-header';
+    heading.before(header);
+    header.appendChild(heading);
+    heading.textContent = kind === 'label' ? labelName : kind === 'query' ? '검색 결과' : '전체 솔루션';
+    if (kind === 'query' || kind === 'label') {
+      const context = document.createElement('p');
+      context.className = 'ms-results-context';
+      context.textContent = kind === 'query' ? '“' + query + '”' : '카테고리';
+      if (kind === 'label') header.insertBefore(context, heading);
+      else header.appendChild(context);
+      const reset = document.createElement('a');
+      reset.className = 'ms-results-reset';
+      reset.href = '/search';
+      reset.textContent = '전체 솔루션 보기';
+      if (hasPosts) header.appendChild(reset);
+    }
+    // Keep native message markup as a fallback; only replace its presentation here.
+    if (!hasPosts) {
+      const empty = document.createElement('div');
+      empty.className = 'ms-results-empty';
+      const title = document.createElement('h2');
+      title.textContent = kind === 'query' ? '검색 결과가 없습니다.' : '등록된 솔루션이 없습니다.';
+      const description = document.createElement('p');
+      description.textContent = kind === 'query' ? '다른 검색어로 검색하거나 전체 솔루션을 확인해 보세요.' : '다른 카테고리 또는 전체 솔루션을 확인해 보세요.';
+      empty.append(title, description);
+      if (kind !== 'all') {
+        const link = document.createElement('a');
+        link.className = 'ms-results-reset';
+        link.href = '/search';
+        link.textContent = '전체 솔루션 보기';
+        empty.appendChild(link);
+      }
+      posts.appendChild(empty);
+    }
+  }
   document.documentElement.classList.add('ms-nav-ready');
 })();
 
