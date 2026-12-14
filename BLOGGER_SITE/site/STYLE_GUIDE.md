@@ -1,6 +1,6 @@
 # Blogger Site Style Guide
 
-Version: 1.1 — Industrial Editorial Blue
+Version: 1.2 — Industrial Editorial Blue
 Scope: /BLOGGER_SITE/site/**
 Reference: [App Store Web](https://apps.apple.com/) · [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/)
 
@@ -70,7 +70,10 @@ Reference: [App Store Web](https://apps.apple.com/) · [Apple Human Interface Gu
 | Hero title | 28px | 700 | 1.2 |
 | Section title | 22px | 650 | 1.3 |
 | Card title | 16px | 600 | 1.4 |
-| Navigation | 14px | 500 | 1.4 |
+| Navigation | 17px | 500 | 1.4 |
+| Sidebar brand | 20px | 700 | 1.4 |
+| Sidebar category heading | 14px | 600 | 1.4 |
+| Sidebar search | 16px | 400 | 1.4 |
 | Body | 14px | 400 | 1.6 |
 | Caption | 12px | 400 | 1.4 |
 | Metadata | 11px | 500 | 1.4 |
@@ -80,14 +83,16 @@ Reference: [App Store Web](https://apps.apple.com/) · [Apple Human Interface Gu
 ## 4. Layout & Spacing
 | Element | Specification |
 |---|---|
-| Sidebar width | 240px |
+| Sidebar width | 260px |
 | Sidebar padding | 16px |
 | Main content padding | 32px |
 | Main content max width | 1440px |
 | Section gap | 32px |
 | Grid gap | 24px |
-| Navigation height | 36px (desktop visual) |
-| Search height | 36px (desktop visual) |
+| Navigation height | 최소 48px |
+| Navigation icon | 22 × 22px |
+| Sidebar brand mark | 40 × 40px |
+| Search height | 최소 44px (모바일 검색 버튼도 최소 44px) |
 
 - 기본 여백 단위는 4px이며 4, 8, 12, 16, 24, 32, 48, 64px를 사용한다. 규정된 요소 치수와 1px 구분선 등은 여백 규칙과 별개다.
 - 탐색 영역은 왼쪽, 주요 콘텐츠는 오른쪽에 배치한다. 추천 영역과 일반 솔루션 목록을 구분한다.
@@ -132,9 +137,10 @@ Reference: [App Store Web](https://apps.apple.com/) · [Apple Human Interface Gu
 
 ### Navigation / Search / Category Chips
 - Sidebar: 브랜드, 검색, 주요 탐색, 카테고리 순서. 현재 위치는 좌측 수직 --color-accent 인디케이터, --color-accent-subtle 배경 및 --color-accent-text 전경으로 표현한다. 현재 위치를 의미 속성으로도 표시한다.
+- 사이드바의 일반 메뉴는 --text-primary, 선택된 메뉴는 --color-accent-text를 사용한다. 검색·메뉴 사이 간격은 16px, 카테고리 헤더 상단 간격은 24px로 한다. 중복된 영어 그룹 제목은 제거하고 Blogger Label1의 기존 카테고리 제목을 한 번만 표시한다. 실제 위젯과 라벨 데이터는 보존한다.
 - Search: --color-surface 배경, 1px --color-border, 4px 모서리, 검색 아이콘 및 명확한 입력 라벨.
 - Category chips: 4px 모서리와 --color-surface 기본 배경, 선택 시 --color-accent 배경 및 --color-accent-foreground 전경을 사용한다.
-- 아이콘은 일관된 단일 스타일을 사용하며 장식용 이모지를 사용하지 않는다.
+- 아이콘은 일관된 단일 스타일을 사용하며 장식용 이모지를 사용하지 않는다. 사이드바·검색·모바일 메뉴는 기존 Lucide UI 아이콘을 22px로 사용한다. 앱 로고는 실제 등록 이미지이며 기존 대체 표시는 유지한다.
 - 모바일 Drawer는 메뉴 버튼과 닫기 동작을 제공한다.
 
 ## 6. Interaction & Motion

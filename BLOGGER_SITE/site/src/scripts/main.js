@@ -45,12 +45,62 @@
   document.documentElement.classList.add('ms-nav-ready');
 })();
 
-// Recover from missing or broken card images, including cached failures.
+// Extract only list metadata. Never mutate the full post or Blogger widgets.
 (function () {
-  document.querySelectorAll('.ms-card-icon img').forEach(function (img) {
-    const sync = function () { img.hidden = img.complete && img.naturalWidth === 0; };
-    img.addEventListener('error', function () { img.hidden = true; });
-    img.addEventListener('load', function () { img.hidden = false; });
-    sync();
+  const cleanText = function (value) { return String(value || '').replace(/\s+/g, ' ').trim(); };
+  const imageUrl = function (value) {
+    if (!value) return '';
+    try {
+      const url = new URL(value, document.baseURI);
+      return /^(https?:)$/.test(url.protocol) ? url.href : '';
+    } catch (_) { return ''; }
+  };
+  const excluded = '.app-detail, .app-icon, .app-category, .app-pricing, .app-visit, img, picture, svg, video, audio, iframe, object, embed, script, style, noscript, button, input, [hidden]';
+  const getText = function (node) {
+    if (!node) return '';
+    const copy = node.cloneNode(true);
+    copy.querySelectorAll(excluded).forEach(function (element) { element.remove(); });
+    const walker = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT);
+    const parts = [];
+    while (walker.nextNode()) parts.push(walker.currentNode.nodeValue);
+    return cleanText(parts.join(' '));
+  };
+  document.querySelectorAll('.ms-catalog #Blog1 .ms-card').forEach(function (card) {
+    const source = card.querySelector('.ms-card-source');
+    const description = card.querySelector('.ms-card-description');
+    const pricing = card.querySelector('.ms-card-pricing');
+    const icon = card.querySelector('.ms-card-icon');
+    let img = icon && icon.querySelector('img');
+    if (source) {
+      const summary = source.querySelector('.app-summary') || source;
+      const explicitLogo = summary.querySelector('img.app-icon, .app-icon img');
+      const explicitDescription = summary.querySelector('.app-description');
+      const explicitPrice = summary.querySelector('.app-pricing');
+      const text = getText(explicitDescription) || getText(summary) || cleanText(description && description.textContent);
+      if (description) { description.textContent = text; description.hidden = !text; }
+      if (pricing && explicitPrice) {
+        const price = getText(explicitPrice);
+        pricing.textContent = price;
+        pricing.hidden = !price;
+      }
+      if (icon && explicitLogo) {
+        const url = imageUrl(explicitLogo.getAttribute('src'));
+        if (img) img.remove();
+        img = null;
+        if (url) {
+          img = document.createElement('img');
+          img.alt = ''; img.width = 64; img.height = 64; img.loading = 'lazy';
+          img.src = url;
+          icon.appendChild(img);
+        }
+      }
+      source.remove();
+    }
+    if (img) {
+      const sync = function () { img.hidden = img.complete && img.naturalWidth === 0; };
+      img.addEventListener('error', function () { img.hidden = true; });
+      img.addEventListener('load', function () { img.hidden = false; });
+      sync();
+    }
   });
 })();

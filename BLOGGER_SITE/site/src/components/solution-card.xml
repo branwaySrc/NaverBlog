@@ -11,10 +11,14 @@
     </a>
     <div class='ms-card-copy'>
       <h3 class='post-title entry-title' itemprop='name'><a expr:href='data:post.url' itemprop='url'><b:if cond='data:post.title'><data:post.title/><b:else/>제목 없는 솔루션</b:if></a></h3>
-      <b:if cond='data:post.hasJumpLink'>
-        <div class='ms-card-summary' itemprop='description'><data:post.body/></div>
-      <b:elseif cond='data:post.snippet'/>
+      <b:if cond='data:post.snippet'>
         <p class='ms-card-description' itemprop='description'><data:post.snippet/></p>
+      <b:else/>
+        <p class='ms-card-description' hidden='hidden' itemprop='description'/>
+      </b:if>
+      <span class='ms-card-pricing' hidden='hidden'/>
+      <b:if cond='data:post.hasJumpLink'>
+        <div aria-hidden='true' class='ms-card-source' hidden='hidden'><data:post.body/></div>
       </b:if>
     </div>
     <a class='ms-card-link' expr:href='data:post.url'>상세보기 <svg aria-hidden="true" focusable="false" class="ms-ui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>

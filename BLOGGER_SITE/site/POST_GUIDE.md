@@ -1,13 +1,13 @@
-# Solution Post Guide v1.0
+# Solution Post Guide v1.1
 
 Blogger Simple 기반 솔루션 디렉터리의 게시글 작성 규격. 한 게시글은 한 솔루션을 소개한다.
 
 ## 작성 방법
 - Blogger 제목: 솔루션 이름. 라벨: 실제 카테고리(예: Design, Development). 게시 상태: 게시 완료.
 - 본문은 HTML 보기에서 아래 구조로 작성한다. 실제 이미지 URL, 설명, 가격 유형 및 공식 사이트로 교체한다.
-- 첫 이미지는 정사각형 앱 로고를 사용한다. Blogger가 제공하는 firstImageUrl/thumbnailUrl을 카드의 대표 이미지로 사용하며 없으면 APP 대체 표시가 나타난다.
+- 앱 로고는 Blogger에 직접 업로드한 정사각형 이미지(권장 256×256px)를 사용한다. HTML 보기에서 해당 img에 class="app-icon"을 지정하고 app-summary 내부에, Jump Break 앞에 배치한다. 명시한 app-icon을 목록 로고로 우선 사용한다. 클래스가 없으면 Blogger firstImageUrl/thumbnailUrl을 사용한다(스크린샷도 첫 이미지일 경우 선택될 수 있음). 이미지가 없거나 실패하면 APP 대체 표시가 나타난다.
 - app-summary 뒤에는 Blogger Jump Break(더보기)를 삽입한다. HTML 보기의 `<!--more-->` 또는 편집기 더보기 삽입 기능을 사용하고 저장 후 구분선이 유지되는지 확인한다.
-- 가격은 확인된 실제 유형(Free, Freemium, Paid 등)만 적는다. 확인되지 않은 경우 app-pricing 요소를 생략한다. 카테고리 탐색은 Blogger 라벨을 기준으로 한다.
+- 스크린샷과 상세 이미지는 Jump Break 뒤의 app-detail에만 배치한다. app-description에는 짧은 소개 문장만 적는다. 가격은 확인된 실제 유형(Free, Freemium, Paid 등)만 적는다. 확인되지 않은 경우 app-pricing 요소를 생략한다. 카테고리 탐색은 Blogger 라벨을 기준으로 한다.
 
 ## 본문 예시
 ```html
@@ -31,8 +31,8 @@ Blogger Simple 기반 솔루션 디렉터리의 게시글 작성 규격. 한 게
 예시 URL과 정보는 게시 전에 실제 값으로 교체한다. 게시글에 별도 JavaScript나 인라인 CSS를 넣지 않는다.
 
 ## 표시 정책
-- PC 목록/검색/라벨/보관함: Blog1의 원래 반복문을 사용한다. 카드 제목·URL·첫 이미지·라벨은 Blogger 데이터에서 가져온다. Jump Break가 있으면 목록용 본문을 사용하며 app-icon·app-category 중복 및 app-detail은 카드에서만 숨긴다. 가격·소개는 본문에 있는 경우 표시한다.
-- Jump Break 없는 기존 글: Blogger가 snippet을 제공하면 요약을 표시하며, 없는 경우 제목·이미지·라벨·상세 링크를 유지한다. 전체 본문을 목록에 추가 로딩하지 않는다.
+- PC 목록/검색/라벨/보관함: Blog1의 원래 반복문을 사용한다. 카드 제목·URL은 Blogger 데이터에서 가져온다. Jump Break가 있으면 목록용 본문을 숨겨 둔 상태에서 app-icon·app-description·app-pricing을 추출하고 카드에는 로고 1개와 텍스트만 표시한다. 클래스 없는 글은 이미지·메타데이터·상세 영역을 제외한 본문 텍스트를 요약한다. 추출은 목록 전용이며 상세 본문을 수정하지 않는다. JavaScript가 비활성화된 경우 Blogger 첫 이미지와 제공된 snippet을 표시한다. 숨긴 본문의 이미지가 브라우저에서 다운로드될 수 있으므로 스크린샷은 반드시 Jump Break 뒤에 배치한다.
+- Jump Break 없는 기존 글: Blogger가 snippet을 제공하면 요약을 표시하며, 없는 경우 제목·이미지·상세 링크를 유지한다. 전체 본문을 목록에 추가 로딩하지 않는다.
 - 상세 및 정적 페이지: 원래 Blog1 본문·댓글 렌더링을 그대로 사용한다. app-summary와 app-detail은 모두 표시한다.
 - Blogger 네이티브 모바일 모드: 기존 mobile-index-post 및 상세 렌더링을 보존한다. 모바일 요약 데이터와 가격 표시 여부는 Blogger 제공 범위에 따른다.
 - 추천 위젯은 원본 그대로 유지한다. 추천글과 일반 목록의 중복을 강제 제거하지 않는다.
