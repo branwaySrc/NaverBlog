@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html b:version='2' class='v2' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
   <head>
-    <meta expr:content='data:blog.isMobile         ? &quot;width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0&quot;         : &quot;width=1100&quot;' name='viewport'/>
+    <meta content='width=device-width, initial-scale=1' name='viewport'/>
     <b:include data='blog' name='all-head-content'/>
     <title><data:blog.pageTitle/></title>
 
@@ -47,7 +47,7 @@
     </div>
   </div>
 
-  <div class='content'>
+  <div expr:class='&quot;content ms-shell&quot; + (data:blog.pageType in {&quot;index&quot;,&quot;archive&quot;} ? &quot; ms-catalog&quot; : &quot;&quot;)'>
   <div class='content-fauxcolumns'>
     <div class='fauxcolumn-outer content-fauxcolumn-outer'>
     <div class='cap-top'>
@@ -75,6 +75,11 @@
   <div class='fauxborder-right content-fauxborder-right'/>
   <div class='content-inner'>
 
+    <div class='ms-mobile-bar'>
+      <button aria-controls='ms-sidebar' aria-expanded='false' class='ms-menu-toggle' id='ms-menu-toggle' type='button'>메뉴</button>
+      <a expr:href='data:blog.homepageUrl'><data:blog.title/></a>
+      <a class='ms-mobile-search' href='/search'>전체 보기</a>
+    </div>
     @@HEADER@@
 
     <div class='tabs-outer'>
@@ -160,9 +165,12 @@
 
         <div class='column-center-outer'>
         <div class='column-center-inner'>
+          <b:if cond='data:blog.url == data:blog.homepageUrl'>
+            <div class='ms-intro'><p class='ms-nav-heading'>DIRECTORY / DISCOVER</p><h2>Find your next tool.</h2><p>일과 일상을 더 편리하게 만드는 디지털 솔루션.</p><a class='ms-primary' href='#Blog1'>솔루션 둘러보기</a></div>
+          </b:if>
           <b:section class='main' id='main' name='Main' showaddelement='no'>
-            @@BLOG@@
             @@FEATURED@@
+            @@BLOG@@
           </b:section>
         </div>
         </div>

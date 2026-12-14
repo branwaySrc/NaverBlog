@@ -12,7 +12,8 @@ const tokens=Object.freeze({
   "JS": "src/scripts/main.js",
   "MACROS": "src/engine/sections.xml",
   "SECTION_CONTENTS": "src/engine/section-contents.xml",
-  "LABELS": "src/engine/labels.xml"
+  "LABELS": "src/engine/labels.xml",
+  "CARD": "src/components/solution-card.xml"
 });
 const seen=new Set();
 function expand(source){

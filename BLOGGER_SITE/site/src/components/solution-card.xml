@@ -1,0 +1,26 @@
+<b:includable id='msSolutionCard' var='post'>
+  <article class='post hentry ms-card' itemscope='itemscope' itemtype='http://schema.org/BlogPosting'>
+    <meta expr:content='data:post.id' itemprop='postId'/>
+    <a class='ms-card-icon' expr:href='data:post.url' expr:aria-label='data:post.title'>
+      <b:if cond='data:post.firstImageUrl'>
+        <img alt='' expr:src='data:post.firstImageUrl' height='64' loading='lazy' width='64'/>
+      <b:elseif cond='data:post.thumbnailUrl'/>
+        <img alt='' expr:src='data:post.thumbnailUrl' height='64' loading='lazy' width='64'/>
+      <b:else/>
+        <span aria-hidden='true'>APP</span>
+      </b:if>
+    </a>
+    <div class='ms-card-copy'>
+      <h3 class='post-title entry-title' itemprop='name'><a expr:href='data:post.url' itemprop='url'><b:if cond='data:post.title'><data:post.title/><b:else/>제목 없는 솔루션</b:if></a></h3>
+      <b:if cond='data:post.hasJumpLink'>
+        <div class='ms-card-summary' itemprop='description'><data:post.body/></div>
+      <b:elseif cond='data:post.snippet'/>
+        <p class='ms-card-description' itemprop='description'><data:post.snippet/></p>
+      </b:if>
+      <b:if cond='data:post.labels'>
+        <div class='ms-card-labels'><b:loop values='data:post.labels' var='label'><a expr:href='data:label.url' rel='tag'><data:label.name/></a></b:loop></div>
+      </b:if>
+      <a class='ms-card-link' expr:href='data:post.url'>상세보기 <span aria-hidden='true'>&#8594;</span></a>
+    </div>
+  </article>
+</b:includable>

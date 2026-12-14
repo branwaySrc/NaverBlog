@@ -19,6 +19,9 @@
                 <b:widget-setting name='showReactions'>false</b:widget-setting>
               </b:widget-settings>
               <b:includable id='main' var='top'>
+  <b:if cond='data:blog.pageType in {&quot;index&quot;,&quot;archive&quot;}'>
+    <h2 class='ms-list-heading'>등록된 솔루션</h2>
+  </b:if>
   <b:if cond='!data:mobile'>
     <!-- posts -->
     <div class='blog-posts hfeed'>
@@ -444,6 +447,9 @@
   <div class='clear'/>
 </b:includable>
               <b:includable id='post' var='post'>
+  <b:if cond='data:blog.pageType in {&quot;index&quot;,&quot;archive&quot;}'>
+    <b:include data='post' name='msSolutionCard'/>
+  <b:else/>
   <div class='post hentry uncustomized-post-template' itemprop='blogPost' itemscope='itemscope' itemtype='http://schema.org/BlogPosting'>
     <b:if cond='data:post.firstImageUrl'>
       <meta expr:content='data:post.firstImageUrl' itemprop='image_url'/>
@@ -567,6 +573,7 @@
       </b:if>
     </div>
   </div>
+  </b:if>
 </b:includable>
               <b:includable id='postQuickEdit' var='post'>
   <b:if cond='data:post.editUrl'>
@@ -834,4 +841,5 @@
     </div>
   </div>
 </b:includable>
+            @@CARD@@
             </b:widget>
