@@ -104,3 +104,65 @@
     }
   });
 })();
+
+// Phase 04: enhance only explicitly structured solution details.
+// Move existing nodes, rather than reconstructing user HTML or Blogger data.
+(function () {
+  if (document.body.id === 'layout') return;
+  document.querySelectorAll('.ms-shell:not(.ms-catalog) #Blog1 .post:not(.ms-card)').forEach(function (post) {
+    const body = Array.from(post.children).find(function (node) { return node.classList.contains('post-body'); });
+    const title = Array.from(post.children).find(function (node) { return node.classList.contains('post-title'); });
+    const summary = body && body.querySelector('.app-summary');
+    if (!summary || !title || summary.closest('.app-detail') || post.classList.contains('ms-detail-enhanced')) return;
+    const profile = document.createElement('div');
+    profile.className = 'ms-detail-profile';
+    const copy = document.createElement('div');
+    copy.className = 'ms-detail-copy';
+    const logo = summary.querySelector('img.app-icon, .app-icon img');
+    if (logo) {
+      // Preserve a normal image link if it contains only the logo.
+      const anchor = logo.parentElement;
+      const logoNode = anchor && anchor.tagName === 'A' && anchor.children.length === 1 && !anchor.textContent.trim() ? anchor : logo;
+      const logoBox = document.createElement('div');
+      logoBox.className = 'ms-detail-logo';
+      logoBox.appendChild(logoNode);
+      profile.appendChild(logoBox);
+      profile.classList.add('ms-has-logo');
+      const syncLogo = function () {
+        const broken = logo.complete && logo.naturalWidth === 0;
+        logo.hidden = broken;
+        logoBox.hidden = broken;
+        profile.classList.toggle('ms-has-logo', !broken);
+      };
+      logo.addEventListener('error', syncLogo);
+      logo.addEventListener('load', syncLogo);
+      syncLogo();
+    }
+    copy.appendChild(title);
+    while (summary.firstChild) copy.appendChild(summary.firstChild);
+    profile.appendChild(copy);
+    summary.appendChild(profile);
+    // Keep existing destination and text; do not create an invented external URL.
+    const visit = body.querySelector('a.app-visit[href]');
+    if (visit) {
+      try {
+        const raw = visit.getAttribute('href').trim();
+        const url = new URL(raw, document.baseURI);
+        if (/^https?:\/\//i.test(raw) && /^https?:$/.test(url.protocol)) {
+          const oldParent = visit.parentElement;
+          const actions = document.createElement('div');
+          actions.className = 'ms-detail-actions';
+          actions.appendChild(visit);
+          copy.appendChild(actions);
+          if (oldParent && oldParent.tagName === 'P' && !oldParent.children.length && !oldParent.textContent.trim()) oldParent.remove();
+        }
+      } catch (_) { /* Leave the original link intact if it cannot be parsed. */ }
+    }
+    const back = document.createElement('a');
+    back.className = 'ms-detail-back';
+    back.href = '/search';
+    back.textContent = '← 전체 솔루션';
+    post.insertBefore(back, post.firstChild);
+    post.classList.add('ms-detail-enhanced');
+  });
+})();

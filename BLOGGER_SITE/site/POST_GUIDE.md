@@ -1,4 +1,4 @@
-# Solution Post Guide v1.1
+# Solution Post Guide v1.2
 
 Blogger Simple 기반 솔루션 디렉터리의 게시글 작성 규격. 한 게시글은 한 솔루션을 소개한다.
 
@@ -19,12 +19,20 @@ Blogger Simple 기반 솔루션 디렉터리의 게시글 작성 규격. 한 게
 </div>
 <!--more-->
 <div class="app-detail">
-  <h2>소개</h2>
-  <p>솔루션에 대한 실제 상세 설명을 작성합니다.</p>
-  <h2>주요 기능</h2>
-  <ul><li>확인된 기능을 작성합니다.</li></ul>
-  <h2>사용 화면</h2>
-  <img src="https://example.com/screenshot.png" alt="사용 화면" />
+  <section>
+    <h2>스크린샷</h2>
+    <div class="app-screenshots">
+      <img src="https://example.com/screenshot.png" alt="사용 화면" />
+    </div>
+  </section>
+  <section>
+    <h2>소개</h2>
+    <p>솔루션에 대한 실제 상세 설명을 작성합니다.</p>
+  </section>
+  <section>
+    <h2>주요 기능</h2>
+    <ul><li>확인된 기능을 작성합니다.</li></ul>
+  </section>
   <p><a class="app-visit" href="https://example.com/">공식 사이트 방문</a></p>
 </div>
 ```
@@ -33,7 +41,8 @@ Blogger Simple 기반 솔루션 디렉터리의 게시글 작성 규격. 한 게
 ## 표시 정책
 - PC 목록/검색/라벨/보관함: Blog1의 원래 반복문을 사용한다. 카드 제목·URL은 Blogger 데이터에서 가져온다. Jump Break가 있으면 목록용 본문을 숨겨 둔 상태에서 app-icon·app-description·app-pricing을 추출하고 카드에는 로고 1개와 텍스트만 표시한다. 클래스 없는 글은 이미지·메타데이터·상세 영역을 제외한 본문 텍스트를 요약한다. 추출은 목록 전용이며 상세 본문을 수정하지 않는다. JavaScript가 비활성화된 경우 Blogger 첫 이미지와 제공된 snippet을 표시한다. 숨긴 본문의 이미지가 브라우저에서 다운로드될 수 있으므로 스크린샷은 반드시 Jump Break 뒤에 배치한다.
 - Jump Break 없는 기존 글: Blogger가 snippet을 제공하면 요약을 표시하며, 없는 경우 제목·이미지·상세 링크를 유지한다. 전체 본문을 목록에 추가 로딩하지 않는다.
-- 상세 및 정적 페이지: 원래 Blog1 본문·댓글 렌더링을 그대로 사용한다. app-summary와 app-detail은 모두 표시한다.
+- 상세 및 정적 페이지: 원래 Blog1 본문·댓글 렌더링을 그대로 사용한다. app-summary가 있는 글에 한해 기존 제목·로고·요약·가격·공식 사이트 링크를 앱 프로필로 재배치한다. 실제 로고가 없거나 실패하면 로고 공간을 생략한다. 유효한 절대 HTTP(S) 주소의 app-visit 링크만 상단으로 이동하며 없는 항목은 생성하지 않는다. JavaScript 없이도 기존 제목과 본문은 표시된다. 일반 글은 프로필로 변환하지 않는다.
+- 상세 영역의 section 및 app-screenshots는 선택 사항이다. app-screenshots는 데스크톱 2열, 768px 미만 1열이며 이미지 원래 비율을 유지한다. 이전 HTML 규격도 그대로 읽을 수 있다.
 - Blogger 네이티브 모바일 모드: 기존 mobile-index-post 및 상세 렌더링을 보존한다. 모바일 요약 데이터와 가격 표시 여부는 Blogger 제공 범위에 따른다.
 - 추천 위젯은 원본 그대로 유지한다. 추천글과 일반 목록의 중복을 강제 제거하지 않는다.
 - 실제 Blogger에서 글 1개/복수, Jump Break/일반 글, 이미지·라벨 없음, 상세, 검색, 라벨, 모바일, 페이지 이동을 확인한다.

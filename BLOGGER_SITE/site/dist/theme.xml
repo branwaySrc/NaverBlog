@@ -901,6 +901,60 @@ body:not(#layout) .ms-home #Blog1 .blog-pager:not(:has(.blog-pager-newer-link, .
 @media (max-width: 1023px) {
   body:not(#layout) .ms-home .ms-discover-all { min-height: 44px; }
 }
+
+/* Phase 04 — single-post presentation; never apply to catalog or layout editor. */
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-outer { min-width: 0; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-body { overflow-wrap: anywhere; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-body h2 { font: 650 22px/1.3 var(--font-family); margin: 32px 0 12px; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-body h3:not(.post-title) { font: 600 16px/1.4 var(--font-family); margin: 24px 0 12px; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-body p { margin: 0 0 16px; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-body img { max-width: 100%; height: auto; border: 0; padding: 0; box-shadow: none; border-radius: var(--radius-card); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-body pre { max-width: 100%; overflow: auto; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-body .app-summary { padding: 0 0 24px; border-bottom: 1px solid var(--color-border); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-body .app-description { color: var(--text-secondary); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-body .app-category,
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-body .app-pricing { color: var(--text-secondary); font: 500 12px/1.4 var(--font-mono); }
+body:not(#layout) .ms-shell:not(.ms-catalog):has(#Blog1 .ms-detail-enhanced) .header-outer { display: none; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced { max-width: 960px; margin-inline: auto; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced > .post-header:empty,
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced > .post-header:has(> .post-header-line-1:only-child:empty) { margin: 0; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-back:link,
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-back:visited { display: inline-flex; align-items: center; min-height: 36px; margin-bottom: 16px; color: var(--color-accent-text); font: 500 14px/1.4 var(--font-family); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-profile { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; align-items: start; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-profile.ms-has-logo { grid-template-columns: 96px minmax(0,1fr); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-logo { display: grid; place-items: center; width: 96px; height: 96px; border-radius: var(--radius-icon); background: var(--color-surface); overflow: hidden; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-logo a { display: block; width: 100%; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-logo img { display: block; width: 96px; height: 96px; object-fit: contain; border: 0; padding: 0; box-shadow: none; border-radius: var(--radius-icon); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-logo img[hidden] { display: none; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-copy { min-width: 0; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-copy > .post-title { font: 700 32px/1.2 var(--font-family); color: var(--text-primary); margin: 0 0 8px; overflow-wrap: anywhere; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-copy .app-description { font: 400 14px/1.6 var(--font-family); margin: 0 0 8px; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-copy .app-category { margin-inline-end: 8px; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions .app-visit { font: 500 14px/1.4 var(--font-family); text-decoration: none; overflow-wrap: anywhere; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .app-detail { margin-top: 24px; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .app-detail > section + section { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-border); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .app-detail > section > h2:first-child { margin-top: 0; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .app-screenshots { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .app-screenshots > * { min-width: 0; margin: 0; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .app-screenshots img { display: block; width: 100%; height: auto; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .app-screenshots figcaption { margin-top: 8px; color: var(--text-secondary); font: 400 12px/1.4 var(--font-family); }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced > .post-footer { margin: 32px 0 0; padding: 16px 0; border-top: 1px solid var(--color-border); border-bottom: 0; background: transparent; }
+@media (max-width: 767px) {
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-profile.ms-has-logo { grid-template-columns: 64px minmax(0,1fr); gap: 12px; }
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-logo,
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-logo img { width: 64px; height: 64px; }
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-copy > .post-title { font: 700 28px/1.2 var(--font-family); }
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .app-screenshots { grid-template-columns: minmax(0,1fr); }
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-back,
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-actions .app-visit { min-height: 44px; }
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-logo[hidden] { display: none; }
+/* Align preserved native comments with the structured article. */
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-outer:has(> .ms-detail-enhanced) { max-width: 960px; margin-inline: auto; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .app-screenshots > :only-child { grid-column: 1 / -1; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-logo a { height: 100%; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-logo img { width: 100% !important; height: 100% !important; }
 ]]></b:skin>
 
     <b:template-skin>
@@ -2401,6 +2455,68 @@ head.appendChild(script);
       img.addEventListener(&#39;load&#39;, function () { img.hidden = false; });
       sync();
     }
+  });
+})();
+
+// Phase 04: enhance only explicitly structured solution details.
+// Move existing nodes, rather than reconstructing user HTML or Blogger data.
+(function () {
+  if (document.body.id === &#39;layout&#39;) return;
+  document.querySelectorAll(&#39;.ms-shell:not(.ms-catalog) #Blog1 .post:not(.ms-card)&#39;).forEach(function (post) {
+    const body = Array.from(post.children).find(function (node) { return node.classList.contains(&#39;post-body&#39;); });
+    const title = Array.from(post.children).find(function (node) { return node.classList.contains(&#39;post-title&#39;); });
+    const summary = body &amp;&amp; body.querySelector(&#39;.app-summary&#39;);
+    if (!summary || !title || summary.closest(&#39;.app-detail&#39;) || post.classList.contains(&#39;ms-detail-enhanced&#39;)) return;
+    const profile = document.createElement(&#39;div&#39;);
+    profile.className = &#39;ms-detail-profile&#39;;
+    const copy = document.createElement(&#39;div&#39;);
+    copy.className = &#39;ms-detail-copy&#39;;
+    const logo = summary.querySelector(&#39;img.app-icon, .app-icon img&#39;);
+    if (logo) {
+      // Preserve a normal image link if it contains only the logo.
+      const anchor = logo.parentElement;
+      const logoNode = anchor &amp;&amp; anchor.tagName === &#39;A&#39; &amp;&amp; anchor.children.length === 1 &amp;&amp; !anchor.textContent.trim() ? anchor : logo;
+      const logoBox = document.createElement(&#39;div&#39;);
+      logoBox.className = &#39;ms-detail-logo&#39;;
+      logoBox.appendChild(logoNode);
+      profile.appendChild(logoBox);
+      profile.classList.add(&#39;ms-has-logo&#39;);
+      const syncLogo = function () {
+        const broken = logo.complete &amp;&amp; logo.naturalWidth === 0;
+        logo.hidden = broken;
+        logoBox.hidden = broken;
+        profile.classList.toggle(&#39;ms-has-logo&#39;, !broken);
+      };
+      logo.addEventListener(&#39;error&#39;, syncLogo);
+      logo.addEventListener(&#39;load&#39;, syncLogo);
+      syncLogo();
+    }
+    copy.appendChild(title);
+    while (summary.firstChild) copy.appendChild(summary.firstChild);
+    profile.appendChild(copy);
+    summary.appendChild(profile);
+    // Keep existing destination and text; do not create an invented external URL.
+    const visit = body.querySelector(&#39;a.app-visit[href]&#39;);
+    if (visit) {
+      try {
+        const raw = visit.getAttribute(&#39;href&#39;).trim();
+        const url = new URL(raw, document.baseURI);
+        if (/^https?:\/\//i.test(raw) &amp;&amp; /^https?:$/.test(url.protocol)) {
+          const oldParent = visit.parentElement;
+          const actions = document.createElement(&#39;div&#39;);
+          actions.className = &#39;ms-detail-actions&#39;;
+          actions.appendChild(visit);
+          copy.appendChild(actions);
+          if (oldParent &amp;&amp; oldParent.tagName === &#39;P&#39; &amp;&amp; !oldParent.children.length &amp;&amp; !oldParent.textContent.trim()) oldParent.remove();
+        }
+      } catch (_) { /* Leave the original link intact if it cannot be parsed. */ }
+    }
+    const back = document.createElement(&#39;a&#39;);
+    back.className = &#39;ms-detail-back&#39;;
+    back.href = &#39;/search&#39;;
+    back.textContent = &#39;← 전체 솔루션&#39;;
+    post.insertBefore(back, post.firstChild);
+    post.classList.add(&#39;ms-detail-enhanced&#39;);
   });
 })();
 </script>
