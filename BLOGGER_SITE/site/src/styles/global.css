@@ -1146,8 +1146,32 @@ body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-outer:has(> .ms-detail
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-outer:has(> .ms-detail-enhanced) > #comments :is(.comment-timestamp,.datetime) { color: var(--text-secondary); font: 400 12px/1.4 var(--font-family); }
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-outer:has(> .ms-detail-enhanced) > #comments iframe { max-width: 100%; }
 @media (max-width: 767px) {
-  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-info-ready > :is(dt,dd) { padding-block: 12px; }
   body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-info-ready > dt { padding-inline-end: 8px; }
   body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-info-ready > dd { text-align: start; }
   body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-additional-info { padding-top: 16px; }
+}
+
+/* Detail 05 — retain authored hidden media even when a layout rule sets display. */
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-screenshots[hidden],
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-screenshots [hidden] { display: none !important; }
+
+/* Comment Refinement 01: native Blogger editor stays intact. */
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 #comments.ms-comments-refined > h4 {
+  font: 650 22px/1.3 var(--font-family); color: var(--text-primary); margin: 0 0 8px;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 #comments .ms-comment-intro {
+  font: 400 14px/1.6 var(--font-family); color: var(--text-secondary); margin: 0 0 24px;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 #comments.ms-comments-refined .comment-form {
+  min-width: 0; max-width: 100%; margin: 16px 0 0; padding: 0; background: transparent;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 #comments.ms-comments-refined .comment-form h4 {
+  font: 500 14px/1.4 var(--font-family); color: var(--text-secondary); margin: 0 0 12px;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 #comments.ms-comments-refined #comment-editor {
+  max-width: 100%; box-sizing: border-box; border: 1px solid var(--color-border); border-radius: var(--radius-card);
+  background: var(--color-surface); color-scheme: dark;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 #comments.ms-comments-refined #comment-editor:focus-visible {
+  outline: 2px solid var(--color-accent-text); outline-offset: 2px;
 }

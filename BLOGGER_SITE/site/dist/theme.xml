@@ -1154,10 +1154,34 @@ body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-outer:has(> .ms-detail
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-outer:has(> .ms-detail-enhanced) > #comments :is(.comment-timestamp,.datetime) { color: var(--text-secondary); font: 400 12px/1.4 var(--font-family); }
 body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .post-outer:has(> .ms-detail-enhanced) > #comments iframe { max-width: 100%; }
 @media (max-width: 767px) {
-  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-info-ready > :is(dt,dd) { padding-block: 12px; }
   body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-info-ready > dt { padding-inline-end: 8px; }
   body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-info-ready > dd { text-align: start; }
   body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .ms-additional-info { padding-top: 16px; }
+}
+
+/* Detail 05 — retain authored hidden media even when a layout rule sets display. */
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-screenshots[hidden],
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-enhanced .app-screenshots [hidden] { display: none !important; }
+
+/* Comment Refinement 01: native Blogger editor stays intact. */
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 #comments.ms-comments-refined > h4 {
+  font: 650 22px/1.3 var(--font-family); color: var(--text-primary); margin: 0 0 8px;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 #comments .ms-comment-intro {
+  font: 400 14px/1.6 var(--font-family); color: var(--text-secondary); margin: 0 0 24px;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 #comments.ms-comments-refined .comment-form {
+  min-width: 0; max-width: 100%; margin: 16px 0 0; padding: 0; background: transparent;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 #comments.ms-comments-refined .comment-form h4 {
+  font: 500 14px/1.4 var(--font-family); color: var(--text-secondary); margin: 0 0 12px;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 #comments.ms-comments-refined #comment-editor {
+  max-width: 100%; box-sizing: border-box; border: 1px solid var(--color-border); border-radius: var(--radius-card);
+  background: var(--color-surface); color-scheme: dark;
+}
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 #comments.ms-comments-refined #comment-editor:focus-visible {
+  outline: 2px solid var(--color-accent-text); outline-offset: 2px;
 }
 ]]></b:skin>
 
@@ -2854,7 +2878,7 @@ head.appendChild(script);
             });
             visit.appendChild(icon);
           }
-          if (!visit.textContent.trim() &amp;&amp; !visit.hasAttribute(&#39;aria-label&#39;) &amp;&amp; !visit.hasAttribute(&#39;aria-labelledby&#39;) &amp;&amp; !visit.querySelector(&#39;img[alt]&#39;)) visit.setAttribute(&#39;aria-label&#39;, &#39;공식 사이트 방문&#39;);
+          if (!visit.textContent.trim() &amp;&amp; !visit.hasAttribute(&#39;aria-label&#39;) &amp;&amp; !visit.hasAttribute(&#39;aria-labelledby&#39;) &amp;&amp; !Array.from(visit.querySelectorAll(&#39;img[alt]&#39;)).some(function (img) { return img.alt.trim(); })) visit.setAttribute(&#39;aria-label&#39;, &#39;공식 사이트 방문&#39;);
           if (visit.target === &#39;_blank&#39;) visit.relList.add(&#39;noopener&#39;);
           profile.appendChild(actions);
           profile.classList.add(&#39;ms-has-actions&#39;);
@@ -2919,8 +2943,10 @@ head.appendChild(script);
     node.appendChild(svg);return node;
   };
   document.querySelectorAll(root+&#39; .app-screenshots&#39;).forEach(function (gallery) {
-    if (gallery.classList.contains(&#39;ms-gallery-ready&#39;) || gallery.parentElement.closest(&#39;.app-screenshots&#39;)) return;
+    if (gallery.classList.contains(&#39;ms-gallery-ready&#39;) || gallery.parentElement.closest(&#39;.app-screenshots&#39;) || gallery.closest(&#39;[hidden]&#39;)) return;
     const images = Array.from(gallery.querySelectorAll(&#39;img&#39;));
+    // Keep deliberately hidden authored slides in the original layout.
+    if (images.some(function (img) { return img.closest(&#39;[hidden]&#39;); })) return;
     if (!images.length) {
       // Omit an empty screenshot-only section, not authored text or other media.
       if (gallery.textContent.trim() || gallery.querySelector(&#39;a, video, audio, iframe, object, embed, svg, canvas, button, input&#39;)) return;
@@ -3071,7 +3097,9 @@ head.appendChild(script);
     const language = direct(&#39;app-language&#39;);
     // Move plain-text language out of the header only when it is successfully represented below.
     const plain = language.filter(function (node) {return !node.children.length &amp;&amp; clean(node);});
-    if (add(&#39;지원 언어&#39;, plain.map(clean).join(&#39;, &#39;))) plain.forEach(function (node) { node.hidden = true; });
+    const languageValue = plain.map(clean).join(&#39;, &#39;);
+    const sameAuthoredLanguage = children.some(function (node, i) { return node.tagName === &#39;DT&#39; &amp;&amp; clean(node) === &#39;지원 언어&#39; &amp;&amp; !node.hidden &amp;&amp; !children[i+1].hidden &amp;&amp; clean(children[i+1]) === languageValue; });
+    if (add(&#39;지원 언어&#39;, languageValue) || (languageValue &amp;&amp; sameAuthoredLanguage)) plain.forEach(function (node) { node.hidden = true; });
     const visit = body.querySelector(&#39;.ms-detail-actions a.app-visit[href]&#39;);
     if (visit &amp;&amp; /^https?:\/\//i.test(visit.getAttribute(&#39;href&#39;).trim())) add(&#39;공식 웹사이트&#39;, &#39;&#39;, visit);
     if (!list.children.length) return;
@@ -3080,6 +3108,35 @@ head.appendChild(script);
       const section = document.createElement(&#39;section&#39;); section.className = &#39;ms-additional-info&#39;;
       const title = document.createElement(&#39;h2&#39;); title.textContent = &#39;추가 정보&#39;;
       section.append(title, list); detail.appendChild(section);
+    }
+  });
+})();
+
+// Comment Refinement 01: presentation only; preserve native iframe, links and comments.
+(function () {
+  if (document.body.id === &#39;layout&#39;) return;
+  document.querySelectorAll(&#39;.ms-shell:not(.ms-catalog) #Blog1 #comments&#39;).forEach(function (comments) {
+    const heading = Array.from(comments.children).find(function (node) { return node.tagName === &#39;H4&#39;; });
+    if (!heading || comments.classList.contains(&#39;ms-comments-refined&#39;)) return;
+    comments.classList.add(&#39;ms-comments-refined&#39;);
+    const label = heading.textContent.trim().replace(/\s+/g, &#39; &#39;);
+    if (!heading.children.length &amp;&amp; /^(?:댓글\s*(?:없음|0\s*개)|0\s*개의?\s*댓글|no comments|0 comments)\s*[:：]?$/i.test(label)) {
+      heading.textContent = &#39;생각 공유하기&#39;;
+    }
+    const form = comments.querySelector(&#39;.comment-form&#39;);
+    if (form &amp;&amp; form.querySelector(&#39;#comment-editor&#39;)) {
+      const intro = document.createElement(&#39;p&#39;);
+      intro.className = &#39;ms-comment-intro&#39;;
+      intro.textContent = &#39;이 솔루션에 대한 의견이나 사용 경험을 남겨보세요.&#39;;
+      heading.after(intro);
+      const editor = form.querySelector(&#39;#comment-editor&#39;);
+      if (!editor.hasAttribute(&#39;title&#39;)) editor.setAttribute(&#39;title&#39;, &#39;댓글 입력&#39;);
+      const formHeading = form.querySelector(&#39;#comment-post-message, h4&#39;);
+      if (formHeading) {
+        const toggle = formHeading.querySelector(&#39;a&#39;);
+        const target = toggle || formHeading;
+        if (!target.children.length &amp;&amp; /^(?:댓글\s*쓰기|post a comment|leave a comment)\s*[:：]?$/i.test(target.textContent.trim())) target.textContent = &#39;의견 남기기&#39;;
+      }
     }
   });
 })();

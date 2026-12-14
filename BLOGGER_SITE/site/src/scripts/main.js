@@ -297,7 +297,7 @@
             });
             visit.appendChild(icon);
           }
-          if (!visit.textContent.trim() && !visit.hasAttribute('aria-label') && !visit.hasAttribute('aria-labelledby') && !visit.querySelector('img[alt]')) visit.setAttribute('aria-label', '공식 사이트 방문');
+          if (!visit.textContent.trim() && !visit.hasAttribute('aria-label') && !visit.hasAttribute('aria-labelledby') && !Array.from(visit.querySelectorAll('img[alt]')).some(function (img) { return img.alt.trim(); })) visit.setAttribute('aria-label', '공식 사이트 방문');
           if (visit.target === '_blank') visit.relList.add('noopener');
           profile.appendChild(actions);
           profile.classList.add('ms-has-actions');
@@ -362,8 +362,10 @@
     node.appendChild(svg);return node;
   };
   document.querySelectorAll(root+' .app-screenshots').forEach(function (gallery) {
-    if (gallery.classList.contains('ms-gallery-ready') || gallery.parentElement.closest('.app-screenshots')) return;
+    if (gallery.classList.contains('ms-gallery-ready') || gallery.parentElement.closest('.app-screenshots') || gallery.closest('[hidden]')) return;
     const images = Array.from(gallery.querySelectorAll('img'));
+    // Keep deliberately hidden authored slides in the original layout.
+    if (images.some(function (img) { return img.closest('[hidden]'); })) return;
     if (!images.length) {
       // Omit an empty screenshot-only section, not authored text or other media.
       if (gallery.textContent.trim() || gallery.querySelector('a, video, audio, iframe, object, embed, svg, canvas, button, input')) return;
@@ -514,7 +516,9 @@
     const language = direct('app-language');
     // Move plain-text language out of the header only when it is successfully represented below.
     const plain = language.filter(function (node) {return !node.children.length && clean(node);});
-    if (add('지원 언어', plain.map(clean).join(', '))) plain.forEach(function (node) { node.hidden = true; });
+    const languageValue = plain.map(clean).join(', ');
+    const sameAuthoredLanguage = children.some(function (node, i) { return node.tagName === 'DT' && clean(node) === '지원 언어' && !node.hidden && !children[i+1].hidden && clean(children[i+1]) === languageValue; });
+    if (add('지원 언어', languageValue) || (languageValue && sameAuthoredLanguage)) plain.forEach(function (node) { node.hidden = true; });
     const visit = body.querySelector('.ms-detail-actions a.app-visit[href]');
     if (visit && /^https?:\/\//i.test(visit.getAttribute('href').trim())) add('공식 웹사이트', '', visit);
     if (!list.children.length) return;
@@ -523,6 +527,35 @@
       const section = document.createElement('section'); section.className = 'ms-additional-info';
       const title = document.createElement('h2'); title.textContent = '추가 정보';
       section.append(title, list); detail.appendChild(section);
+    }
+  });
+})();
+
+// Comment Refinement 01: presentation only; preserve native iframe, links and comments.
+(function () {
+  if (document.body.id === 'layout') return;
+  document.querySelectorAll('.ms-shell:not(.ms-catalog) #Blog1 #comments').forEach(function (comments) {
+    const heading = Array.from(comments.children).find(function (node) { return node.tagName === 'H4'; });
+    if (!heading || comments.classList.contains('ms-comments-refined')) return;
+    comments.classList.add('ms-comments-refined');
+    const label = heading.textContent.trim().replace(/\s+/g, ' ');
+    if (!heading.children.length && /^(?:댓글\s*(?:없음|0\s*개)|0\s*개의?\s*댓글|no comments|0 comments)\s*[:：]?$/i.test(label)) {
+      heading.textContent = '생각 공유하기';
+    }
+    const form = comments.querySelector('.comment-form');
+    if (form && form.querySelector('#comment-editor')) {
+      const intro = document.createElement('p');
+      intro.className = 'ms-comment-intro';
+      intro.textContent = '이 솔루션에 대한 의견이나 사용 경험을 남겨보세요.';
+      heading.after(intro);
+      const editor = form.querySelector('#comment-editor');
+      if (!editor.hasAttribute('title')) editor.setAttribute('title', '댓글 입력');
+      const formHeading = form.querySelector('#comment-post-message, h4');
+      if (formHeading) {
+        const toggle = formHeading.querySelector('a');
+        const target = toggle || formHeading;
+        if (!target.children.length && /^(?:댓글\s*쓰기|post a comment|leave a comment)\s*[:：]?$/i.test(target.textContent.trim())) target.textContent = '의견 남기기';
+      }
     }
   });
 })();
