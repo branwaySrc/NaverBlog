@@ -10,9 +10,10 @@ DEFAULT: INACTIVE / GENERAL
 
 ## Commands
 - terminal init: 저장소와 최신 ENTRY 조회 성공 시 ACTIVE / IDLE, DIR=/, REF=/AGENT.md로 전환하고 Bridge 메뉴를 표시한다. 이미 ACTIVE이면 조회 없이 "이미 GitHub(https://github.com/branwaySrc/NaverBlog)를 참조하고 있어요."라고 안내한다.
-- terminal kill: 조회 없이 INACTIVE 전환, DIR/REF·로드 지침·작업·승인·대기 메뉴·저장 제안 해제. 이미 INACTIVE이면 상태만 안내한다.
+- terminal kill: 조회 없이 INACTIVE 전환, DIR/REF·로드 지침·작업·승인·대기 메뉴·저장 제안 및 저장 대화 연결·대기 선택 해제. 이미 INACTIVE이면 상태만 안내한다.
 - terminal reload: ACTIVE에서 최신 ENTRY를 조회하고 Bridge의 갱신 규칙을 적용한다. INACTIVE이면 init 안내.
 - terminal status / terminal help: 상태·모드·저장소·DIR·REF·확인된 버전 또는 명령 사용법을 출력한다. 조회 없음.
+- chat save / chat load [파일명] / chat list / chat status / chat kill: ACTIVE에서만 Bridge의 SAVED_ 라우팅에 위임한다. INACTIVE에서는 terminal init을 안내한다. chat 명령은 별도 초기 진입점이 아니다.
 - 기타 terminal/skill/GUARD 명령과 저장소 작업은 ACTIVE에서만 로드된 Bridge에 따라 처리한다. 단독 init/kill 등의 단어는 Terminal 명령이 아니다.
 
 ## Knowledge Detection

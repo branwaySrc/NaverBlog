@@ -5,11 +5,12 @@
 |---|---|
 | [rootref.md](./rootref.md) | 유일한 초기 설정용 Bootstrap, 세션 및 저장 제안 |
 | [AGENT.md](./AGENT.md) | 루트 Directory Bridge, 전역 GUARD·공통 통제 |
-| [BLOG/AGENT.md](./BLOG/AGENT.md), [DOC/AGENT.md](./DOC/AGENT.md) | 로컬 Skill Router, MODE=IDLE |
+| [BLOG/AGENT.md](./BLOG/AGENT.md), [DOC/AGENT.md](./DOC/AGENT.md), [SAVED_/AGENT.md](./SAVED_/AGENT.md) | 로컬 Skill Router, MODE=IDLE |
 | *.skill.md | 선택된 작업의 절차·작성 규칙·제약·결과 관리 |
 | *.worker.md | 실제 호출되는 세부 실행 지침 |
 | *.prompt.md | 저장용 프롬프트·템플릿, 비실행 데이터 |
 | *.doc.md | 기록 및 지식 데이터, 비실행 |
+| [SAVED_/README.md](./SAVED_/README.md), /SAVED_/<주제>v.NN.md | 대화 인덱스와 버전별 비실행 체크포인트 |
 | [GUARD.worker.md](./GUARD.worker.md) | 전역 읽기 전용 감사 Worker |
 | [BLOG/Architecture.readOnly.md](./BLOG/Architecture.readOnly.md), README.md | 관리자용 설명, 비실행 |
 
@@ -23,6 +24,10 @@ flowchart TD
     BOOT["rootref · INACTIVE / GENERAL"] -->|terminal init| ROOT["ROOT AGENT · IDLE"]
     ROOT -->|cd /BLOG| BLOG["BLOG AGENT · IDLE"]
     ROOT -->|cd /DOC| DOC["DOC AGENT · IDLE"]
+    ROOT -->|cd /SAVED_ 또는 chat 명령| CHATS["SAVED_ AGENT · IDLE"]
+    CHATS -->|save 선택| CS["save · STORAGE"]
+    CHATS -->|load/list 선택| CL["load · SEARCH"]
+    CS --> GATE
     ROOT -->|skill init storage| ROOTSTORE["ROOT storage · STORAGE"]
     BLOG -->|skill init createpost| CREATE["createpost · EXECUTION"]
     BLOG -->|skill init storage| BS["BLOG storage · STORAGE"]
@@ -50,6 +55,8 @@ flowchart TD
 | /BLOG | [storage](./BLOG/SKILL/storage.skill.md) | STORAGE | AI 지침·보관 프롬프트 관리 |
 | /DOC | [storage](./DOC/SKILL/storage.skill.md) | STORAGE | 지식 분류·문서 기록 |
 | /DOC | [search](./DOC/SKILL/search.skill.md) | SEARCH | 읽기 전용 지식 검색 |
+| /SAVED_ | [save](./SAVED_/SKILL/save.skill.md) | STORAGE | 대화 요약·버전·분기·인덱스 저장 |
+| /SAVED_ | [load](./SAVED_/SKILL/load.skill.md) | SEARCH | 대화 인덱스 조회 및 선택 복원 |
 
 ## Terminal / Skill Commands
 모든 프로젝트의 초기 설정에는 rootref.md 최신 원문만 복사한다. 신규 대화는 자동 GitHub 조회 없이 시작한다. 제작은 terminal init → terminal cd /BLOG → skill init createpost 순서로 진입한다. 별도 Bootstrap 또는 Skill 직접 초기화는 허용하지 않는다.
@@ -76,6 +83,13 @@ flowchart TD
 - GUARD는 ACTIVE의 모든 MODE에서 사용 가능하며 기존 작업으로 복귀한다. 콘텐츠 제작도 동일 Terminal 세션에서 수행한다. 모든 MODE는 명시적 Skill 선택으로 전환하며 하위 AGENT에서는 IDLE이다.
 - ChatGPT 문맥 기반의 논리적 상태 관리이며 실제 셸이나 독립 프로세스가 아니다. 이미 읽은 토큰을 물리적으로 제거하지 않는다.
 
+## Chat Persistence
+- [SAVED_ 인덱스](./SAVED_/README.md)는 DOC의 정제된 지식과 달리 신규 Chat으로 이어갈 대화 체크포인트를 관리한다. 새 Chat에서도 rootref 기반 terminal init 후 chat load를 명시적으로 실행한다.
+- ACTIVE의 모든 DIR에서 chat save(저장 준비), chat load(선택 메뉴), chat load [파일명](정확한 버전 복원), chat list(인덱스), chat status(연결 상태), chat kill(연결 해제)을 지원한다.
+- save/load/list는 Bridge를 통해 /SAVED_의 Skill을 명시적으로 선택한다. chat save는 기존 시리즈의 신규 버전 또는 새로운 주제 v.01 분기를 버튼으로 선택하고 별도 최종 승인을 받는다. 기존 파일은 변경하지 않으며 대화 파일과 README를 단일 커밋으로 갱신한다.
+- 연결된 대화는 참고 데이터이며 일반 DIR/Skill 이동으로 지워지지 않는다. chat kill 또는 terminal kill/reload로 해제한다. 과거 승인 및 실행 상태는 복원하지 않는다.
+- 저장소가 공개이면 공개해도 되는 정보만 저장한다. 민감정보·비밀·인증정보는 제외한다. 전체 원본 대화 자동 연결이나 실제 런타임 검증을 보장하지 않는다.
+
 ## Knowledge Detection & Storage
 ```mermaid
 flowchart TD
@@ -100,7 +114,9 @@ flowchart TD
 |---|---|
 | 일반 대화, No, status/help/kill | 없음 |
 | init | 루트 AGENT 및 루트 트리 |
-| cd /BLOG 또는 /DOC | 해당 Router 및 Skill 파일명 목록 |
+| cd /BLOG, /DOC 또는 /SAVED_ | 해당 Router 및 Skill 파일명 목록 |
+| chat save/load/list | 필요한 SAVED_ Router/Skill, 인덱스 및 선택된 파일 |
+| chat status/kill | 없음 |
 | Skill 선택 | 해당 Skill 본문만 |
 | 동일 작업 계속 | 필요한 자료/Worker만 |
 | createpost 원고 승인 | 필요한 DESIGNER Worker |
@@ -119,6 +135,7 @@ Yes는 저장 준비 동의, No는 현재 제안만 종료하고 이후 재제�
 | guard init /AGENT.md | 루트 Bridge 감사 |
 | guard init /GUARD.worker.md | GUARD Worker 감사 |
 | guard init /DOC | DOC 감사 |
+| guard init /SAVED_ | 대화 저장 구조·버전·인덱스 감사 |
 | guard init "/DOC/BLOG_STRATEGY" | 특정 폴더 감사 |
 | guard init /DOC/SKILL/storage.skill.md | 특정 Skill 감사 |
 | guard init / guard --help | 대상 메뉴 (단독 guard init 또는 guard --help) |
