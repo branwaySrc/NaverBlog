@@ -119,7 +119,7 @@ Yes는 저장 준비 동의, No는 현재 제안만 종료하고 이후 재제�
 | guard init /AGENT.md | 루트 Bridge 감사 |
 | guard init /GUARD.worker.md | GUARD Worker 감사 |
 | guard init /DOC | DOC 감사 |
-| guard init "/DOC/블로그 운영 전략" | 특정 폴더 감사 |
+| guard init "/DOC/BLOG_STRATEGY" | 특정 폴더 감사 |
 | guard init /DOC/SKILL/storage.skill.md | 특정 Skill 감사 |
 | guard init / guard --help | 대상 메뉴 (단독 guard init 또는 guard --help) |
 
