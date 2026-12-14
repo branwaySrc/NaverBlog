@@ -128,4 +128,5 @@ GUARD는 저장소 루트 기준 읽기 전용이다. 대상 없는 호출은 �
 - `/BLOGGER_SITE/`는 독립 웹 개발 영역으로 전체·부분 GUARD 감사 및 감사 메뉴에서 제외한다. 직접 감사 요청은 SKIPPED(미평가)로 처리하며 공통 저장 승인 규칙은 유지한다. 개발·빌드 방법은 [Blogger Site](./BLOGGER_SITE/site/README.md)를 참고한다.
 
 ## 개발 메모
-20261208-구글 Blogger을 추가해서 네이버 블로그 색인 할 수 있는 환경 만들기.(Incomplete)
+20261208-구글 Blogger을 추가해서 네이버 블로그 색인 할 수 있는 환경 만들기.(20261214_Completed)
+20261214-구글 Blogger 템플릿 제작(Minkiya) 다양한 서비스를 한 곳에서 보는 솔루션.(Incomplete)
