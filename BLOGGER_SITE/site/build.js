@@ -3,6 +3,7 @@ const read=path=>readFileSync(new URL(path,import.meta.url),'utf8');
 const tokens=Object.freeze({
   "SKIN": "src/styles/global.css",
   "FAVORITES_UI_CSS": "src/styles/favorites-ui.css",
+  "FAVORITES_PAGE_CSS": "src/styles/favorites-page.css",
   "TEMPLATE_SKIN": "src/styles/template-skin.xml",
   "NAVBAR": "src/components/navbar.xml",
   "HEADER": "src/components/header.xml",
@@ -13,6 +14,7 @@ const tokens=Object.freeze({
   "FAVORITES_JS": "src/scripts/favorites.js",
   "JS": "src/scripts/main.js",
   "FAVORITES_UI_JS": "src/scripts/favorites-ui.js",
+  "FAVORITES_PAGE_JS": "src/scripts/favorites-page.js",
   "MACROS": "src/engine/sections.xml",
   "SECTION_CONTENTS": "src/engine/section-contents.xml",
   "LABELS": "src/engine/labels.xml",
@@ -25,7 +27,7 @@ function expand(source){
     seen.add(name);
     let value=read(tokens[name]);
     // This script is placed in XML text, not CDATA. Preserve original XML escaping.
-    if(name==='JS'||name==='FAVORITES_JS'||name==='FAVORITES_UI_JS')value=value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll("'",'&#39;');
+    if(name==='JS'||name==='FAVORITES_JS'||name==='FAVORITES_UI_JS'||name==='FAVORITES_PAGE_JS')value=value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll("'",'&#39;');
     return expand(value);
   });
 }

@@ -7,7 +7,8 @@
     <title><data:blog.pageTitle/></title>
 
     <b:skin><![CDATA[@@SKIN@@
-@@FAVORITES_UI_CSS@@]]></b:skin>
+@@FAVORITES_UI_CSS@@
+@@FAVORITES_PAGE_CSS@@]]></b:skin>
 
     @@TEMPLATE_SKIN@@
 
@@ -210,6 +211,7 @@
   <script type='text/javascript'>@@FAVORITES_JS@@</script>
   <script type='text/javascript'>@@JS@@</script>
   <script type='text/javascript'>@@FAVORITES_UI_JS@@</script>
+  <script type='text/javascript'>@@FAVORITES_PAGE_JS@@</script>
 </body>
 
 @@MACROS@@

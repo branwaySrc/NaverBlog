@@ -1259,6 +1259,41 @@ body:not(#layout) .ms-shell #Blog1 .ms-favorite-status[hidden] { display: none; 
 @media (prefers-reduced-motion: reduce) {
   body:not(#layout) .ms-shell #Blog1 .ms-bookmark { transition: none; }
 }
+
+/* Favorite 03 — isolated favorites view. Reuse Industrial Editorial Blue v1.3 tokens. */
+body:not(#layout) .ms-shell #ms-sidebar .ms-nav-favorites::before { display: none; }
+body:not(#layout) .ms-shell #ms-sidebar .ms-nav-favorites svg { flex: 0 0 22px; width: 22px; height: 22px; }
+body:not(#layout) .ms-shell #ms-sidebar .ms-favorites-count { margin-inline-start: auto; font: 500 12px/1.4 var(--font-mono); color: var(--text-secondary); }
+body:not(#layout) .ms-shell.ms-favorites-view #main { display: none !important; }
+body:not(#layout) .ms-shell.ms-favorites-view .ms-discover-header { display: none !important; }
+body:not(#layout) .ms-favorites-page { min-width: 0; max-width: 100%; color: var(--text-primary); }
+body:not(#layout) .ms-favorites-header { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding-bottom: 16px; border-bottom: 1px solid var(--color-border); }
+body:not(#layout) .ms-favorites-header h1 { margin: 0; font: 700 32px/1.2 var(--font-family); }
+body:not(#layout) .ms-favorites-summary { margin: 0; color: var(--text-secondary); font: 400 14px/1.6 var(--font-family); }
+body:not(#layout) .ms-favorites-list { list-style: none; padding: 0; margin: 0; }
+body:not(#layout) .ms-favorites-row { display: grid; grid-template-columns: 64px minmax(0,1fr) auto; align-items: center; gap: 12px; min-width: 0; padding: 12px 0; border-bottom: 1px solid var(--color-border); }
+body:not(#layout) .ms-favorites-logo { display: grid; place-items: center; width: 64px; height: 64px; border-radius: var(--radius-icon); overflow: hidden; background: var(--color-surface); color: var(--text-tertiary); font: 500 11px/1.4 var(--font-mono); }
+body:not(#layout) .ms-favorites-logo > * { grid-area: 1 / 1; }
+body:not(#layout) .ms-favorites-logo img { display: block; width: 64px; height: 64px; object-fit: contain; background: var(--color-surface); border: 0; padding: 0; box-shadow: none; }
+body:not(#layout) .ms-favorites-copy { display: flex; flex-direction: column; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+body:not(#layout) .ms-favorites-copy h2 { margin: 0; font: 600 16px/1.4 var(--font-family); }
+body:not(#layout) .ms-favorites-copy h2 a { color: var(--text-primary); text-decoration: none; }
+body:not(#layout) .ms-favorites-copy h2 a:hover { color: var(--color-accent-text); }
+body:not(#layout) .ms-favorites-description { margin: 0; color: var(--text-secondary); font: 400 14px/1.6 var(--font-family); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+body:not(#layout) .ms-favorites-pricing { color: var(--text-tertiary); font: 500 11px/1.4 var(--font-mono); }
+body:not(#layout) .ms-favorites-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 4px; min-width: 0; }
+body:not(#layout) .ms-favorites-detail, body:not(#layout) .ms-favorites-browse { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 36px; padding: 8px 12px; border: 0; border-radius: var(--radius-button); background: var(--color-hover); color: var(--color-accent-text); font: 500 12px/1.4 var(--font-family); text-decoration: none; cursor: pointer; }
+body:not(#layout) .ms-favorites-remove { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 36px; min-height: 36px; flex: 0 0 36px; padding: 4px; border: 1px solid transparent; border-radius: var(--radius-button); background: var(--color-accent-subtle); color: var(--color-accent-text); cursor: pointer; }
+body:not(#layout) .ms-favorites-remove svg { fill: currentColor; width: 22px; height: 22px; }
+body:not(#layout) .ms-favorites-detail:hover, body:not(#layout) .ms-favorites-browse:hover, body:not(#layout) .ms-favorites-remove:hover { background: var(--color-hover); color: var(--text-primary); }
+body:not(#layout) .ms-favorites-page :focus-visible { outline: 2px solid var(--color-accent-text); outline-offset: 2px; }
+body:not(#layout) .ms-favorites-empty { padding: 48px 0; text-align: center; }
+body:not(#layout) .ms-favorites-empty h2 { font: 650 22px/1.3 var(--font-family); margin: 0 0 8px; }
+body:not(#layout) .ms-favorites-empty p { font: 400 14px/1.6 var(--font-family); color: var(--text-secondary); margin: 0 0 16px; }
+body:not(#layout) .ms-favorites-message { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+body:not(#layout) .ms-favorites-message.ms-favorites-error { position: static; width: auto; height: auto; clip-path: none; white-space: normal; border: 1px solid var(--color-border); padding: 8px 12px; margin: 12px 0; font: 400 14px/1.6 var(--font-family); }
+@media (max-width: 1023px) { body:not(#layout) .ms-favorites-remove { width: 44px; flex-basis: 44px; min-height: 44px; } body:not(#layout) .ms-favorites-detail, body:not(#layout) .ms-favorites-browse { min-height: 44px; } }
+@media (max-width: 767px) { body:not(#layout) .ms-favorites-row { grid-template-columns: 64px minmax(0,1fr); gap: 4px 12px; } body:not(#layout) .ms-favorites-logo { grid-row: 1 / span 2; align-self: start; } body:not(#layout) .ms-favorites-actions { grid-column: 2; } }
 ]]></b:skin>
 
     <b:template-skin>
@@ -3419,6 +3454,138 @@ head.appendChild(script);
   sync();
   // Re-read when navigating back from another page, without changing storage semantics.
   window.addEventListener(&#39;pageshow&#39;, sync);
+})();
+</script>
+  <script type='text/javascript'>// Favorite 03: local favorites view. Storage and bookmark controls remain separate.
+(function () {
+  &#39;use strict&#39;;
+  if (!document.body || document.body.id === &#39;layout&#39;) return;
+  const store = window.MillimFavorites;
+  const shell = document.querySelector(&#39;.ms-shell&#39;);
+  const sidebar = shell &amp;&amp; shell.querySelector(&#39;#ms-sidebar&#39;);
+  const all = sidebar &amp;&amp; sidebar.querySelector(&#39;.ms-nav-all&#39;);
+  if (!store || typeof store.list !== &#39;function&#39; || typeof store.remove !== &#39;function&#39; || !all || sidebar.querySelector(&#39;.ms-nav-favorites&#39;)) return;
+  const make = (tag, cls, text) =&gt; {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  };
+  const mobile = new URL(window.location.href).searchParams.get(&#39;m&#39;) === &#39;1&#39;;
+  const catalogUrl = &#39;/search&#39; + (mobile ? &#39;?m=1&#39; : &#39;&#39;);
+  const route = () =&gt; {
+    const url = new URL(window.location.href);
+    return url.pathname.replace(/\/+$/, &#39;&#39;) === &#39;/search&#39; &amp;&amp; !url.searchParams.has(&#39;q&#39;) &amp;&amp; url.hash === &#39;#favorites&#39;;
+  };
+  const icon = () =&gt; {
+    const ns = &#39;http://www.w3.org/2000/svg&#39;, svg = document.createElementNS(ns,&#39;svg&#39;);
+    Object.entries({viewBox:&#39;0 0 24 24&#39;,width:&#39;22&#39;,height:&#39;22&#39;,fill:&#39;none&#39;,stroke:&#39;currentColor&#39;,&#39;stroke-width&#39;:&#39;2&#39;,&#39;stroke-linecap&#39;:&#39;round&#39;,&#39;stroke-linejoin&#39;:&#39;round&#39;,&#39;aria-hidden&#39;:&#39;true&#39;,focusable:&#39;false&#39;}).forEach(([k,v]) =&gt; svg.setAttribute(k,v));
+    const path = document.createElementNS(ns,&#39;path&#39;); path.setAttribute(&#39;d&#39;,&#39;m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z&#39;); svg.appendChild(path); return svg;
+  };
+  const nav = make(&#39;a&#39;,&#39;ms-nav-link ms-nav-favorites&#39;); nav.href = catalogUrl + &#39;#favorites&#39;;
+  const count = make(&#39;span&#39;,&#39;ms-favorites-count&#39;); count.setAttribute(&#39;aria-hidden&#39;,&#39;true&#39;);
+  nav.append(icon(),make(&#39;span&#39;,&#39;&#39;,&#39;즐겨찾기&#39;),count); all.after(nav);
+  const read = () =&gt; {
+    try { const result = store.list(); return result &amp;&amp; result.ok &amp;&amp; Array.isArray(result.items) ? result : {ok:false}; }
+    catch (_) { return {ok:false}; }
+  };
+  const setCount = result =&gt; {
+    count.textContent = result.ok ? String(result.items.length) : &#39;–&#39;;
+    nav.setAttribute(&#39;aria-label&#39;,result.ok ? &#39;즐겨찾기 &#39; + result.items.length + &#39;개&#39; : &#39;즐겨찾기 (저장소 확인 필요)&#39;);
+  };
+  const safePostUrl = value =&gt; {
+    try {
+      const url = new URL(value,window.location.origin + &#39;/&#39;);
+      return url.origin === window.location.origin &amp;&amp; !url.username &amp;&amp; !url.password &amp;&amp; /^\/\d{4}\/\d{2}\/[^/]+\.html$/.test(url.pathname) ? url.pathname + (mobile ? &#39;?m=1&#39; : &#39;&#39;) : &#39;&#39;;
+    } catch (_) { return &#39;&#39;; }
+  };
+  const safeImage = value =&gt; {
+    if (!value) return &#39;&#39;;
+    try { const u = new URL(value,window.location.origin + &#39;/&#39;); return [&#39;http:&#39;,&#39;https:&#39;].includes(u.protocol) &amp;&amp; !u.username &amp;&amp; !u.password ? u.href : &#39;&#39;; }
+    catch (_) { return &#39;&#39;; }
+  };
+  let panel, heading, summary, list, message, active = false;
+  const announce = (text,error) =&gt; { message.textContent = text; message.classList.toggle(&#39;ms-favorites-error&#39;,!!error); };
+  const browseLink = () =&gt; { const a = make(&#39;a&#39;,&#39;ms-favorites-browse&#39;,&#39;전체 솔루션 보기&#39;); a.href = catalogUrl; return a; };
+  function item(record) {
+    const li = make(&#39;li&#39;,&#39;ms-favorites-row&#39;);
+    const imageBox = make(&#39;div&#39;,&#39;ms-favorites-logo&#39;); imageBox.appendChild(make(&#39;span&#39;,&#39;&#39;,&#39;APP&#39;));
+    const source = safeImage(record.icon);
+    if (source) {
+      const img = make(&#39;img&#39;); img.alt = &#39;&#39;; img.width = 64; img.height = 64; img.loading = &#39;lazy&#39;; img.referrerPolicy = &#39;no-referrer&#39;;
+      img.addEventListener(&#39;error&#39;,() =&gt; img.remove(),{once:true}); img.src = source; imageBox.appendChild(img);
+    }
+    const copy = make(&#39;div&#39;,&#39;ms-favorites-copy&#39;), title = make(&#39;h2&#39;,&#39;&#39;,record.title);
+    const url = safePostUrl(record.url);
+    if (url) { const link = make(&#39;a&#39;,&#39;&#39;,record.title); link.href = url; title.replaceChildren(link); }
+    copy.appendChild(title);
+    if (record.description) copy.appendChild(make(&#39;p&#39;,&#39;ms-favorites-description&#39;,record.description));
+    if (record.pricing) copy.appendChild(make(&#39;span&#39;,&#39;ms-favorites-pricing&#39;,record.pricing));
+    const actions = make(&#39;div&#39;,&#39;ms-favorites-actions&#39;);
+    if (url) { const a = make(&#39;a&#39;,&#39;ms-favorites-detail&#39;,&#39;상세보기&#39;); a.href = url; a.setAttribute(&#39;aria-label&#39;,record.title + &#39; 상세보기&#39;); actions.appendChild(a); }
+    const remove = make(&#39;button&#39;,&#39;ms-favorites-remove&#39;); remove.type = &#39;button&#39;; remove.appendChild(icon()); remove.title = &#39;즐겨찾기 해제&#39;; remove.setAttribute(&#39;aria-label&#39;,record.title + &#39; 즐겨찾기 해제&#39;);
+    remove.addEventListener(&#39;click&#39;,() =&gt; {
+      let result;
+      try { result = store.remove(record.id); } catch (_) { result = {ok:false}; }
+      if (!result || !result.ok) { announce(&#39;즐겨찾기를 해제하지 못했습니다. 저장소를 확인해 주세요.&#39;,true); return; }
+      const next = li.nextElementSibling || li.previousElementSibling;
+      // Preserve focus on an adjacent control, or on the page heading if empty.
+      const nextId = next &amp;&amp; next.dataset.favoriteId;
+      if (render(read())) {
+        announce(record.title + &#39; 즐겨찾기를 해제했습니다.&#39;,false);
+        const target = Array.from(list.children).find(el =&gt; el.dataset.favoriteId === nextId);
+        (target ? target.querySelector(&#39;button&#39;) : heading).focus();
+      }
+    });
+    actions.appendChild(remove); li.dataset.favoriteId = record.id; li.append(imageBox,copy,actions); return li;
+  }
+  function render(result) {
+    setCount(result);
+    if (!panel) return result.ok;
+    list.replaceChildren();
+    announce(&#39;&#39;,false);
+    summary.textContent = result.ok ? result.items.length + &#39;개의 저장된 솔루션&#39; : &#39;저장소 확인 필요&#39;;
+    if (!result.ok) {
+      announce(&#39;즐겨찾기를 불러올 수 없습니다. 브라우저 저장소 설정을 확인해 주세요. 기존 데이터는 삭제하지 않습니다.&#39;,true);
+      const retry = make(&#39;button&#39;,&#39;ms-favorites-browse&#39;,&#39;다시 시도&#39;); retry.type = &#39;button&#39;; retry.addEventListener(&#39;click&#39;,() =&gt; { render(read()); heading.focus(); });
+      const empty = make(&#39;li&#39;,&#39;ms-favorites-empty&#39;); empty.appendChild(retry); list.appendChild(empty); return false;
+    }
+    if (!result.items.length) {
+      const empty = make(&#39;li&#39;,&#39;ms-favorites-empty&#39;); empty.append(make(&#39;h2&#39;,&#39;&#39;,&#39;아직 저장한 솔루션이 없습니다.&#39;),make(&#39;p&#39;,&#39;&#39;,&#39;솔루션의 북마크 버튼을 눌러 나만의 목록을 만들어 보세요.&#39;),browseLink()); list.appendChild(empty); return true;
+    }
+    const fragment = document.createDocumentFragment(); result.items.forEach(record =&gt; fragment.appendChild(item(record))); list.appendChild(fragment); return true;
+  }
+  function activate() {
+    const main = shell.querySelector(&#39;#main&#39;);
+    if (!shell.classList.contains(&#39;ms-catalog&#39;) || !main || !main.parentElement) return;
+    if (!panel) {
+      panel = make(&#39;section&#39;,&#39;ms-favorites-page&#39;); panel.id = &#39;ms-favorites-page&#39;; panel.setAttribute(&#39;aria-labelledby&#39;,&#39;ms-favorites-heading&#39;);
+      const header = make(&#39;div&#39;,&#39;ms-favorites-header&#39;); heading = make(&#39;h1&#39;,&#39;&#39;,&#39;즐겨찾기&#39;); heading.id = &#39;ms-favorites-heading&#39;; heading.tabIndex = -1;
+      summary = make(&#39;p&#39;,&#39;ms-favorites-summary&#39;); header.append(heading,summary);
+      message = make(&#39;div&#39;,&#39;ms-favorites-message&#39;); message.setAttribute(&#39;role&#39;,&#39;status&#39;); message.setAttribute(&#39;aria-live&#39;,&#39;polite&#39;); message.setAttribute(&#39;aria-atomic&#39;,&#39;true&#39;);
+      list = make(&#39;ul&#39;,&#39;ms-favorites-list&#39;); panel.append(header,message,list); main.before(panel);
+    }
+    shell.classList.add(&#39;ms-favorites-view&#39;); nav.setAttribute(&#39;aria-current&#39;,&#39;page&#39;); all.removeAttribute(&#39;aria-current&#39;);
+    const close = sidebar.querySelector(&#39;#ms-close-menu&#39;); if (sidebar.classList.contains(&#39;ms-open&#39;) &amp;&amp; close) close.click();
+    active = true; render(read()); heading.focus({preventScroll:true});
+  }
+  function update() {
+    if (route()) { if (!active) activate(); else render(read()); }
+    else if (active) {
+      // Native bookmark controls cache DOM state. Reload the catalog when leaving
+      // the hash view, instead of modifying Favorite 02 or simulating its events.
+      window.location.reload();
+    } else setCount(read());
+  }
+  nav.addEventListener(&#39;click&#39;,() =&gt; {
+    if (route() &amp;&amp; active) { const close = sidebar.querySelector(&#39;#ms-close-menu&#39;); if (sidebar.classList.contains(&#39;ms-open&#39;) &amp;&amp; close) close.click(); heading.focus(); }
+  });
+  document.addEventListener(&#39;click&#39;,event =&gt; {
+    if (event.target &amp;&amp; event.target.closest &amp;&amp; event.target.closest(&#39;.ms-bookmark&#39;)) setCount(read());
+  });
+  window.addEventListener(&#39;hashchange&#39;,update);
+  window.addEventListener(&#39;pageshow&#39;,update);
+  update();
 })();
 </script>
 </body>
