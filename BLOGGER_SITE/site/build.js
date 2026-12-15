@@ -9,6 +9,7 @@ const tokens=Object.freeze({
   "FEATURED": "src/engine/featured-post.xml",
   "SIDEBAR": "src/components/sidebar.xml",
   "FOOTER": "src/components/footer.xml",
+  "FAVORITES_JS": "src/scripts/favorites.js",
   "JS": "src/scripts/main.js",
   "MACROS": "src/engine/sections.xml",
   "SECTION_CONTENTS": "src/engine/section-contents.xml",
@@ -22,7 +23,7 @@ function expand(source){
     seen.add(name);
     let value=read(tokens[name]);
     // This script is placed in XML text, not CDATA. Preserve original XML escaping.
-    if(name==='JS')value=value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll("'",'&#39;');
+    if(name==='JS'||name==='FAVORITES_JS')value=value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll("'",'&#39;');
     return expand(value);
   });
 }

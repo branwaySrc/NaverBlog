@@ -2623,6 +2623,115 @@ head.appendChild(script);
   </div>
   </div>
 
+  <script type='text/javascript'>// Favorite 01: versioned, origin-local storage. No DOM rendering or network requests.
+(function () {
+  &#39;use strict&#39;;
+  if (document.body &amp;&amp; document.body.id === &#39;layout&#39;) return;
+  const KEY = &#39;millim.favorites.v1&#39;;
+  const VERSION = 1;
+  const fail = error =&gt; ({ok: false, error});
+  const good = value =&gt; ({ok: true, ...value});
+  const text = (value, max) =&gt; typeof value === &#39;string&#39; &amp;&amp; value.trim().length &lt;= max ? value.trim() : &#39;&#39;;
+  const idOf = value =&gt; text(value, 128);
+  const link = (value, internal) =&gt; {
+    if (typeof value !== &#39;string&#39; || !value.trim() || value.length &gt; 4096) return &#39;&#39;;
+    try {
+      const url = new URL(value, window.location.origin + &#39;/&#39;);
+      if (![&#39;http:&#39;, &#39;https:&#39;].includes(url.protocol) || url.username || url.password) return &#39;&#39;;
+      if (internal) {
+        if (url.origin !== window.location.origin || url.pathname.startsWith(&#39;//&#39;)) return &#39;&#39;;
+        // Blogger mobile and tracking query parameters do not identify a new post.
+        return url.pathname;
+      }
+      return url.href;
+    } catch (_) { return &#39;&#39;; }
+  };
+  const normalize = (record, savedAt) =&gt; {
+    if (!record || typeof record !== &#39;object&#39; || Array.isArray(record)) return null;
+    const id = idOf(record.id), title = text(record.title, 512), url = link(record.url, true);
+    if (!id || !title || !url || typeof savedAt !== &#39;string&#39; || !Number.isFinite(Date.parse(savedAt))) return null;
+    return {id, title, url, icon: link(record.icon, false), description: text(record.description, 2048), pricing: text(record.pricing, 128), savedAt: new Date(savedAt).toISOString()};
+  };
+  const storage = () =&gt; {
+    try { return good({store: window.localStorage}); }
+    catch (_) { return fail(&#39;STORAGE_UNAVAILABLE&#39;); }
+  };
+  const read = () =&gt; {
+    const access = storage();
+    if (!access.ok) return access;
+    let raw;
+    try { raw = access.store.getItem(KEY); }
+    catch (_) { return fail(&#39;STORAGE_UNAVAILABLE&#39;); }
+    if (raw === null) return good({items: []});
+    let data;
+    try { data = JSON.parse(raw); }
+    catch (_) { return fail(&#39;CORRUPT_DATA&#39;); }
+    if (!data || typeof data !== &#39;object&#39; || Array.isArray(data)) return fail(&#39;CORRUPT_DATA&#39;);
+    if (data.version !== VERSION) return fail(&#39;UNSUPPORTED_VERSION&#39;);
+    if (!Array.isArray(data.favorites)) return fail(&#39;CORRUPT_DATA&#39;);
+    const ids = new Set(), urls = new Set(), items = [];
+    for (const record of data.favorites) {
+      const item = normalize(record, record &amp;&amp; record.savedAt);
+      if (!item || ids.has(item.id) || urls.has(item.url)) return fail(&#39;CORRUPT_DATA&#39;);
+      ids.add(item.id); urls.add(item.url); items.push(item);
+    }
+    return good({items});
+  };
+  const write = items =&gt; {
+    const access = storage();
+    if (!access.ok) return access;
+    try { access.store.setItem(KEY, JSON.stringify({version: VERSION, favorites: items})); }
+    catch (error) {
+      return fail(error &amp;&amp; [&#39;QuotaExceededError&#39;, &#39;NS_ERROR_DOM_QUOTA_REACHED&#39;].includes(error.name) ? &#39;QUOTA_EXCEEDED&#39; : &#39;WRITE_FAILED&#39;);
+    }
+    return good({items});
+  };
+  const list = () =&gt; read();
+  const has = id =&gt; {
+    const key = idOf(id);
+    if (!key) return fail(&#39;INVALID_ID&#39;);
+    const current = read();
+    return current.ok ? good({saved: current.items.some(item =&gt; item.id === key)}) : current;
+  };
+  const count = () =&gt; {
+    const current = read();
+    return current.ok ? good({count: current.items.length}) : current;
+  };
+  const addTo = (current, record) =&gt; {
+    const item = normalize(record, new Date().toISOString());
+    if (!item) return fail(&#39;INVALID_RECORD&#39;);
+    if (current.items.some(existing =&gt; existing.id === item.id)) return good({saved: true, changed: false, items: current.items});
+    if (current.items.some(existing =&gt; existing.url === item.url)) return fail(&#39;URL_CONFLICT&#39;);
+    const result = write([item, ...current.items]);
+    return result.ok ? good({saved: true, changed: true, items: result.items}) : result;
+  };
+  const removeFrom = (current, id) =&gt; {
+    const items = current.items.filter(item =&gt; item.id !== id);
+    if (items.length === current.items.length) return good({saved: false, changed: false, items});
+    const result = write(items);
+    return result.ok ? good({saved: false, changed: true, items: result.items}) : result;
+  };
+  const add = record =&gt; {
+    const current = read();
+    return current.ok ? addTo(current, record) : current;
+  };
+  const remove = id =&gt; {
+    const key = idOf(id);
+    if (!key) return fail(&#39;INVALID_ID&#39;);
+    const current = read();
+    return current.ok ? removeFrom(current, key) : current;
+  };
+  const toggle = record =&gt; {
+    const id = idOf(record &amp;&amp; record.id);
+    if (!id) return fail(&#39;INVALID_ID&#39;);
+    const current = read();
+    if (!current.ok) return current;
+    return current.items.some(item =&gt; item.id === id) ? removeFrom(current, id) : addTo(current, record);
+  };
+  // No data is written at startup. UI is introduced separately in Favorite 02.
+  window.MillimFavorites = Object.freeze({list, has, count, add, remove, toggle});
+})();
+</script>
   <script type='text/javascript'>
     window.setTimeout(function() {
         document.body.className = document.body.className.replace(&#39;loading&#39;, &#39;&#39;);

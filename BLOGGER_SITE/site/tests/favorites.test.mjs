@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+const code = readFileSync(new URL('../src/scripts/favorites.js',import.meta.url),'utf8');
+const KEY = 'millim.favorites.v1';
+const origin = 'https://example.blogspot.com';
+const record = (id='90071992547409931234', url='/2026/12/figma.html') => ({id,title:'Figma',url,icon:'https://example.com/logo.png',description:'UI/UX 디자인',pricing:'Freemium'});
+function setup({data=new Map(), bodyId='', getError=false, readError=false, writeError}={}) {
+  let writes=0;
+  const store={getItem(k){if(readError)throw Error('blocked');return data.has(k)?data.get(k):null},setItem(k,v){if(writeError)throw Object.assign(Error('write'),{name:writeError});writes++;data.set(k,v)}};
+  const window={location:{origin}};
+  Object.defineProperty(window,'localStorage',{get(){if(getError)throw Error('blocked');return store}});
+  runInNewContext(code,{window,document:{body:{id:bodyId}},URL});
+  return {api:window.MillimFavorites,data,writes:()=>writes};
+}
+const plain=x=>JSON.parse(JSON.stringify(x));
+const stored=(r=record())=>({...r,savedAt:'2026-12-15T01:26:00.000Z'});
+const raw=(favorites,version=1)=>JSON.stringify({version,favorites});
+test('01 startup is read-only; empty list, count, has',()=>{const {api,writes}=setup();assert.deepEqual(plain(api.list()),{ok:true,items:[]});assert.equal(api.count().count,0);assert.equal(api.has(record().id).saved,false);assert.equal(writes(),0)});
+test('02 add and metadata / timestamp',()=>{const {api,data}=setup();const r=api.add(record());assert.equal(r.ok,true);assert.equal(r.saved,true);assert.equal(r.changed,true);const d=JSON.parse(data.get(KEY));assert.equal(d.version,1);assert.equal(d.favorites[0].title,'Figma');assert.ok(Number.isFinite(Date.parse(d.favorites[0].savedAt)));assert.equal(d.favorites[0].icon,record().icon)});
+test('03 remove only selected record',()=>{const {api}=setup();api.add(record());api.add(record('2','/2.html'));assert.equal(api.remove(record().id).saved,false);assert.equal(api.count().count,1);assert.equal(api.has('2').saved,true)});
+test('04 toggle both directions',()=>{const {api}=setup();assert.equal(api.toggle(record()).saved,true);assert.equal(api.toggle(record()).saved,false);assert.equal(api.count().count,0)});
+test('05 restart restores same storage',()=>{const {api,data}=setup();api.add(record());assert.equal(setup({data}).api.has(record().id).saved,true)});
+test('06 duplicate ID is no-op',()=>{const {api,writes}=setup();api.add(record());assert.equal(api.add(record()).changed,false);assert.equal(writes(),1)});
+test('07 newest first, no reorder on repeated add',()=>{const {api}=setup();api.add(record());api.add(record('2','/2.html'));api.add(record());assert.deepEqual(plain(api.list().items).map(x=>x.id),['2',record().id])});
+test('08 long string ID remains precise, number rejected',()=>{const {api}=setup();api.add(record());assert.equal(api.list().items[0].id,record().id);assert.equal(api.add(record(9007199254740992)).error,'INVALID_RECORD');assert.equal(api.has(2).error,'INVALID_ID')});
+test('09 mobile/tracking URL normalization and collision',()=>{const {api}=setup();api.add(record('1',origin+'/2026/12/figma.html?m=1&utm_source=test#x'));assert.equal(api.list().items[0].url,'/2026/12/figma.html');assert.equal(api.add(record('2')).error,'URL_CONFLICT')});
+test('10 invalid URLs and external post URLs rejected',()=>{const {api}=setup();for(const u of ['javascript:alert(1)','https://evil.test/x','//evil.test/x','https://user:pass@example.blogspot.com/x',''])assert.equal(api.add(record('1',u)).error,'INVALID_RECORD');assert.equal(api.count().count,0)});
+test('11 invalid title/record and optional fields',()=>{const {api}=setup();assert.equal(api.add(null).error,'INVALID_RECORD');assert.equal(api.add({...record(),title:' '}).error,'INVALID_RECORD');assert.equal(api.add({...record(),icon:'javascript:alert(1)'}).items[0].icon,'')});
+test('12 quota exceeded preserves prior data',()=>{const data=new Map([[KEY,raw([stored()])]]);const before=data.get(KEY);const {api}=setup({data,writeError:'QuotaExceededError'});assert.equal(api.add(record('2','/2.html')).error,'QUOTA_EXCEEDED');assert.equal(data.get(KEY),before)});
+test('13 generic write failure is not success',()=>{const {api,data}=setup({writeError:'SecurityError'});assert.equal(api.toggle(record()).error,'WRITE_FAILED');assert.equal(data.has(KEY),false)});
+test('14 storage getter and reader failures',()=>{assert.equal(setup({getError:true}).api.list().error,'STORAGE_UNAVAILABLE');assert.equal(setup({readError:true}).api.add(record()).error,'STORAGE_UNAVAILABLE')});
+test('15 corrupt JSON preserved across mutations',()=>{const data=new Map([[KEY,'{broken']]);const {api}=setup({data});for(const r of [api.list(),api.add(record()),api.remove(record().id),api.toggle(record())])assert.equal(r.error,'CORRUPT_DATA');assert.equal(data.get(KEY),'{broken')});
+test('16 unsupported version preserved',()=>{const data=new Map([[KEY,raw([],2)]]);const {api}=setup({data});assert.equal(api.add(record()).error,'UNSUPPORTED_VERSION');assert.equal(data.get(KEY),raw([],2))});
+test('17 invalid stored record/duplicate ID/URL rejected',()=>{for(const f of [[{...stored(),savedAt:'bad'}],[stored(),stored()],[stored(),stored(record('2'))]]){const data=new Map([[KEY,raw(f)]]);assert.equal(setup({data}).api.list().error,'CORRUPT_DATA');assert.equal(data.get(KEY),raw(f))}});
+test('18 unrelated localStorage keys survive; unknown remove is no-op',()=>{const data=new Map([['other','keep']]);const {api,writes}=setup({data});assert.equal(api.remove('missing').changed,false);assert.equal(writes(),0);api.add(record());api.remove(record().id);assert.equal(data.get('other'),'keep')});
+test('19 Blogger layout editor bypass and frozen API',()=>{assert.equal(setup({bodyId:'layout'}).api,undefined);assert.ok(Object.isFrozen(setup().api))});
