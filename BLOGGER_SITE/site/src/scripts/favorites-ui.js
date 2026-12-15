@@ -63,6 +63,8 @@
       try { result = store.toggle(data); } catch (_) { result = {ok:false}; }
       if (!result || !result.ok) { sync(); announce('즐겨찾기를 변경하지 못했습니다. 저장 공간 또는 브라우저 설정을 확인해 주세요.', true); return; }
       if (sync()) announce(data.title + (result.saved ? ' 즐겨찾기에 추가했습니다.' : ' 즐겨찾기를 해제했습니다.'), false);
+      // Favorite 04: native storage events do not fire in the writing document.
+      document.dispatchEvent(new Event('millim:favoriteschange'));
     });
     entries.push({record:data,button}); return button;
   }
@@ -93,4 +95,12 @@
   sync();
   // Re-read when navigating back from another page, without changing storage semantics.
   window.addEventListener('pageshow', sync);
+  document.addEventListener('millim:favoriteschange', sync);
+  window.addEventListener('storage', event => {
+    if (event.key !== null && event.key !== 'millim.favorites.v1') return;
+    try { if (event.storageArea && event.storageArea !== window.localStorage) return; }
+    catch (_) { /* Let sync report unavailable storage. */ }
+    sync();
+  });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync(); });
 })();

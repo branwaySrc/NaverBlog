@@ -46,7 +46,7 @@
     try { const u = new URL(value,window.location.origin + '/'); return ['http:','https:'].includes(u.protocol) && !u.username && !u.password ? u.href : ''; }
     catch (_) { return ''; }
   };
-  let panel, heading, summary, list, message, active = false;
+  let panel, heading, summary, list, message, active = false, snapshot;
   const announce = (text,error) => { message.textContent = text; message.classList.toggle('ms-favorites-error',!!error); };
   const browseLink = () => { const a = make('a','ms-favorites-browse','전체 솔루션 보기'); a.href = catalogUrl; return a; };
   function item(record) {
@@ -78,12 +78,14 @@
         const target = Array.from(list.children).find(el => el.dataset.favoriteId === nextId);
         (target ? target.querySelector('button') : heading).focus();
       }
+      document.dispatchEvent(new Event('millim:favoriteschange'));
     });
     actions.appendChild(remove); li.dataset.favoriteId = record.id; li.append(imageBox,copy,actions); return li;
   }
   function render(result) {
     setCount(result);
     if (!panel) return result.ok;
+    snapshot = result.ok ? JSON.stringify(result.items) : null;
     list.replaceChildren();
     announce('',false);
     summary.textContent = result.ok ? result.items.length + '개의 저장된 솔루션' : '저장소 확인 필요';
@@ -96,6 +98,25 @@
       const empty = make('li','ms-favorites-empty'); empty.append(make('h2','','아직 저장한 솔루션이 없습니다.'),make('p','','솔루션의 북마크 버튼을 눌러 나만의 목록을 만들어 보세요.'),browseLink()); list.appendChild(empty); return true;
     }
     const fragment = document.createDocumentFragment(); result.items.forEach(record => fragment.appendChild(item(record))); list.appendChild(fragment); return true;
+  }
+  // Favorite 04: refresh without replacing focused controls for unchanged data.
+  function refresh() {
+    const result = read();
+    if (!active) { setCount(result); return; }
+    if ((result.ok ? JSON.stringify(result.items) : null) === snapshot) return;
+    const focused = document.activeElement;
+    const inside = list.contains(focused);
+    const row = inside && focused.closest('.ms-favorites-row');
+    const id = row && row.dataset.favoriteId;
+    const index = row ? Array.from(list.children).indexOf(row) : 0;
+    const selector = focused && focused.matches('.ms-favorites-remove') ? '.ms-favorites-remove' : focused && focused.matches('.ms-favorites-detail') ? '.ms-favorites-detail' : 'h2 a';
+    const ok = render(result);
+    if (inside) {
+      const rows = Array.from(list.querySelectorAll('.ms-favorites-row'));
+      const target = ok && (rows.find(el => el.dataset.favoriteId === id) || rows[Math.min(index, rows.length - 1)]);
+      const control = target && (target.querySelector(selector) || target.querySelector('button'));
+      (control || heading).focus({preventScroll:true});
+    }
   }
   function activate() {
     const main = shell.querySelector('#main');
@@ -112,7 +133,7 @@
     active = true; render(read()); heading.focus({preventScroll:true});
   }
   function update() {
-    if (route()) { if (!active) activate(); else render(read()); }
+    if (route()) { if (!active) activate(); else refresh(); }
     else if (active) {
       // Native bookmark controls cache DOM state. Reload the catalog when leaving
       // the hash view, instead of modifying Favorite 02 or simulating its events.
@@ -127,5 +148,13 @@
   });
   window.addEventListener('hashchange',update);
   window.addEventListener('pageshow',update);
+  document.addEventListener('millim:favoriteschange',refresh);
+  window.addEventListener('storage',event => {
+    if (event.key !== null && event.key !== 'millim.favorites.v1') return;
+    try { if (event.storageArea && event.storageArea !== window.localStorage) return; }
+    catch (_) { /* Let refresh report unavailable storage. */ }
+    refresh();
+  });
+  document.addEventListener('visibilitychange',() => { if (document.visibilityState === 'visible') refresh(); });
   update();
 })();
