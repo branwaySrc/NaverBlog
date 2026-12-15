@@ -1,6 +1,6 @@
 # Blogger Site Style Guide
 
-Version: 1.2 — Industrial Editorial Blue
+Version: 1.3 — Industrial Editorial Blue
 Scope: /BLOGGER_SITE/site/**
 Reference: [App Store Web](https://apps.apple.com/) · [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/)
 
@@ -127,12 +127,17 @@ Reference: [App Store Web](https://apps.apple.com/) · [Apple Human Interface Gu
 - 텍스트 영역은 길이에 맞게 줄바꿈하거나 적절히 제한하되 상세보기에서 전체 정보를 확인할 수 있도록 한다.
 - 일반 솔루션 목록과 추천·에디토리얼 콘텐츠를 시각적으로 구분한다. 에디토리얼에는 짧은 Monospace 인덱스(예: 01 / EDITORIAL), 제목, 설명, 명확한 CTA를 사용한다. 필요 시 상단에 얇은 Accent 선을 적용한다. 에디토리얼 대표 이미지와 실제 솔루션 브랜드 이미지에는 색상 및 그라데이션을 허용한다.
 
+### Home Visual Polish — 홈 목록 전용 예외
+- 홈(`.ms-home`)의 솔루션 아이콘, 추천 아이콘, 네이티브 모바일 썸네일은 기존 64px 크기를 유지하고 14px 모서리와 1px 대각선 그라데이션 테두리를 적용한다. 좌상단은 밝고 우하단은 어둡게 마감하며 기존 색상 토큰을 혼합한다. 그림자 및 광택 효과는 추가하지 않는다. `--radius-home-icon`, `--home-icon-edge-light`, `--home-icon-edge-dark`는 홈 전용 토큰이다.
+- 홈 목록의 상세보기 CTA만 흰색(`--color-accent-foreground`) 배경과 브랜드 블루(`--color-accent`) 전경, pill(`--radius-home-cta: 999px`), 굵기 650, 좌우 여백 16px을 사용한다. 기본 높이는 최소 36px, 모바일은 최소 44px. Hover/Active는 `--text-primary` 배경과 Accent 상태별 전경을 사용한다.
+- 이 예외는 홈 목록의 해당 요소에만 적용한다. 검색·카테고리·상세페이지 및 기타 버튼/이미지의 기존 규격은 유지한다. Native 모바일 목록에 독립적인 CTA가 없는 경우 기존 링크를 보존한다.
+
 ### Buttons
 - Primary: --color-accent 배경, --color-accent-foreground 전경. Hover/Active는 대응하는 Accent 토큰을 사용한다. 예: Visit Website.
 - Secondary: --color-hover 배경, --color-accent-text 전경. 예: View Details.
 - Neutral: --color-hover 배경, --text-primary 전경. 예: Compare.
 - Disabled: --color-surface 배경, --text-disabled 전경. 동작하지 않도록 실제 disabled 상태를 적용한다.
-- 모서리는 4px(--radius-button), 데스크톱 기본 시각 높이 36px. 모바일 주요 조작 영역은 최소 44px를 확보한다. Pill 형태는 기본 사용하지 않는다.
+- 모서리는 4px(--radius-button), 데스크톱 기본 시각 높이 36px. 모바일 주요 조작 영역은 최소 44px를 확보한다. Pill 형태는 기본 사용하지 않는다. Home Visual Polish의 홈 목록 CTA만 예외다.
 - CTA에는 Explore, Detail, Visit Website 등 목적을 분명히 알 수 있는 텍스트를 사용한다. 방향 아이콘은 의미에 맞게 사용하고 아이콘 단독 링크에는 접근 가능한 이름을 제공한다.
 
 ### Navigation / Search / Category Chips
@@ -161,7 +166,7 @@ Reference: [App Store Web](https://apps.apple.com/) · [Apple Human Interface Gu
 ## 7. Negative Constraints
 - 임의의 HEX 색상, 정의되지 않은 폰트 크기 및 여백 사용 금지.
 - 모든 콘텐츠를 Card Container로 감싸는 방식 및 불필요한 Pill 버튼 금지. 정의된 컴팩트 솔루션 카드와 에디토리얼 카드는 허용한다.
-- 기본 box-shadow 사용, glow, 장식용 UI 그라데이션, 불필요한 glassmorphism 금지.
+- 기본 box-shadow 사용, glow, 장식용 UI 그라데이션, 불필요한 glassmorphism 금지. Home Visual Polish의 홈 아이콘 테두리는 제한된 예외다.
 - 아이콘 스타일 혼용 및 장식용 이모지 금지.
 - 실제 데이터 없는 평점, 인기도, 가격 정보의 표시 금지.
 - Apple 로고 및 독점 브랜드 요소 복제 금지.

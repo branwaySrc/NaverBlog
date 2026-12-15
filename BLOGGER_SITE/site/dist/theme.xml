@@ -1182,6 +1182,51 @@ body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 #comments.ms-comments-refine
 
 /* Detail Focus 02 — hide featured content only on single posts/static pages. */
 body:not(#layout) .ms-shell:not(.ms-catalog) #FeaturedPost1 { display: none !important; }
+
+/* Home Visual Polish 01 — home icon finish and high-contrast list CTA only. */
+body:not(#layout) .ms-home {
+  --radius-home-icon: 14px;
+  --radius-home-cta: 999px;
+  --home-icon-edge-light: color-mix(in srgb, var(--color-accent-foreground) 32%, var(--color-surface));
+  --home-icon-edge-dark: color-mix(in srgb, var(--color-accent-foreground) 4%, var(--color-surface));
+}
+body:not(#layout) .ms-home #Blog1 .ms-card-icon,
+body:not(#layout) .ms-home #Blog1 .mobile-index-thumbnail,
+body:not(#layout) .ms-home #FeaturedPost1 .post-summary > img {
+  box-sizing: border-box;
+  border-radius: var(--radius-home-icon);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  overflow: hidden;
+  /* Keep the edge visible even when an opaque logo fills the entire icon. */
+  border-color: transparent;
+  background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+    linear-gradient(135deg, var(--home-icon-edge-light), var(--home-icon-edge-dark)) border-box;
+}
+body:not(#layout) .ms-home #Blog1 .ms-card-icon img,
+body:not(#layout) .ms-home #Blog1 .mobile-index-thumbnail .Image,
+body:not(#layout) .ms-home #Blog1 .mobile-index-thumbnail img {
+  width: 100%; height: 100%; min-width: 0; min-height: 0;
+  border-radius: calc(var(--radius-home-icon) - 1px);
+  box-sizing: border-box; object-fit: contain;
+}
+body:not(#layout) .ms-home #Blog1 .ms-card-link:link,
+body:not(#layout) .ms-home #Blog1 .ms-card-link:visited {
+  box-sizing: border-box; justify-content: center; min-height: 36px;
+  padding: 8px 16px; border-radius: var(--radius-home-cta);
+  background: var(--color-accent-foreground); color: var(--color-accent);
+  font-weight: 650; text-decoration: none;
+}
+body:not(#layout) .ms-home #Blog1 .ms-card-link:hover {
+  background: var(--text-primary); color: var(--color-accent-hover);
+}
+body:not(#layout) .ms-home #Blog1 .ms-card-link:active {
+  background: var(--text-primary); color: var(--color-accent-active);
+}
+@media (max-width: 767px) {
+  body:not(#layout) .ms-home #Blog1 .ms-card-link:link,
+  body:not(#layout) .ms-home #Blog1 .ms-card-link:visited { min-height: 44px; }
+}
 ]]></b:skin>
 
     <b:template-skin>
