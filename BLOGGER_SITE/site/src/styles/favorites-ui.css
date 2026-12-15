@@ -1,0 +1,31 @@
+/* Favorite 02 — bookmark controls, using existing v1.3 design tokens. */
+body:not(#layout) .ms-shell #Blog1 .ms-bookmark {
+  box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 36px; width: 36px; min-height: 36px; padding: 4px; margin: 0;
+  border: 1px solid transparent; border-radius: var(--radius-button);
+  background: transparent; color: var(--text-secondary); cursor: pointer;
+  transition: background 150ms ease-out, color 150ms ease-out;
+}
+body:not(#layout) .ms-shell #Blog1 .ms-bookmark svg { display: block; flex: 0 0 22px; width: 22px; height: 22px; }
+body:not(#layout) .ms-shell #Blog1 .ms-bookmark:hover:not(:disabled):not([aria-pressed='true']) { background: var(--color-hover); color: var(--text-primary); }
+body:not(#layout) .ms-shell #Blog1 .ms-bookmark[aria-pressed='true'] { color: var(--color-accent-text); background: var(--color-accent-subtle); }
+body:not(#layout) .ms-shell #Blog1 .ms-bookmark[aria-pressed='true'] svg { fill: currentColor; }
+body:not(#layout) .ms-shell #Blog1 .ms-bookmark:focus-visible { outline: 2px solid var(--color-accent-text); outline-offset: 2px; }
+body:not(#layout) .ms-shell #Blog1 .ms-bookmark:disabled { color: var(--text-disabled); background: var(--color-surface); cursor: default; }
+body:not(#layout) .ms-catalog #Blog1 .ms-card-bookmark-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 4px; min-width: 0; justify-self: end; }
+body:not(#layout) .ms-catalog #Blog1 .ms-mobile-bookmark-actions { display: flex; justify-content: flex-end; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-bookmark-actions { display: flex; align-items: center; gap: 8px; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-bookmark-actions .app-visit { min-width: 0; flex: 1 1 auto; }
+body:not(#layout) .ms-shell #Blog1 .ms-favorite-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+body:not(#layout) .ms-shell #Blog1 .ms-favorite-status.ms-favorite-error { position: static; width: auto; height: auto; clip-path: none; white-space: normal; color: var(--text-primary); border: 1px solid var(--color-border); padding: 8px 12px; margin-bottom: 12px; font: 400 12px/1.4 var(--font-family); }
+body:not(#layout) .ms-shell #Blog1 .ms-favorite-status[hidden] { display: none; }
+@media (max-width: 1023px) {
+  body:not(#layout) .ms-shell #Blog1 .ms-bookmark { width: 44px; min-height: 44px; flex-basis: 44px; }
+}
+@media (max-width: 767px) {
+  body:not(#layout) .ms-catalog #Blog1 .ms-card-bookmark-actions { grid-column: 2; }
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-bookmark-actions .app-visit { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not(#layout) .ms-shell #Blog1 .ms-bookmark { transition: none; }
+}

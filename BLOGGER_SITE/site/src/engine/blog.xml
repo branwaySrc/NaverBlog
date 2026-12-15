@@ -259,7 +259,7 @@
       </div>
     </b:if>
 
-    <div class='mobile-post-outer'>
+    <div class='mobile-post-outer' expr:data-ms-favorite-id='data:post.id'>
       <a expr:href='data:post.url'>
         <h3 class='mobile-index-title entry-title' itemprop='name'>
           <data:post.title/>

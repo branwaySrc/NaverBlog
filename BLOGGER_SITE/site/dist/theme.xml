@@ -1227,6 +1227,38 @@ body:not(#layout) .ms-home #Blog1 .ms-card-link:active {
   body:not(#layout) .ms-home #Blog1 .ms-card-link:link,
   body:not(#layout) .ms-home #Blog1 .ms-card-link:visited { min-height: 44px; }
 }
+
+/* Favorite 02 — bookmark controls, using existing v1.3 design tokens. */
+body:not(#layout) .ms-shell #Blog1 .ms-bookmark {
+  box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 36px; width: 36px; min-height: 36px; padding: 4px; margin: 0;
+  border: 1px solid transparent; border-radius: var(--radius-button);
+  background: transparent; color: var(--text-secondary); cursor: pointer;
+  transition: background 150ms ease-out, color 150ms ease-out;
+}
+body:not(#layout) .ms-shell #Blog1 .ms-bookmark svg { display: block; flex: 0 0 22px; width: 22px; height: 22px; }
+body:not(#layout) .ms-shell #Blog1 .ms-bookmark:hover:not(:disabled):not([aria-pressed='true']) { background: var(--color-hover); color: var(--text-primary); }
+body:not(#layout) .ms-shell #Blog1 .ms-bookmark[aria-pressed='true'] { color: var(--color-accent-text); background: var(--color-accent-subtle); }
+body:not(#layout) .ms-shell #Blog1 .ms-bookmark[aria-pressed='true'] svg { fill: currentColor; }
+body:not(#layout) .ms-shell #Blog1 .ms-bookmark:focus-visible { outline: 2px solid var(--color-accent-text); outline-offset: 2px; }
+body:not(#layout) .ms-shell #Blog1 .ms-bookmark:disabled { color: var(--text-disabled); background: var(--color-surface); cursor: default; }
+body:not(#layout) .ms-catalog #Blog1 .ms-card-bookmark-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 4px; min-width: 0; justify-self: end; }
+body:not(#layout) .ms-catalog #Blog1 .ms-mobile-bookmark-actions { display: flex; justify-content: flex-end; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-bookmark-actions { display: flex; align-items: center; gap: 8px; }
+body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-bookmark-actions .app-visit { min-width: 0; flex: 1 1 auto; }
+body:not(#layout) .ms-shell #Blog1 .ms-favorite-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+body:not(#layout) .ms-shell #Blog1 .ms-favorite-status.ms-favorite-error { position: static; width: auto; height: auto; clip-path: none; white-space: normal; color: var(--text-primary); border: 1px solid var(--color-border); padding: 8px 12px; margin-bottom: 12px; font: 400 12px/1.4 var(--font-family); }
+body:not(#layout) .ms-shell #Blog1 .ms-favorite-status[hidden] { display: none; }
+@media (max-width: 1023px) {
+  body:not(#layout) .ms-shell #Blog1 .ms-bookmark { width: 44px; min-height: 44px; flex-basis: 44px; }
+}
+@media (max-width: 767px) {
+  body:not(#layout) .ms-catalog #Blog1 .ms-card-bookmark-actions { grid-column: 2; }
+  body:not(#layout) .ms-shell:not(.ms-catalog) #Blog1 .ms-detail-bookmark-actions .app-visit { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not(#layout) .ms-shell #Blog1 .ms-bookmark { transition: none; }
+}
 ]]></b:skin>
 
     <b:template-skin>
@@ -1907,7 +1939,7 @@ head.appendChild(script);
       </div>
     </b:if>
 
-    <div class='mobile-post-outer'>
+    <div class='mobile-post-outer' expr:data-ms-favorite-id='data:post.id'>
       <a expr:href='data:post.url'>
         <h3 class='mobile-index-title entry-title' itemprop='name'>
           <data:post.title/>
@@ -3290,6 +3322,103 @@ head.appendChild(script);
       }
     }
   });
+})();
+</script>
+  <script type='text/javascript'>// Favorite 02: progressive bookmark controls; storage remains in favorites.js.
+(function () {
+  &#39;use strict&#39;;
+  if (!document.body || document.body.id === &#39;layout&#39;) return;
+  const store = window.MillimFavorites;
+  if (!store || typeof store.list !== &#39;function&#39; || typeof store.toggle !== &#39;function&#39;) return;
+  const root = document.querySelector(&#39;.ms-shell #Blog1&#39;);
+  if (!root || root.dataset.msFavoritesUi === &#39;ready&#39;) return;
+  const shell = root.closest(&#39;.ms-shell&#39;);
+  const entries = [];
+  const clean = (node, max) =&gt; (node &amp;&amp; node.textContent || &#39;&#39;).replace(/\s+/g, &#39; &#39;).trim().slice(0, max);
+  const attr = (node, name) =&gt; node ? node.getAttribute(name) || &#39;&#39; : &#39;&#39;;
+  const postId = post =&gt; attr(post.querySelector(&#39;meta[itemprop="postId"]&#39;), &#39;content&#39;) || attr(post, &#39;data-ms-favorite-id&#39;);
+  const postUrl = value =&gt; {
+    try {
+      const url = new URL(value, window.location.href);
+      return value &amp;&amp; url.origin === window.location.origin &amp;&amp; !url.username &amp;&amp; !url.password &amp;&amp; /^\/\d{4}\/\d{2}\/[^/]+\.html$/.test(url.pathname) ? url.pathname : &#39;&#39;;
+    } catch (_) { return &#39;&#39;; }
+  };
+  const image = node =&gt; node &amp;&amp; !node.hidden ? attr(node, &#39;src&#39;) : &#39;&#39;;
+  function record(post, mode) {
+    const selectors = {
+      card: [&#39;.post-title&#39;, &#39;.ms-card-link&#39;, &#39;.ms-card-icon img&#39;, &#39;.ms-card-description&#39;, &#39;.ms-card-pricing&#39;],
+      mobile: [&#39;.mobile-index-title&#39;, &#39;:scope &gt; a[href]&#39;, &#39;.mobile-index-thumbnail img&#39;, &#39;.mobile-index-contents .post-body&#39;, &#39;.ms-card-pricing&#39;],
+      detail: [&#39;.ms-detail-copy .post-title&#39;, null, &#39;.ms-detail-logo img&#39;, &#39;.ms-detail-copy .app-description&#39;, &#39;.app-pricing&#39;]
+    }[mode];
+    const [title, link, logo, description, pricing] = selectors.map(s =&gt; s &amp;&amp; post.querySelector(s));
+    const id = postId(post).trim(), name = clean(title, 512);
+    const url = postUrl(mode === &#39;detail&#39; ? window.location.href : attr(link, &#39;href&#39;));
+    if (!id || id.length &gt; 128 || !name || !url) return null;
+    return {id, title:name, url, icon:image(logo), description:clean(description, 2048), pricing:clean(pricing, 128)};
+  }
+  const live = document.createElement(&#39;div&#39;);
+  live.className = &#39;ms-favorite-status&#39;; live.setAttribute(&#39;role&#39;, &#39;status&#39;); live.setAttribute(&#39;aria-live&#39;, &#39;polite&#39;); live.setAttribute(&#39;aria-atomic&#39;, &#39;true&#39;);
+  function announce(message, error) { live.hidden = false; live.textContent = message; live.classList.toggle(&#39;ms-favorite-error&#39;, !!error); }
+  function paint(entry, saved, disabled) {
+    entry.button.setAttribute(&#39;aria-pressed&#39;, String(saved));
+    // Keep the accessible toggle name stable; aria-pressed communicates the state.
+    entry.button.title = saved ? &#39;즐겨찾기 해제&#39; : &#39;즐겨찾기 추가&#39;;
+    entry.button.disabled = disabled;
+  }
+  function sync() {
+    let result;
+    try { result = store.list(); } catch (_) { result = {ok:false}; }
+    if (!result || !result.ok || !Array.isArray(result.items)) {
+      entries.forEach(entry =&gt; paint(entry, entry.button.getAttribute(&#39;aria-pressed&#39;) === &#39;true&#39;, true));
+      if (entries.length) announce(&#39;즐겨찾기 저장소를 읽을 수 없습니다. 브라우저 설정을 확인해 주세요.&#39;, true);
+      return false;
+    }
+    const ids = new Set(result.items.map(item =&gt; item.id));
+    entries.forEach(entry =&gt; paint(entry, ids.has(entry.record.id), false));
+    if (live.classList.contains(&#39;ms-favorite-error&#39;)) { live.textContent = &#39;&#39;; live.classList.remove(&#39;ms-favorite-error&#39;); }
+    return true;
+  }
+  function control(data) {
+    const button = document.createElement(&#39;button&#39;); button.type = &#39;button&#39;; button.className = &#39;ms-bookmark&#39;;
+    button.setAttribute(&#39;aria-label&#39;, data.title + &#39; 즐겨찾기&#39;); button.setAttribute(&#39;aria-pressed&#39;, &#39;false&#39;); button.disabled = true;
+    const ns = &#39;http://www.w3.org/2000/svg&#39;, svg = document.createElementNS(ns, &#39;svg&#39;);
+    Object.entries({viewBox:&#39;0 0 24 24&#39;,width:&#39;22&#39;,height:&#39;22&#39;,fill:&#39;none&#39;,stroke:&#39;currentColor&#39;,&#39;stroke-width&#39;:&#39;2&#39;,&#39;stroke-linecap&#39;:&#39;round&#39;,&#39;stroke-linejoin&#39;:&#39;round&#39;,&#39;aria-hidden&#39;:&#39;true&#39;,focusable:&#39;false&#39;}).forEach(([k,v]) =&gt; svg.setAttribute(k,v));
+    const path = document.createElementNS(ns, &#39;path&#39;); path.setAttribute(&#39;d&#39;,&#39;m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z&#39;); svg.appendChild(path); button.appendChild(svg);
+    button.addEventListener(&#39;click&#39;, () =&gt; {
+      let result;
+      try { result = store.toggle(data); } catch (_) { result = {ok:false}; }
+      if (!result || !result.ok) { sync(); announce(&#39;즐겨찾기를 변경하지 못했습니다. 저장 공간 또는 브라우저 설정을 확인해 주세요.&#39;, true); return; }
+      if (sync()) announce(data.title + (result.saved ? &#39; 즐겨찾기에 추가했습니다.&#39; : &#39; 즐겨찾기를 해제했습니다.&#39;), false);
+    });
+    entries.push({record:data,button}); return button;
+  }
+  if (shell.classList.contains(&#39;ms-catalog&#39;)) {
+    root.querySelectorAll(&#39;.ms-card&#39;).forEach(card =&gt; {
+      const data = record(card,&#39;card&#39;), link = card.querySelector(&#39;.ms-card-link&#39;);
+      if (!data || !link || card.querySelector(&#39;.ms-bookmark&#39;)) return;
+      const actions = document.createElement(&#39;div&#39;); actions.className = &#39;ms-card-bookmark-actions&#39;;
+      link.before(actions); actions.append(link, control(data));
+    });
+    root.querySelectorAll(&#39;.mobile-post-outer[data-ms-favorite-id]&#39;).forEach(post =&gt; {
+      const data = record(post,&#39;mobile&#39;);
+      if (!data || post.querySelector(&#39;.ms-bookmark&#39;)) return;
+      const actions = document.createElement(&#39;div&#39;); actions.className = &#39;ms-mobile-bookmark-actions&#39;; actions.appendChild(control(data)); post.appendChild(actions);
+    });
+  } else {
+    root.querySelectorAll(&#39;.post.ms-detail-enhanced&#39;).forEach(post =&gt; {
+      const data = record(post,&#39;detail&#39;), profile = post.querySelector(&#39;.ms-detail-profile&#39;);
+      if (!data || !profile || profile.querySelector(&#39;.ms-bookmark&#39;)) return;
+      let actions = profile.querySelector(&#39;.ms-detail-actions&#39;);
+      if (!actions) { actions = document.createElement(&#39;div&#39;); actions.className = &#39;ms-detail-actions&#39;; profile.appendChild(actions); profile.classList.add(&#39;ms-has-actions&#39;); }
+      actions.classList.add(&#39;ms-detail-bookmark-actions&#39;); actions.appendChild(control(data));
+    });
+  }
+  if (!entries.length) return;
+  root.dataset.msFavoritesUi = &#39;ready&#39;;
+  root.prepend(live);
+  sync();
+  // Re-read when navigating back from another page, without changing storage semantics.
+  window.addEventListener(&#39;pageshow&#39;, sync);
 })();
 </script>
 </body>
