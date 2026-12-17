@@ -143,14 +143,20 @@ function render(d) {
   };
   return read('layout.html').replace(/{{(\w+)}}/g,(_,k)=>{assert(Object.hasOwn(parts,k),k);return parts[k]});
 }
-const files=readdirSync('../DATA').filter(n=>n.endsWith('.json')).sort();
-assert(files.length && files.every(n=>isDate(n.slice(0,-5))),'DATA에는 YYYY-MM-DD.json을 넣으세요.');
-const latest=files.at(-1).slice(0,-5);
 const [mode,arg,...extra]=process.argv.slice(2);
-assert(!extra.length && (!mode || (['--date','--expect'].includes(mode)&&isDate(arg))), 'node ENGINE/build.mjs [--expect YYYY-MM-DD | --date YYYY-MM-DD]');
-if(mode==='--expect') assert.equal(latest,arg,'발행 대상 날짜가 최신 파일과 다릅니다.');
-const day=mode==='--date'?arg:latest;
-const data=JSON.parse(read('../DATA/'+day+'.json'));
+assert(!extra.length && (!mode || (mode==='--baseline' && arg===undefined) || (['--date','--expect'].includes(mode)&&isDate(arg))), 'node ENGINE/build.mjs [--baseline | --expect YYYY-MM-DD | --date YYYY-MM-DD]');
+let day,data;
+if(mode==='--baseline'){
+  data=JSON.parse(read('fixtures/baseline.json'));
+  day=data.date;
+}else{
+  const files=readdirSync('../DATA').filter(n=>n.endsWith('.json')).sort();
+  assert(files.length && files.every(n=>isDate(n.slice(0,-5))),'DATA에는 YYYY-MM-DD.json을 넣으세요.');
+  const latest=files.at(-1).slice(0,-5);
+  if(mode==='--expect') assert.equal(latest,arg,'발행 대상 날짜가 최신 파일과 다릅니다.');
+  day=mode==='--date'?arg:latest;
+  data=JSON.parse(read('../DATA/'+day+'.json'));
+}
 validate(data,day);
 const html=render(data);
 assert(!/<(?:script|form|iframe|object|embed)\b|type="file"|{{\w+}}/i.test(html),'생성한 문서의 마크업을 확인하세요.');
