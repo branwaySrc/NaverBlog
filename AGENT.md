@@ -7,6 +7,7 @@ DIR: /
 - 메뉴 버튼은 실제 경로·Skill 명령을 새 메시지로 전달한다. 미지원 시 명령어를 제공한다. 선택 전 이동/실행 금지.
 
 ## Routing
+- FOREX 전용 예외: terminal cd /forex 및 /forex/하위경로는 /BLOGGER_SITE/forex로 시작하는 실제 경로로 정규화한다. 상대경로 포함 해당 프로젝트 진입 시 경로 검증 후 BLOGGER_SITE/AGENT.md의 위임을 확인하고 BLOGGER_SITE/forex/AGENT.md를 현재 Router로 사용한다. 이 하위에서만 forex/SKILL 직속 목록을 사용하며 storage는 프로젝트 로컬 Skill이다. 상위 이동은 실제 경로 기준이다. 프로젝트 이탈 시 로컬 지침·작업·승인을 해제한다. 진입 실패 시 기존 상태 유지. 다른 경로에는 적용하지 않는다.
 - terminal cd [PATH]: 실제 디렉터리 검증 후 DIR 변경, IDLE 전환, 해당 최상위 폴더의 AGENT.md만 로드하여 Skill 메뉴 표시. 루트는 이 Bridge 재사용. 하위 폴더는 같은 Router 사용. AGENT가 없으면 탐색만 허용한다.
 - terminal cd /, terminal cd ..: 루트/상위 이동(루트에서는 유지). 절대/상대 경로 및 공백 지원. 파일·외부 URL·저장소 밖 경로·단독 .. 외 상위 이동은 거부한다. 조회 실패 시 기존 상태 유지.
 - terminal ls / terminal tree: 현재 경로의 직속 목록/하위 트리 메타데이터. terminal pwd: DIR 출력, 조회 없음.

@@ -7,7 +7,7 @@ import {calculate} from './calculate.mjs';
 process.chdir(fileURLToPath(new URL('..',import.meta.url)));
 const day=process.argv[2],json=p=>JSON.parse(read(p,'utf8')),hash=b=>createHash('sha256').update(b).digest('hex');
 assert(/^\d{4}-\d\d-\d\d$/.test(day)&&day>'2026-12-17');
-const d=json('reports/'+day+'.json'),base=json('reports/2026-12-17.json');
+const d=json('../DATA/'+day+'.json'),base=json('../DATA/2026-12-17.json');
 function check(v,s,path){
  if(s.type==='object'){
   assert(v&&typeof v==='object'&&!Array.isArray(v),path);
