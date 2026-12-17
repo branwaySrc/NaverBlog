@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>{{date}} | 외환시장 브리핑</title>
+<style>{{style}}</style>
+</head>
+<body>
+<div id="fxatlas">
+<article class="sheet" aria-label="외환시장 브리핑">
+  <header class="hero">
+    <div class="stamp"><span class="mast">FX BRIEF</span><span>{{date}} · {{asOf}} 기준 (한국시간)</span><span class="static">실시간 갱신 없음</span>
+    <nav aria-label="바로가기"><a href="#agenda">발표 일정</a><a href="#majors">7개 페어</a><a href="#themes">주간·월간</a></nav></div>
+    <div class="feature">
+      <h1>{{headline}}</h1>
+      <div class="spot">{{windows}}</div>
+    </div>
+  </header>
+  <section class="box inside press">
+    <div class="titlebar"><h2>주요 뉴스와 거래 전 확인 사항</h2><span class="s">발표 시각은 한국시간 기준</span></div>
+    <div class="stories">{{news}}</div>
+    {{crosscheck}}
+  </section>
+  <section aria-label="주요 시장 지표">
+    <div class="box ribbon">{{overview}}</div>
+    <p class="hint baseline">{{marketNote}}</p>
+  </section>
+  {{agenda}}
+  <div class="wide" id="majors">
+    <section class="box inside">
+      <div class="titlebar"><h2>메이저 7개 페어 관찰 순위</h2><span class="s">★ 주요 발표　✓ 발표 완료</span></div>
+      <div class="pairline labels" aria-hidden="true"><span>순위</span><span>페어 · 참고가</span><span>시각 · 상태</span><span>주요 발표</span><span></span></div>
+      {{pairs}}
+      {{common}}
+      <p class="hint">{{pairNote}}</p>
+    </section>
+    {{strength}}
+  </div>
+  {{themes}}
+  <section class="supplement" aria-label="추가 참고 자료">
+    <h2>시장 지표와 출처</h2>
+    {{global}}
+    {{sections}}
+  </section>
+  <footer class="foot">관찰 순위는 발표의 중요도와 시간대가 겹치는 정도를 반영합니다. 실제 가격 방향과 변동폭은 발표 내용과 시장 기대에 따라 달라질 수 있습니다.</footer>
+</article>
+</div>
+</body>
+</html>

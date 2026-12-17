@@ -1,0 +1,941 @@
+{
+  "type": "object",
+  "required": [
+    "date",
+    "asOf",
+    "headline",
+    "windows",
+    "news",
+    "crosscheck",
+    "marketNote",
+    "market",
+    "overview",
+    "pairs",
+    "pairNote",
+    "commonEvent",
+    "next",
+    "referenceRates",
+    "events",
+    "sections",
+    "globalNote",
+    "audit"
+  ],
+  "properties": {
+    "date": {
+      "type": "string"
+    },
+    "asOf": {
+      "type": "string"
+    },
+    "headline": {
+      "type": "string"
+    },
+    "windows": {
+      "type": "array",
+      "items": {},
+      "minItems": 0
+    },
+    "news": {
+      "type": "array",
+      "items": {},
+      "minItems": 0
+    },
+    "crosscheck": {
+      "type": "object"
+    },
+    "marketNote": {
+      "type": "string"
+    },
+    "market": {
+      "type": "object",
+      "required": [
+        "DXY",
+        "CNH",
+        "US2Y",
+        "US10Y",
+        "SPX",
+        "IXIC",
+        "VIX",
+        "WTI",
+        "BRENT",
+        "GOLD",
+        "COPPER",
+        "CVOL",
+        "FED"
+      ],
+      "properties": {
+        "DXY": {
+          "type": "object",
+          "required": [
+            "title",
+            "value",
+            "change"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            },
+            "change": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "CNH": {
+          "type": "object",
+          "required": [
+            "title",
+            "value",
+            "change"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            },
+            "change": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "US2Y": {
+          "type": "object",
+          "required": [
+            "title",
+            "value",
+            "change"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            },
+            "change": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "US10Y": {
+          "type": "object",
+          "required": [
+            "title",
+            "value",
+            "change"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            },
+            "change": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "SPX": {
+          "type": "object",
+          "required": [
+            "title",
+            "value",
+            "change"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            },
+            "change": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "IXIC": {
+          "type": "object",
+          "required": [
+            "title",
+            "value",
+            "change"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            },
+            "change": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "VIX": {
+          "type": "object",
+          "required": [
+            "title",
+            "value",
+            "change"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            },
+            "change": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "WTI": {
+          "type": "object",
+          "required": [
+            "title",
+            "value",
+            "change"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            },
+            "change": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "BRENT": {
+          "type": "object",
+          "required": [
+            "title",
+            "value",
+            "change"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            },
+            "change": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "GOLD": {
+          "type": "object",
+          "required": [
+            "title",
+            "value",
+            "change"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            },
+            "change": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "COPPER": {
+          "type": "object",
+          "required": [
+            "title",
+            "value",
+            "change"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            },
+            "change": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "CVOL": {
+          "type": "object",
+          "required": [
+            "title",
+            "value",
+            "change"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            },
+            "change": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "FED": {
+          "type": "object",
+          "required": [
+            "title",
+            "value",
+            "change"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            },
+            "change": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "overview": {
+      "type": "array",
+      "items": {},
+      "minItems": 0
+    },
+    "pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "pair",
+          "price",
+          "change",
+          "time",
+          "state",
+          "event",
+          "details",
+          "metrics"
+        ],
+        "properties": {
+          "pair": {
+            "type": "string",
+            "minLength": 1
+          },
+          "price": {
+            "type": "string",
+            "minLength": 1
+          },
+          "change": {
+            "type": "string",
+            "minLength": 1
+          },
+          "time": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "type": "string",
+            "minLength": 1
+          },
+          "event": {
+            "type": "string",
+            "minLength": 1
+          },
+          "details": {
+            "type": "array",
+            "items": {},
+            "minItems": 1
+          },
+          "metrics": {
+            "type": "array",
+            "items": {},
+            "minItems": 1
+          }
+        }
+      },
+      "minItems": 7,
+      "maxItems": 7
+    },
+    "pairNote": {
+      "type": "string"
+    },
+    "commonEvent": {
+      "type": "array",
+      "items": {},
+      "minItems": 0
+    },
+    "next": {
+      "type": "array",
+      "items": {},
+      "minItems": 0
+    },
+    "referenceRates": {
+      "type": "object"
+    },
+    "events": {
+      "type": "array",
+      "items": {},
+      "minItems": 0
+    },
+    "sections": {
+      "type": "object",
+      "required": [
+        "themes",
+        "rates",
+        "volatility",
+        "positioning",
+        "sources"
+      ],
+      "properties": {
+        "themes": {
+          "type": "object",
+          "required": [
+            "title",
+            "subtitle",
+            "blocks"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "subtitle": {
+              "type": "string",
+              "minLength": 1
+            },
+            "blocks": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "rates": {
+          "type": "object",
+          "required": [
+            "title",
+            "subtitle",
+            "blocks"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "subtitle": {
+              "type": "string",
+              "minLength": 1
+            },
+            "blocks": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "volatility": {
+          "type": "object",
+          "required": [
+            "title",
+            "subtitle",
+            "blocks"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "subtitle": {
+              "type": "string",
+              "minLength": 1
+            },
+            "blocks": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "positioning": {
+          "type": "object",
+          "required": [
+            "title",
+            "subtitle",
+            "blocks"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "subtitle": {
+              "type": "string",
+              "minLength": 1
+            },
+            "blocks": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "sources": {
+          "type": "object",
+          "required": [
+            "title",
+            "subtitle",
+            "blocks"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "subtitle": {
+              "type": "string",
+              "minLength": 1
+            },
+            "blocks": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "minItems": 1
+            }
+          }
+        }
+      }
+    },
+    "globalNote": {
+      "type": "string"
+    },
+    "audit": {
+      "type": "object",
+      "required": [
+        "warnings",
+        "sources",
+        "bars"
+      ],
+      "properties": {
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "sources": {
+          "type": "object",
+          "required": [
+            "market",
+            "calendar",
+            "rates",
+            "yields",
+            "fx",
+            "ecb",
+            "positioning",
+            "news"
+          ],
+          "properties": {
+            "market": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "url",
+                  "asOf",
+                  "fields"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^https://"
+                  },
+                  "asOf": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1
+                  }
+                }
+              },
+              "minItems": 1
+            },
+            "calendar": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "url",
+                  "asOf",
+                  "fields"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^https://"
+                  },
+                  "asOf": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1
+                  }
+                }
+              },
+              "minItems": 1
+            },
+            "rates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "url",
+                  "asOf",
+                  "fields"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^https://"
+                  },
+                  "asOf": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1
+                  }
+                }
+              },
+              "minItems": 1
+            },
+            "yields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "url",
+                  "asOf",
+                  "fields"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^https://"
+                  },
+                  "asOf": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1
+                  }
+                }
+              },
+              "minItems": 1
+            },
+            "fx": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "url",
+                  "asOf",
+                  "fields"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^https://"
+                  },
+                  "asOf": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1
+                  }
+                }
+              },
+              "minItems": 1
+            },
+            "ecb": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "url",
+                  "asOf",
+                  "fields"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^https://"
+                  },
+                  "asOf": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1
+                  }
+                }
+              },
+              "minItems": 1
+            },
+            "positioning": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "url",
+                  "asOf",
+                  "fields"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^https://"
+                  },
+                  "asOf": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1
+                  }
+                }
+              },
+              "minItems": 1
+            },
+            "news": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "url",
+                  "asOf",
+                  "fields"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^https://"
+                  },
+                  "asOf": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1
+                  }
+                }
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "bars": {
+          "type": "object",
+          "required": [
+            "EUR/USD",
+            "GBP/USD",
+            "USD/JPY",
+            "USD/CAD",
+            "USD/CHF",
+            "NZD/USD",
+            "AUD/USD"
+          ],
+          "properties": {
+            "EUR/USD": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {},
+                "minItems": 5,
+                "maxItems": 5
+              },
+              "minItems": 31
+            },
+            "GBP/USD": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {},
+                "minItems": 5,
+                "maxItems": 5
+              },
+              "minItems": 31
+            },
+            "USD/JPY": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {},
+                "minItems": 5,
+                "maxItems": 5
+              },
+              "minItems": 31
+            },
+            "USD/CAD": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {},
+                "minItems": 5,
+                "maxItems": 5
+              },
+              "minItems": 31
+            },
+            "USD/CHF": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {},
+                "minItems": 5,
+                "maxItems": 5
+              },
+              "minItems": 31
+            },
+            "NZD/USD": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {},
+                "minItems": 5,
+                "maxItems": 5
+              },
+              "minItems": 31
+            },
+            "AUD/USD": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {},
+                "minItems": 5,
+                "maxItems": 5
+              },
+              "minItems": 31
+            }
+          }
+        }
+      }
+    }
+  }
+}
