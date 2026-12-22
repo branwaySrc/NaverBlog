@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>2026. 12. 23. (수) | 외환시장 브리핑</title>
+<style>/* FX Brief • shared paper, ink and single emphasis colour */
+:root {
+  --paper: #0D1521;
+  --ink: #DFE7F1;
+  --accent: #80B8FF;
+  --body: 15px;
+  --section: 18px;
+  --headline: 26px;
+  color-scheme: only dark;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif;
+  font-size: var(--body);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -.018em;
+  font-variant-numeric: tabular-nums lining-nums;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  scroll-padding-block-start: 18px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+*, *::before, *::after { box-sizing: border-box }
+body, h1, h2, h3, p, summary, details, article, aside, section { margin: 0; padding: 0 }
+body { padding: 0 clamp(16px, 4vw, 52px) 40px }
+#fxatlas { max-width: 1180px; margin-inline: auto; container: fxview / inline-size }
+.sheet { display: grid; gap: 30px; grid-template-columns: minmax(0, 1fr) }
+.sheet * { min-width: 0 }
+h1, h2, h3, b, strong, th { font-weight: 700 }
+h1, h2, h3 { line-height: 1.38; letter-spacing: -.035em; text-wrap: balance }
+h1 { font-size: var(--headline) }
+h2, h3 { font-size: var(--section) }
+small, table, input, button, label { font: inherit; letter-spacing: inherit }
+a, a:visited { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px }
+a:hover, a:focus-visible { color: var(--accent) }
+:focus-visible, .seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 4px }
+::selection { background: var(--accent); color: var(--paper) }
+.titlebar, .stamp, nav, .leadline, .byline, .quick, .signal, .breadth {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px
+}
+.titlebar { justify-content: space-between; margin-bottom: 18px }
+.hint { margin-top: 12px }
+
+/* Edition header */
+.stamp { padding-block: 21px; align-items: center; gap: 6px 22px }
+.mast { display: inline-flex; align-items: center; gap: 10px; color: var(--accent); font-size: var(--section); font-weight: 700; letter-spacing: .035em }
+.mast::before { content: ""; width: 18px; height: 17px; border-inline: 7px solid; transform: skew(-17deg); margin-inline: 3px }
+.static { border-inline-start: 1px solid; padding-inline-start: 20px }
+nav { margin-left: auto; gap: 20px }
+nav a { text-decoration: none; font-weight: 700 }
+nav a:hover, nav a:focus-visible { text-decoration: underline }
+.feature { background: var(--paper); color: var(--ink); border: 1px solid var(--accent); border-radius: 10px; padding: 26px 30px 28px }
+.spot { margin-top: 24px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px 30px }
+.spot > div:only-child, .story:only-child { grid-column: 1 / -1 }
+.spot > div + div { padding-left: 30px; border-left: 1px solid }
+.leadline { align-items: center; gap: 6px 14px }
+.leadline b, .leadline time { font-weight: 700 }
+.leadline .amber { padding: 1px 8px; color: var(--paper); background: var(--accent); border-radius: 4px; font-weight: 700 }
+.spot p { margin-top: 5px }
+
+/* News and pre-trade checks */
+.stories { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 36px }
+.stories:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2,minmax(0,1fr)) }
+.story { display: grid; grid-template-rows: auto 1fr auto auto; gap: 10px; align-content: start }
+.story h3 { font-size: var(--body); margin-bottom: 6px; letter-spacing: inherit }
+.slug { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--accent) }
+.watch b { margin-right: 7px; color: var(--accent) }
+.byline { margin-top: 4px; gap: 6px 14px }
+.cross, .signal, .noteBox { border-left: 3px solid var(--accent); padding: 2px 0 2px 16px }
+.cross { display: grid; grid-template-columns: auto 1fr; gap: 6px 22px; align-items: baseline; margin-top: 24px }
+.cross b, .signal b { color: var(--accent) }
+
+/* Market overview */
+.ribbon { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px 26px; padding-block: 20px 10px; border-top: 1px solid }
+.ribbon strong { display: block; margin-block: 4px; font-weight: 700 }
+.ribbon .s { white-space: normal }
+.delta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+.trace { display: block; width: 78px; height: 24px; color: var(--accent) }
+.baseline { margin: 4px 0 0 }
+.wide { display: grid; grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr); gap: 40px; align-items: start }
+
+/* Pairs, calendar and expandable sections */
+summary { list-style: none; cursor: pointer }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; font-size: var(--section); color: var(--accent); line-height: 1; font-weight: 700; justify-self: end }
+details[open] > summary::after { content: "−" }
+summary:hover b, details[open] > summary b, .fold:target > summary b { color: var(--accent) }
+.pairline { display: grid; grid-template-columns: 32px 1.12fr 1.05fr 1.56fr 15px; align-items: center; gap: 8px 12px }
+.labels { padding-bottom: 9px; font-weight: 700; border-bottom: 1px solid }
+.one summary { padding-block: 12px }
+.one + .one, .row + .row { border-top: 1px dotted }
+.money, .focus time, .flag { display: block }
+.flag { white-space: nowrap }
+.flag.hot, .flag.wait { color: var(--accent); font-weight: 700 }
+.flag.ok { font-weight: 700 }
+.explore { display: grid; gap: 8px; padding: 2px 0 18px 44px }
+.quick { gap: 6px 18px; margin-top: 4px }
+.signal { margin-top: 14px }
+.supplement { display: grid; grid-template-columns: minmax(0,1fr) }
+.supplement > h2 { margin: 6px 0 16px }
+.fold { border-top: 1px solid }
+#agenda, #themes, .supplement { border-bottom: 1px solid }
+.fold > summary { display: flex; align-items: center; gap: 16px; padding: 17px 0 }
+.fold > summary > span { flex: 1 }
+.fold > summary b { display: block; font-size: var(--section); line-height: 1.45 }
+.fold > summary small { display: block; margin-top: 3px }
+.fold .body { padding: 4px 0 22px }
+.body h3 { margin: 22px 0 10px; font-size: var(--body); letter-spacing: inherit }
+.body > :first-child { margin-top: 0 }
+.body p + p { margin-top: 8px }
+.body .hint + .hint { margin-top: 8px }
+.noteBox { margin: 16px 0 }
+.row { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: baseline; gap: 3px 16px; padding-block: 13px }
+.row .note { grid-column: 2 }
+.row time { font-weight: 700 }
+.row .flag { justify-self: end }
+
+/* Relative strength • sign and centreline remain visible in monochrome */
+.strength .hint { margin-top: 6px }
+.seg { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid; border-radius: 6px; margin: 16px 0 12px }
+.seg input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); margin: 0 }
+.seg label { text-align: center; cursor: pointer; padding: 7px 1px }
+.seg label:first-of-type { border-radius: 4px 0 0 4px }
+.seg label:last-of-type { border-radius: 0 4px 4px 0 }
+.seg input:checked + label { color: var(--paper); background: var(--accent); font-weight: 700 }
+.seg input:not(:checked) + label:hover { color: var(--accent) }
+@supports selector(:has(*)) {
+  .comparison { display: none }
+  .strength:has(#fx1:checked) .c1,
+  .strength:has(#fx5:checked) .c5,
+  .strength:has(#fx20:checked) .c20 { display: block }
+}
+@supports not selector(:has(*)) { .seg { display: none } }
+.bgrid { margin: 10px 0 }
+.brow { display: grid; align-items: center; grid-template-columns: 40px 1fr 72px; gap: 10px; min-height: 37px }
+.brow > span:last-child { text-align: right }
+.axis { display: block; position: relative; height: 24px }
+.axis::before { content: ""; position: absolute; inset-block: 0; left: 50%; border-left: 1px solid var(--ink) }
+.axis i { position: absolute; top: 7px; height: 10px; left: 50%; max-width: 50%; background: var(--accent); border-radius: 0 2px 2px 0 }
+.axis i.negative { right: 50%; left: auto; border-radius: 2px 0 0 2px; background: var(--ink) }
+.breadth { justify-content: space-between; padding-top: 12px; border-top: 1px solid }
+.watchline { margin-top: 18px; display: grid; gap: 8px }
+.watchline strong { margin-right: 10px; color: var(--accent) }
+
+/* Reference tables */
+.grid2 { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 40px }
+.metric { display: grid; grid-template-columns: minmax(0,1fr) auto 106px; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px dotted }
+.metric .s { display: block }
+.metric > div:last-child { text-align: right }
+.tab { border-collapse: collapse; width: 100%; white-space: nowrap }
+.tab td, .tab th { text-align: right; padding: 11px 6px }
+.tab th { border-bottom: 1px solid }
+.tab tbody tr + tr { border-top: 1px dotted }
+.tab :is(th,td):first-child { text-align: left; padding-left: 0; font-weight: 700 }
+.tab :is(th,td):last-child { padding-right: 0 }
+.sources { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px 22px }
+.sources a { justify-self: start; padding: 3px 0 }
+.foot { padding-bottom: 4px }
+
+/* The type scale stays the same at every width. */
+@container fxview (max-width: 1030px) {
+  .wide { grid-template-columns: minmax(0,1fr); gap: 28px }
+  .strength { border-top: 1px solid; padding-top: 22px }
+  .seg { max-width: 400px }
+  .bgrid { display: grid; grid-template-rows: repeat(4,auto); grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: 0 42px }
+  .stories { gap: 24px }
+  .ribbon { gap: 16px }
+  .ribbon .trace { width: 64px }
+  .spot { gap: 20px }
+  .spot > div + div { padding-left: 20px }
+  .metric { grid-template-columns: minmax(0,1fr) auto 92px; gap: 8px }
+  .metric .trace { width: 60px }
+}
+@container fxview (max-width: 930px) {
+  .stamp { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px }
+  .stamp .mast { grid-row: 1; grid-column: 1 }
+  .stamp nav { grid-row: 1; grid-column: 2; justify-content: end }
+  .stamp > span:nth-child(2) { grid-row: 2; grid-column: 1 / -1 }
+  .static { grid-column: 2; grid-row: 2; justify-self: end; border: 0; padding: 0 }
+  .feature { padding: 22px 24px }
+  .spot { grid-template-columns: minmax(0,1fr); gap: 16px; margin-top: 18px }
+  .spot > div + div { border: 0; padding: 0 }
+  .stories, .stories:has(> :nth-child(2):last-child) { grid-template-columns: minmax(0,1fr) }
+  .story { grid-template-rows: auto; gap: 7px; grid-template-columns: 172px minmax(0,1fr); column-gap: 16px }
+  .story .slug { grid-row: 1 / 4; grid-column: 1; align-self: start; flex-wrap: wrap; gap: 4px 8px }
+  .story > :not(.slug) { grid-column: 2 }
+  .story + .story { padding-top: 18px; border-top: 1px dotted }
+  .ribbon { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .cross { grid-template-columns: minmax(0,1fr) }
+  .sources { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
+@container fxview (max-width: 820px) {
+  .grid2 { grid-template-columns: minmax(0,1fr) }
+  .tab, .tab tbody { display: block; white-space: normal }
+  .tab thead { display: none }
+  .tab tbody tr { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; padding: 14px 0 }
+  .tab tbody td { display: block; text-align: left; padding: 0 }
+  .tab tbody td:first-child { grid-column: 1 / -1 }
+  .tab td:not(:first-child)::before { display: block; content: attr(data-col); font-weight: 700 }
+}
+@container fxview (max-width: 690px) {
+  .sheet { gap: 24px }
+  .labels { display: none }
+  .one:first-of-type { border-top: 1px solid }
+  .pairline { grid-template-columns: 20px minmax(0,1fr) auto 14px; gap: 4px 8px; align-items: start }
+  .symbol { grid-column: 2; grid-row: 1 }
+  .focus { grid-column: 3; grid-row: 1; text-align: right }
+  .event { grid-column: 2 / -1; grid-row: 2 }
+  .one summary::after { grid-column: 4; grid-row: 1; align-self: center }
+  .explore { padding-left: 28px }
+  .story { display: flex; flex-direction: column }
+  .story .slug { align-self: stretch }
+  .ribbon { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .ribbon > :last-child { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px }
+  .ribbon > :last-child strong { margin: 0 }
+  .bgrid { display: block }
+  .row { grid-template-columns: 50px minmax(0,1fr); gap: 4px 10px }
+  .row .flag { grid-column: 2; justify-self: start }
+  .sources { grid-template-columns: minmax(0,1fr) }
+  .tab tbody tr { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .stamp { display: flex; gap: 6px 12px; padding-block: 16px }
+  .mast { order: 1 }
+  .static { order: 2; margin-left: auto }
+  .stamp > span:nth-child(2) { order: 3; width: 100% }
+  .stamp nav { order: 4; margin-left: 0; margin-top: 4px; justify-content: start }
+  .titlebar { margin-bottom: 14px }
+  .feature { padding: 20px 18px }
+  .leadline { gap: 5px 10px }
+  .spot p { margin-top: 7px }
+}
+@container fxview (max-width: 520px) {
+  .leadline .amber { background: var(--paper); color: var(--accent); padding: 0; flex-basis: 100% }
+  .leadline .amber::before { content: "★ "; font-weight: 700 }
+  .spot > div + div { padding-top: 14px; border-top: 1px solid }
+  .ribbon .delta { gap: 6px }
+  .ribbon .trace { width: 54px }
+  .metric { grid-template-columns: minmax(0,1fr) auto }
+  .metric > :nth-child(2) { display: none }
+  .press .titlebar .s { display: none }
+  .byline { gap: 6px 12px }
+}
+@container fxview (max-width: 390px) {
+  .ribbon .trace { display: none }
+  .money > span { display: block }
+  .focus { max-width: 115px }
+  .stamp nav { gap: 14px }
+  .explore { padding-left: 0 }
+}
+@media print {
+  body { padding: 0 }
+  nav, .stamp nav { display: none }
+  .feature, .leadline .amber { color: var(--ink); background: var(--paper) }
+  .feature { padding-inline: 0; border-block: 1px solid; border-radius: 0 }
+  .feature, .story, .one, .row, tr, .metric { break-inside: avoid }
+  :root { print-color-adjust: exact; -webkit-print-color-adjust: exact }
+}
+</style>
+</head>
+<body>
+<div id="fxatlas">
+<article class="sheet" aria-label="외환시장 브리핑">
+  <header class="hero">
+    <div class="stamp"><span class="mast">FX BRIEF</span><span>2026. 12. 23. (수) · 07:04 기준 (한국시간)</span><span class="static">실시간 갱신 없음</span>
+    <nav aria-label="바로가기"><a href="#agenda">발표 일정</a><a href="#majors">7개 페어</a><a href="#themes">주간·월간</a></nav></div>
+    <div class="feature">
+      <h1>밤 10시 반, 미국 물가와 캐나다 성장률이 동시에 나옵니다</h1>
+      <div class="spot"><div><div class="leadline"><b>USD/CAD</b><time>22:30</time><span class="amber">미국·캐나다 동시 발표</span></div><p>미국 근원 PCE와 캐나다 GDP가 각각 예상과 얼마나 다른지 먼저 확인합니다.</p></div>
+<div><div class="leadline"><b>USD/JPY</b><time>08:50</time><span class="amber">일본은행 의사록</span></div><p>10월 회의에서 임금과 물가를 어떻게 평가했는지 봅니다. 12월 회의 의견 요약은 28일입니다.</p></div></div>
+    </div>
+  </header>
+  <section class="box inside press">
+    <div class="titlebar"><h2>주요 뉴스와 거래 전 확인 사항</h2><span class="s">발표 시각은 한국시간 기준</span></div>
+    <div class="stories"><article class="story"><div class="slug"><b>USD</b>· 00:00 발표</div><div><h3>미국 소비자신뢰는 예상보다 9.4포인트 낮았습니다</h3><p class="fact">12월 소비자신뢰는 92.2로 11월 수정치 102.4보다 10.2포인트 떨어졌습니다. 리치먼드 연은 제조업지수는 3에서 4로 올랐습니다.</p></div><p class="watch"><b>확인</b>오늘 밤 발표할 소비지출은 11월 실적입니다. 12월 심리 악화가 이미 소비 감소로 이어졌다고 해석하기에는 시점이 다릅니다.</p><div class="byline"><a href="https://www.conference-board.org/topics/consumer-confidence/index.cfm" target="_blank" rel="noopener noreferrer">미국 소비자신뢰 · 12/22</a>
+<a href="https://www.richmondfed.org/-/media/RichmondFedOrg/region_communities/regional_data_analysis/regional_economy/surveys_of_business_conditions/manufacturing/2026/pdf/mfg_12_22_26.pdf#page=1" target="_blank" rel="noopener noreferrer">리치먼드 연은 제조업 · 12/22</a></div></article>
+<article class="story"><div class="slug"><b>CAD</b>· 22:30 예정</div><div><h3>유가 상승으로 강해진 캐나다달러, 오늘은 GDP가 변수입니다</h3><p class="fact">로이터는 22일 유가가 오르면서 캐나다달러가 장중 11일 만의 최고치를 기록했다고 보도했습니다. 캐나다 10월 GDP는 전월비 0.2% 증가가 예상됩니다.</p></div><p class="watch"><b>확인</b>미국 근원 물가가 예상을 밑돌고 캐나다 GDP가 웃돌면 달러·캐나다달러가 추가 하락하는지 봅니다. 유가가 반락하면 해석을 재검토합니다.</p><div class="byline"><a href="https://www.reuters.com/markets/us/canadian-dollar-hits-11-day-high-middle-east-attacks-boost-oil-prices-2026-12-22/" target="_blank" rel="noopener noreferrer">로이터 캐나다달러·유가 · 12/22</a>
+<a href="https://www150.statcan.gc.ca/n1/dai-quo/cal2-eng.htm" target="_blank" rel="noopener noreferrer">캐나다 GDP · 12/23</a>
+<a href="https://www.bea.gov/news/schedule" target="_blank" rel="noopener noreferrer">미국 GDP·PCE · 12/23</a></div></article>
+<article class="story"><div class="slug"><b>EUR</b>· 12/23 적용</div><div><h3>ECB 예금금리 2.75% 적용과 미국 물가 발표가 겹칩니다</h3><p class="fact">ECB는 17일 예금금리를 2.50%에서 2.75%로 올리기로 했습니다. 오늘은 새 금리 적용일입니다.</p></div><p class="watch"><b>확인</b>22:30 이후 유로·달러가 오르면 미국 2년물 하락과 달러지수 약세가 동반되는지 확인합니다.</p><div class="byline"><a href="https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html" target="_blank" rel="noopener noreferrer">ECB 수신금리 · 12/17</a>
+<a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&amp;field_tdr_date_value=2026" target="_blank" rel="noopener noreferrer">미 재무부 수익률 · 12/22</a></div></article></div>
+    <div class="cross"><b>미국 물가와 캐나다 GDP가 둘 다 강하다면</b><p>두 지표가 각자의 통화를 지지해 USD/CAD 방향이 모호해질 수 있습니다. EUR/USD가 하락하고 EUR/CAD도 하락하면 두 통화 모두 유로보다 강한 상황입니다. 이때는 양국 단기 금리차와 원유 가격을 비교합니다.</p></div>
+  </section>
+  <section aria-label="주요 시장 지표">
+    <div class="box ribbon"><div><div class="s">달러지수</div><strong>106.13</strong><div class="delta dn">-0.03%<svg class="trace dn" role="img" aria-label="달러지수 5개 관측값, 106.62000274658203에서 106.125" viewBox="0 0 100 24" preserveAspectRatio="none"><polyline points="1.00,2.00 25.50,22.00 50.00,13.58 74.50,18.14 99.00,19.37" stroke="currentColor" stroke-width="1.7" vector-effect="non-scaling-stroke" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></div></div>
+<div><div class="s">미국 2년</div><strong>4.85%</strong><div class="delta dn">−1bp</div></div>
+<div><div class="s">미국 10년</div><strong>5.02%</strong><div class="delta ">보합</div></div>
+<div><div class="s">VIX</div><strong>17.35</strong><div class="delta up">+2.06%<svg class="trace up" role="img" aria-label="VIX 5개 관측값, 23.770000457763672에서 17.350000381469727" viewBox="0 0 100 24" preserveAspectRatio="none"><polyline points="1.00,2.00 25.50,12.01 50.00,20.85 74.50,22.00 99.00,20.97" stroke="currentColor" stroke-width="1.7" vector-effect="non-scaling-stroke" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></div></div>
+<div><div class="s">1월 Fed 인상 확률</div><strong>83%</strong><div class="delta dn">12/21 대비 −2%p</div></div></div>
+    <p class="hint baseline">12/22 미국 거래일 · 인상 확률은 21일 보도 대비</p>
+  </section>
+  <details id="agenda" class="box fold"><summary><span><b>발표 일정과 결과</b><small>12건 중 2건 완료 (미국 소비자신뢰 · 리치먼드 연은 제조업)　★ 08:50 / 22:30</small></span></summary><div class="body"><div class="row"><time>00:00</time><b>미국 소비자신뢰</b><span class="flag ok">✓ 발표 완료</span><div class="note">12월 예상 101.6 → 실제 92.2. 11월 수정치 102.4보다 10.2포인트 하락했습니다.</div></div>
+<div class="row"><time>00:00</time><b>리치먼드 연은 제조업</b><span class="flag ok">✓ 발표 완료</span><div class="note">직전 3 → 예상 4 → 실제 4.</div></div>
+<div class="row"><time>06:30</time><b>미국 API 주간 원유 통계</b><span class="flag wait">결과 확인 중</span><div class="note">예정 시각은 지났으나 원문 수치 미확인. 24일 EIA 발표와 구분합니다.</div></div>
+<div class="row"><time>08:50</time><b>일본은행 10월 회의 의사록</b><span class="flag hot">★ 발표 예정</span><div class="note">10월 29~30일 회의분입니다. 12월 인상 회의의 의견 요약은 28일입니다.</div></div>
+<div class="row"><time>16:00</time><b>독일 수입물가</b><span class="flag ">발표 예정</span><div class="note">전월비 직전 +1.8% → 예상 −0.4%.</div></div>
+<div class="row"><time>18:00</time><b>스위스 UBS 경제전망</b><span class="flag ">발표 예정</span><div class="note">직전 2.3. 예상 미확인.</div></div>
+<div class="row"><time>22:30</time><b>미국 11월 근원 PCE 물가</b><span class="flag hot">★ 발표 예정</span><div class="note">전월비 직전 +0.3% → 예상 +0.2%.</div></div>
+<div class="row"><time>22:30</time><b>미국 3분기 GDP 3차 추계</b><span class="flag hot">★ 발표 예정</span><div class="note">전기비 연율 직전 추계와 예상 모두 +4.3%. GDP 물가지수 예상 +1.9%.</div></div>
+<div class="row"><time>22:30</time><b>미국 개인소득·소비지출</b><span class="flag ">발표 예정</span><div class="note">전월비 소득 +0.7% → 예상 +0.3%, 지출 +0.3% → 예상 +0.3%.</div></div>
+<div class="row"><time>22:30</time><b>미국 내구재 주문</b><span class="flag ">발표 예정</span><div class="note">전월비 +0.2% → 예상 −0.7%. 운송 제외 +0.5% → 예상 +0.4%.</div></div>
+<div class="row"><time>22:30</time><b>캐나다 10월 GDP</b><span class="flag hot">★ 발표 예정</span><div class="note">전월비 직전 −0.3% → 예상 +0.2%.</div></div>
+<div class="row"><time>미정</time><b>중국 외국인직접투자</b><span class="flag ">시각 미정</span><div class="note">누적 전년비 직전 −2.4%. 시각·예상 미확인.</div></div></div></details>
+  <div class="wide" id="majors">
+    <section class="box inside">
+      <div class="titlebar"><h2>메이저 7개 페어 관찰 순위</h2><span class="s">★ 주요 발표　✓ 발표 완료</span></div>
+      <div class="pairline labels" aria-hidden="true"><span>순위</span><span>페어 · 참고가</span><span>시각 · 상태</span><span>주요 발표</span><span></span></div>
+      <details class="one"><summary class="pairline"><span class="num">1</span><span class="symbol"><b>USD/JPY</b><span class="money">161.6040039　<span class="dn">-0.06%</span></span></span><span class="focus"><time>08:50</time><span class="flag hot">★ 발표 예정</span></span><span class="event">일본은행 의사록과 밤 미국 물가</span></summary><div class="explore"><span><b>관찰 시각</b>　07:01:43 KST</span>
+<span><b>확인 조건</b>　10월 당시 물가 판단을 읽고 12월 결정 이후의 전망과 구분합니다. 밤에는 미·일 단기 금리차가 297.7bp에서 더 벌어지는지 봅니다.</span><div class="quick"><span>폭 <b>44.5 pip</b></span>
+<span>ATR 대비 <b>54.5%</b></span></div></div></details>
+<details class="one"><summary class="pairline"><span class="num">2</span><span class="symbol"><b>USD/CAD</b><span class="money">1.4342000　<span class="dn">-0.14%</span></span></span><span class="focus"><time>22:30</time><span class="flag hot">★ 발표 예정</span></span><span class="event">미국 물가와 캐나다 성장률</span></summary><div class="explore"><span><b>관찰 시각</b>　07:01:57 KST</span>
+<span><b>확인 조건</b>　미국 물가가 예상보다 높고 캐나다 성장이 약하면 두 지표 모두 상승 요인입니다. 둘 다 강하면 유가와 양국 2년물을 비교합니다.</span><div class="quick"><span>폭 <b>56.8 pip</b></span>
+<span>ATR 대비 <b>72.9%</b></span></div></div></details>
+<details class="one"><summary class="pairline"><span class="num">3</span><span class="symbol"><b>EUR/USD</b><span class="money">1.0706638　<span class="dn">-0.01%</span></span></span><span class="focus"><time>22:30</time><span class="flag hot">★ 발표 예정</span></span><span class="event">ECB 인상 적용과 미국 PCE</span></summary><div class="explore"><span><b>관찰 시각</b>　07:01:12 KST</span>
+<span><b>확인 조건</b>　ECB 예금금리 인상은 이미 발표됐습니다. 독일 수입물가 반응과 미국 발표 이후 움직임을 나눠 봅니다.</span><div class="quick"><span>폭 <b>43.5 pip</b></span>
+<span>ATR 대비 <b>63.6%</b></span></div></div></details>
+<details class="one"><summary class="pairline"><span class="num">4</span><span class="symbol"><b>GBP/USD</b><span class="money">1.2788868　<span class="up">+0.08%</span></span></span><span class="focus"><time>22:30</time><span class="flag ">발표 예정</span></span><span class="event">영국 성장률 하향 이후 달러 반응</span></summary><div class="explore"><span><b>관찰 시각</b>　07:01:12 KST</span>
+<span><b>확인 조건</b>　영국 3분기 성장률은 전기비 +0.6%로 0.1%p 하향됐습니다. EUR/GBP가 제자리라면 파운드보다 미국 지표의 영향일 수 있습니다.</span><div class="quick"><span>폭 <b>68.6 pip</b></span>
+<span>ATR 대비 <b>95.8%</b></span></div></div></details>
+<details class="one"><summary class="pairline"><span class="num">5</span><span class="symbol"><b>NZD/USD</b><span class="money">0.5388802　<span class="up">+0.27%</span></span></span><span class="focus"><time>22:30</time><span class="flag ">발표 예정</span></span><span class="event">미국 소득과 지출</span></summary><div class="explore"><span><b>관찰 시각</b>　07:00:12 KST</span>
+<span><b>확인 조건</b>　소득보다 지출이 빠르게 늘면 물가와 함께 확인합니다. AUD/NZD가 안정적이면 달러 공통 요인을 먼저 봅니다.</span><div class="quick"><span>폭 <b>37.5 pip</b></span>
+<span>ATR 대비 <b>91.3%</b></span></div></div></details>
+<details class="one"><summary class="pairline"><span class="num">6</span><span class="symbol"><b>USD/CHF</b><span class="money">0.8651700　<span class="dn">-0.06%</span></span></span><span class="focus"><time>18:00</time><span class="flag ">발표 예정</span></span><span class="event">스위스 경기 기대와 미국 금리</span></summary><div class="explore"><span><b>관찰 시각</b>　06:59:59 KST</span>
+<span><b>확인 조건</b>　UBS 지표 발표 직후 EUR/CHF와 비교한 뒤 22:30 미국 금리 반응을 확인합니다.</span><div class="quick"><span>폭 <b>47.6 pip</b></span>
+<span>ATR 대비 <b>71.4%</b></span></div></div></details>
+<details class="one"><summary class="pairline"><span class="num">7</span><span class="symbol"><b>AUD/USD</b><span class="money">0.6504911　<span class="up">+0.14%</span></span></span><span class="focus"><time>22:30</time><span class="flag ">발표 예정</span></span><span class="event">미국 내구재와 소비지출</span></summary><div class="explore"><span><b>관찰 시각</b>　07:00:12 KST</span>
+<span><b>확인 조건</b>　운송 주문이 전체 내구재 수치를 크게 바꿀 수 있습니다. 운송 제외 주문과 구리 가격으로 경기 민감 통화 반응을 점검합니다.</span><div class="quick"><span>폭 <b>32.5 pip</b></span>
+<span>ATR 대비 <b>61.7%</b></span></div></div></details>
+      <div class="signal"><b>22:30 미국 핵심 지표</b><span>물가와 소비지출, GDP와 내구재 주문이 동시에 발표됩니다. 미국 국채 2년물의 첫 반응이 유지되는지 확인합니다.</span></div>
+      <p class="hint">12/23 아침 관찰가와 12/21 UTC 마감봉 대비 변화입니다. 양국 동시 발표와 일본은행 의사록, ECB 금리 적용을 우선하고 이후 변동폭의 ATR 대비 비율을 고려했습니다.</p>
+    </section>
+    <aside class="box inside strength"><h2>8개 통화 상대 강도</h2><p class="hint">각 통화가 나머지 7개 통화 대비 움직인 평균</p><div class="seg" role="radiogroup" aria-label="통화 강도 계산 기간"><input type="radio" name="fxspan" id="fx1" checked><label for="fx1">1거래일</label>
+<input type="radio" name="fxspan" id="fx5" ><label for="fx5">5거래일</label>
+<input type="radio" name="fxspan" id="fx20" ><label for="fx20">20거래일</label></div><div class="comparison c1"><div class="s">ECB 기준환율 · 12/21 → 12/22</div><div class="bgrid"><div class="brow"><b>CAD</b><span class="axis" aria-hidden="true"><i class="" style="width:50.000%"></i></span><span class="up">+0.34%</span></div>
+<div class="brow"><b>NZD</b><span class="axis" aria-hidden="true"><i class="" style="width:26.053%"></i></span><span class="up">+0.18%</span></div>
+<div class="brow"><b>AUD</b><span class="axis" aria-hidden="true"><i class="" style="width:16.115%"></i></span><span class="up">+0.11%</span></div>
+<div class="brow"><b>CHF</b><span class="axis" aria-hidden="true"><i class="" style="width:10.401%"></i></span><span class="up">+0.07%</span></div>
+<div class="brow"><b>GBP</b><span class="axis" aria-hidden="true"><i class="negative" style="width:17.142%"></i></span><span class="dn">−0.12%</span></div>
+<div class="brow"><b>USD</b><span class="axis" aria-hidden="true"><i class="negative" style="width:17.351%"></i></span><span class="dn">−0.12%</span></div>
+<div class="brow"><b>JPY</b><span class="axis" aria-hidden="true"><i class="negative" style="width:23.647%"></i></span><span class="dn">−0.16%</span></div>
+<div class="brow"><b>EUR</b><span class="axis" aria-hidden="true"><i class="negative" style="width:44.033%"></i></span><span class="dn">−0.30%</span></div></div><div class="breadth"><span>달러가 강세인 상대 통화</span><b>2 / 7</b></div></div>
+<div class="comparison c5"><div class="s">ECB 기준환율 · 12/15 → 12/22</div><div class="bgrid"><div class="brow"><b>AUD</b><span class="axis" aria-hidden="true"><i class="" style="width:48.488%"></i></span><span class="up">+0.69%</span></div>
+<div class="brow"><b>CAD</b><span class="axis" aria-hidden="true"><i class="" style="width:25.451%"></i></span><span class="up">+0.36%</span></div>
+<div class="brow"><b>NZD</b><span class="axis" aria-hidden="true"><i class="" style="width:23.941%"></i></span><span class="up">+0.34%</span></div>
+<div class="brow"><b>CHF</b><span class="axis" aria-hidden="true"><i class="" style="width:13.899%"></i></span><span class="up">+0.20%</span></div>
+<div class="brow"><b>JPY</b><span class="axis" aria-hidden="true"><i class="negative" style="width:0.107%"></i></span><span class="dn">−0.00%</span></div>
+<div class="brow"><b>USD</b><span class="axis" aria-hidden="true"><i class="negative" style="width:17.882%"></i></span><span class="dn">−0.25%</span></div>
+<div class="brow"><b>GBP</b><span class="axis" aria-hidden="true"><i class="negative" style="width:42.742%"></i></span><span class="dn">−0.61%</span></div>
+<div class="brow"><b>EUR</b><span class="axis" aria-hidden="true"><i class="negative" style="width:50.000%"></i></span><span class="dn">−0.71%</span></div></div><div class="breadth"><span>달러가 강세인 상대 통화</span><b>2 / 7</b></div></div>
+<div class="comparison c20"><div class="s">ECB 기준환율 · 11/24 → 12/22</div><div class="bgrid"><div class="brow"><b>USD</b><span class="axis" aria-hidden="true"><i class="" style="width:50.000%"></i></span><span class="up">+2.01%</span></div>
+<div class="brow"><b>CAD</b><span class="axis" aria-hidden="true"><i class="" style="width:44.496%"></i></span><span class="up">+1.78%</span></div>
+<div class="brow"><b>JPY</b><span class="axis" aria-hidden="true"><i class="" style="width:3.161%"></i></span><span class="up">+0.13%</span></div>
+<div class="brow"><b>NZD</b><span class="axis" aria-hidden="true"><i class="" style="width:1.711%"></i></span><span class="up">+0.07%</span></div>
+<div class="brow"><b>AUD</b><span class="axis" aria-hidden="true"><i class="negative" style="width:13.773%"></i></span><span class="dn">−0.55%</span></div>
+<div class="brow"><b>GBP</b><span class="axis" aria-hidden="true"><i class="negative" style="width:19.112%"></i></span><span class="dn">−0.77%</span></div>
+<div class="brow"><b>EUR</b><span class="axis" aria-hidden="true"><i class="negative" style="width:22.189%"></i></span><span class="dn">−0.89%</span></div>
+<div class="brow"><b>CHF</b><span class="axis" aria-hidden="true"><i class="negative" style="width:41.753%"></i></span><span class="dn">−1.67%</span></div></div><div class="breadth"><span>달러가 강세인 상대 통화</span><b>7 / 7</b></div></div><div class="watchline"><div><strong>12/24 00:30</strong>EIA 원유재고</div>
+<div><strong>12/24 03:30</strong>캐나다 중앙은행 회의 요약</div></div></aside>
+  </div>
+  <details id="themes" class="box fold"><summary><span><b>밤 10시 반 이후의 확인 순서</b><small>한국시간 · 발표 전 수치는 Forex Factory 예상</small></span></summary><div class="body"><h3>12/24 목요일 · 미국 주택과 원유</h3>
+<p>00:00 신규주택판매는 직전 연율 70.1만 채에서 65.5만 채로 감소할 전망입니다. 00:30 EIA 원유재고는 90만 배럴 감소 예상입니다. 03:30 캐나다 중앙은행 회의 요약, 05:30 CFTC 포지션 공개가 이어집니다.</p>
+<h3>일본 물가와 연설</h3>
+<p>24일 08:50 일본 서비스 생산자물가 예상은 전년비 +4.0%입니다. 우에다 총재 연설은 일본은행 공식 시각 미정입니다. 22:30 미국 신규 실업수당 청구 예상은 19만 건입니다.</p>
+<h3>성탄절과 다음 주</h3>
+<p>25일 03:00 뉴욕증시 조기 종료, 06:59 OANDA 미국 외환거래 종료 뒤 08:30 도쿄 근원 CPI(예상 +3.2%)와 일본 실업률(예상 2.4%)이 나옵니다. 미국 현지 25일은 두 시장 모두 쉽니다. 중개사별 일정을 확인하세요. 28일 08:50 일본은행의 12월 회의 의견 요약이 예정돼 있습니다.</p></div></details>
+  <section class="supplement" aria-label="추가 참고 자료">
+    <h2>시장 지표와 출처</h2>
+    <details id="global" class="box fold"><summary><span><b>글로벌 시장 지표 13개</b><small>주식 · 변동성 · 채권 · 원자재 · 역외 위안화</small></span></summary><div class="body"><div class="grid2"><div class="metric"><div><b>달러지수</b><span class="s">포인트</span></div><svg class="trace dn" role="img" aria-label="달러지수 5개 관측값, 106.62000274658203에서 106.125" viewBox="0 0 100 24" preserveAspectRatio="none"><polyline points="1.00,2.00 25.50,22.00 50.00,13.58 74.50,18.14 99.00,19.37" stroke="currentColor" stroke-width="1.7" vector-effect="non-scaling-stroke" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><div><b>106.13</b><div class="move"><span class="dn">-0.03%</span></div></div></div>
+<div class="metric"><div><b>S&amp;P 500</b><span class="s">포인트</span></div><svg class="trace dn" role="img" aria-label="S&amp;P 500 5개 관측값, 6974.080078125에서 7318.06982421875" viewBox="0 0 100 24" preserveAspectRatio="none"><polyline points="1.00,22.00 25.50,10.13 50.00,4.55 74.50,2.00 99.00,3.66" stroke="currentColor" stroke-width="1.7" vector-effect="non-scaling-stroke" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><div><b>7318.07</b><div class="move"><span class="dn">-0.42%</span></div></div></div>
+<div class="metric"><div><b>나스닥 종합</b><span class="s">포인트</span></div><svg class="trace dn" role="img" aria-label="나스닥 종합 5개 관측값, 23448.5에서 24745.98046875" viewBox="0 0 100 24" preserveAspectRatio="none"><polyline points="1.00,22.00 25.50,9.61 50.00,3.65 74.50,2.00 99.00,5.46" stroke="currentColor" stroke-width="1.7" vector-effect="non-scaling-stroke" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><div><b>24745.98</b><div class="move"><span class="dn">-1.08%</span></div></div></div>
+<div class="metric"><div><b>VIX</b><span class="s">포인트</span></div><svg class="trace up" role="img" aria-label="VIX 5개 관측값, 23.770000457763672에서 17.350000381469727" viewBox="0 0 100 24" preserveAspectRatio="none"><polyline points="1.00,2.00 25.50,12.01 50.00,20.85 74.50,22.00 99.00,20.97" stroke="currentColor" stroke-width="1.7" vector-effect="non-scaling-stroke" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><div><b>17.35</b><div class="move"><span class="up">+2.06%</span></div></div></div>
+<div class="metric"><div><b>WTI</b><span class="s">선물 $/배럴</span></div><svg class="trace up" role="img" aria-label="WTI 5개 관측값, 78.33999633789062에서 84.54000091552734" viewBox="0 0 100 24" preserveAspectRatio="none"><polyline points="1.00,22.00 25.50,11.77 50.00,12.61 74.50,10.39 99.00,2.00" stroke="currentColor" stroke-width="1.7" vector-effect="non-scaling-stroke" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><div><b>84.54</b><div class="move"><span class="up">+3.17%</span></div></div></div>
+<div class="metric"><div><b>브렌트</b><span class="s">선물 $/배럴</span></div><svg class="trace up" role="img" aria-label="브렌트 5개 관측값, 86.18000030517578에서 91.48999786376953" viewBox="0 0 100 24" preserveAspectRatio="none"><polyline points="1.00,22.00 25.50,8.89 50.00,7.54 74.50,5.31 99.00,2.00" stroke="currentColor" stroke-width="1.7" vector-effect="non-scaling-stroke" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><div><b>91.49</b><div class="move"><span class="up">+0.97%</span></div></div></div>
+<div class="metric"><div><b>금</b><span class="s">선물 $/트로이온스</span></div><svg class="trace dn" role="img" aria-label="금 5개 관측값, 3638.800048828125에서 3615.800048828125" viewBox="0 0 100 24" preserveAspectRatio="none"><polyline points="1.00,18.13 25.50,2.00 50.00,11.55 74.50,18.62 99.00,22.00" stroke="currentColor" stroke-width="1.7" vector-effect="non-scaling-stroke" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><div><b>3615.80</b><div class="move"><span class="dn">-0.55%</span></div></div></div>
+<div class="metric"><div><b>구리</b><span class="s">선물 $/파운드</span></div><svg class="trace up" role="img" aria-label="구리 5개 관측값, 5.222499847412109에서 5.480999946594238" viewBox="0 0 100 24" preserveAspectRatio="none"><polyline points="1.00,22.00 25.50,7.38 50.00,9.58 74.50,7.03 99.00,2.00" stroke="currentColor" stroke-width="1.7" vector-effect="non-scaling-stroke" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><div><b>5.4810</b><div class="move"><span class="up">+1.20%</span></div></div></div>
+<div class="metric"><div><b>USD/CNH</b><span class="s">역외 위안</span></div><span></span><div><b>6.7106</b><div class="move"><span class="up">+0.02%</span></div></div></div>
+<div class="metric"><div><b>미국 2년</b><span class="s">미 재무부</span></div><span></span><div><b>4.85%</b><div class="move"><span class="dn">−1bp</span></div></div></div>
+<div class="metric"><div><b>미국 10년</b><span class="s">미 재무부</span></div><span></span><div><b>5.02%</b><div class="move"><span class="">보합</span></div></div></div>
+<div class="metric"><div><b>1월 Fed 인상 확률</b><span class="s">CME</span></div><span></span><div><b>83%</b><div class="move"><span class="dn">12/21 대비 −2%p</span></div></div></div>
+<div class="metric"><div><b>FX CVOL</b><span class="s">CME</span></div><span></span><div><b>N/A</b><div class="move"><span class="">최신값 미확인</span></div></div></div></div><p class="hint">12/22 현지 일봉과 직전 거래일 대비 변화입니다. 원자재는 연속 선물 시세입니다. FedWatch는 기사 시점의 확률이며 FX CVOL은 최신값 미확인입니다.</p></div></details>
+    <details id="rates" class="box fold"><summary><span><b>정책금리와 국채 수익률</b><small>12/22 현지 2년물 · EUR은 독일 국채</small></span></summary><div class="body"><table class="tab"><thead><tr><th scope="col">통화</th>
+<th scope="col">최근 결정</th>
+<th scope="col">2년 %</th>
+<th scope="col">미국 대비 bp</th>
+<th scope="col">일간 bp</th>
+<th scope="col">주간 bp</th></tr></thead><tbody><tr><td data-col="통화"><span class="">USD</span></td>
+<td data-col="최근 결정"><span class="">12/9 인상 4~4.25%</span></td>
+<td data-col="2년 %"><span class="">4.85</span></td>
+<td data-col="미국 대비 bp"><span class="">0.0</span></td>
+<td data-col="일간 bp"><span class="dn">-1.0</span></td>
+<td data-col="주간 bp"><span class="">18.0</span></td></tr>
+<tr><td data-col="통화"><span class="">EUR</span></td>
+<td data-col="최근 결정"><span class="">12/17 인상 2.50→2.75% (23일 적용)</span></td>
+<td data-col="2년 %"><span class="">3.074</span></td>
+<td data-col="미국 대비 bp"><span class="dn">-177.6</span></td>
+<td data-col="일간 bp"><span class="">0.9</span></td>
+<td data-col="주간 bp"><span class="">6.0</span></td></tr>
+<tr><td data-col="통화"><span class="">GBP</span></td>
+<td data-col="최근 결정"><span class="">12/17 동결 4%</span></td>
+<td data-col="2년 %"><span class="">4.6698</span></td>
+<td data-col="미국 대비 bp"><span class="dn">-18.0</span></td>
+<td data-col="일간 bp"><span class="">0.1</span></td>
+<td data-col="주간 bp"><span class="">0.2</span></td></tr>
+<tr><td data-col="통화"><span class="">JPY</span></td>
+<td data-col="최근 결정"><span class="">12/18 인상 1.25→1.50% (21일 시행)</span></td>
+<td data-col="2년 %"><span class="">1.873</span></td>
+<td data-col="미국 대비 bp"><span class="dn">-297.7</span></td>
+<td data-col="일간 bp"><span class="">0.5</span></td>
+<td data-col="주간 bp"><span class="">5.5</span></td></tr>
+<tr><td data-col="통화"><span class="">CAD</span></td>
+<td data-col="최근 결정"><span class="">12/9 인상 2.75%</span></td>
+<td data-col="2년 %"><span class="">3.28</span></td>
+<td data-col="미국 대비 bp"><span class="dn">-157.0</span></td>
+<td data-col="일간 bp"><span class="dn">-1.8</span></td>
+<td data-col="주간 bp"><span class="">15.3</span></td></tr>
+<tr><td data-col="통화"><span class="">CHF</span></td>
+<td data-col="최근 결정"><span class="">12/10 동결 0%</span></td>
+<td data-col="2년 %"><span class="">0.229</span></td>
+<td data-col="미국 대비 bp"><span class="dn">-462.1</span></td>
+<td data-col="일간 bp"><span class="dn">-1.1</span></td>
+<td data-col="주간 bp"><span class="">5.6</span></td></tr>
+<tr><td data-col="통화"><span class="">AUD</span></td>
+<td data-col="최근 결정"><span class="">12/8 동결 4.85%</span></td>
+<td data-col="2년 %"><span class="">4.587</span></td>
+<td data-col="미국 대비 bp"><span class="dn">-26.3</span></td>
+<td data-col="일간 bp"><span class="">3.2</span></td>
+<td data-col="주간 bp"><span class="">10.3</span></td></tr>
+<tr><td data-col="통화"><span class="">NZD</span></td>
+<td data-col="최근 결정"><span class="">12/9 인상 3%</span></td>
+<td data-col="2년 %"><span class="">3.93</span></td>
+<td data-col="미국 대비 bp"><span class="dn">-92.0</span></td>
+<td data-col="일간 bp"><span class="">2.0</span></td>
+<td data-col="주간 bp"><span class="">7.0</span></td></tr></tbody></table>
+<p>미국 대비는 각국 수익률에서 미국 수익률을 뺀 값입니다. 일간과 주간은 21일 및 15일 대비 각국 수익률 변화입니다. 미국과 캐나다의 격차는 156.2bp에서 157.0bp로 소폭 확대됐습니다.</p>
+<p>일본은행은 1월 21~22일 회의를 열고 22일 15:30 총재 회견을 예정하고 있습니다. 결정 예상은 미확인입니다. 미국의 1월 26~27일 FOMC에서 25bp 인상할 확률은 로이터가 인용한 CME FedWatch 기준 21일 85%에서 22일 83%로 낮아졌습니다.</p></div></details>
+<details id="volatility" class="box fold"><summary><span><b>7개 환율의 관찰 범위</b><small>12/22 UTC 진행 중 · 단위 pip</small></span></summary><div class="body"><table class="tab"><thead><tr><th scope="col">페어</th>
+<th scope="col">UTC</th>
+<th scope="col">폭</th>
+<th scope="col">5일 평균</th>
+<th scope="col">20일 평균</th>
+<th scope="col">ATR14</th>
+<th scope="col">폭/ATR</th></tr></thead><tbody><tr><td data-col="페어"><span class="">USD/JPY</span></td>
+<td data-col="UTC"><span class="">12/22</span></td>
+<td data-col="폭"><span class="">44.5</span></td>
+<td data-col="5일 평균"><span class="">76.7</span></td>
+<td data-col="20일 평균"><span class="">78.9</span></td>
+<td data-col="ATR14"><span class="">81.7</span></td>
+<td data-col="폭/ATR"><span class="">54.5%</span></td></tr>
+<tr><td data-col="페어"><span class="">USD/CAD</span></td>
+<td data-col="UTC"><span class="">12/22</span></td>
+<td data-col="폭"><span class="">56.8</span></td>
+<td data-col="5일 평균"><span class="">60.4</span></td>
+<td data-col="20일 평균"><span class="">74.9</span></td>
+<td data-col="ATR14"><span class="">77.9</span></td>
+<td data-col="폭/ATR"><span class="">72.9%</span></td></tr>
+<tr><td data-col="페어"><span class="">EUR/USD</span></td>
+<td data-col="UTC"><span class="">12/22</span></td>
+<td data-col="폭"><span class="">43.5</span></td>
+<td data-col="5일 평균"><span class="">70.7</span></td>
+<td data-col="20일 평균"><span class="">66.1</span></td>
+<td data-col="ATR14"><span class="">68.4</span></td>
+<td data-col="폭/ATR"><span class="">63.6%</span></td></tr>
+<tr><td data-col="페어"><span class="">GBP/USD</span></td>
+<td data-col="UTC"><span class="">12/22</span></td>
+<td data-col="폭"><span class="">68.6</span></td>
+<td data-col="5일 평균"><span class="">67.6</span></td>
+<td data-col="20일 평균"><span class="">70.4</span></td>
+<td data-col="ATR14"><span class="">71.6</span></td>
+<td data-col="폭/ATR"><span class="">95.8%</span></td></tr>
+<tr><td data-col="페어"><span class="">NZD/USD</span></td>
+<td data-col="UTC"><span class="">12/22</span></td>
+<td data-col="폭"><span class="">37.5</span></td>
+<td data-col="5일 평균"><span class="">33.4</span></td>
+<td data-col="20일 평균"><span class="">40.8</span></td>
+<td data-col="ATR14"><span class="">41.1</span></td>
+<td data-col="폭/ATR"><span class="">91.3%</span></td></tr>
+<tr><td data-col="페어"><span class="">USD/CHF</span></td>
+<td data-col="UTC"><span class="">12/22</span></td>
+<td data-col="폭"><span class="">47.6</span></td>
+<td data-col="5일 평균"><span class="">57.5</span></td>
+<td data-col="20일 평균"><span class="">67.7</span></td>
+<td data-col="ATR14"><span class="">66.6</span></td>
+<td data-col="폭/ATR"><span class="">71.4%</span></td></tr>
+<tr><td data-col="페어"><span class="">AUD/USD</span></td>
+<td data-col="UTC"><span class="">12/22</span></td>
+<td data-col="폭"><span class="">32.5</span></td>
+<td data-col="5일 평균"><span class="">43.2</span></td>
+<td data-col="20일 평균"><span class="">52.3</span></td>
+<td data-col="ATR14"><span class="">52.7</span></td>
+<td data-col="폭/ATR"><span class="">61.7%</span></td></tr></tbody></table>
+<p>Yahoo Finance 시간봉을 UTC 기준으로 묶었습니다. 마지막 봉은 한국시간 23일 아침까지의 관찰값입니다. 현재 고가와 저가 차이를 직전 14거래일 평균 진폭과 비교했습니다. 빈 시간대는 추정하지 않았습니다.</p></div></details>
+<details id="positioning" class="box fold"><summary><span><b>캐나다달러 선물의 매도 잔량</b><small>미국 12/18 공개 · 16일 기준 · 직전 14일 기준, 16일 공개</small></span></summary><div class="body"><table class="tab"><thead><tr><th scope="col">통화</th>
+<th scope="col">유형</th>
+<th scope="col">순매수 계약</th>
+<th scope="col">증감</th>
+<th scope="col">미결제 대비</th></tr></thead><tbody><tr><td data-col="통화"><span class="">JPY</span></td>
+<td data-col="유형"><span class="">레버리지</span></td>
+<td data-col="순매수 계약"><span class="dn">-27749</span></td>
+<td data-col="증감"><span class="dn">-6865</span></td>
+<td data-col="미결제 대비"><span class="dn">-7.43%</span></td></tr>
+<tr><td data-col="통화"><span class="">JPY</span></td>
+<td data-col="유형"><span class="">자산운용</span></td>
+<td data-col="순매수 계약"><span class="dn">-32872</span></td>
+<td data-col="증감"><span class="">3754</span></td>
+<td data-col="미결제 대비"><span class="dn">-8.81%</span></td></tr>
+<tr><td data-col="통화"><span class="">GBP</span></td>
+<td data-col="유형"><span class="">레버리지</span></td>
+<td data-col="순매수 계약"><span class="">5188</span></td>
+<td data-col="증감"><span class="">11737</span></td>
+<td data-col="미결제 대비"><span class="">2.10%</span></td></tr>
+<tr><td data-col="통화"><span class="">GBP</span></td>
+<td data-col="유형"><span class="">자산운용</span></td>
+<td data-col="순매수 계약"><span class="dn">-36213</span></td>
+<td data-col="증감"><span class="">4509</span></td>
+<td data-col="미결제 대비"><span class="dn">-14.63%</span></td></tr>
+<tr><td data-col="통화"><span class="">CAD</span></td>
+<td data-col="유형"><span class="">레버리지</span></td>
+<td data-col="순매수 계약"><span class="dn">-57168</span></td>
+<td data-col="증감"><span class="">16278</span></td>
+<td data-col="미결제 대비"><span class="dn">-19.06%</span></td></tr>
+<tr><td data-col="통화"><span class="">CAD</span></td>
+<td data-col="유형"><span class="">자산운용</span></td>
+<td data-col="순매수 계약"><span class="dn">-83782</span></td>
+<td data-col="증감"><span class="dn">-5948</span></td>
+<td data-col="미결제 대비"><span class="dn">-27.94%</span></td></tr>
+<tr><td data-col="통화"><span class="">EUR</span></td>
+<td data-col="유형"><span class="">레버리지</span></td>
+<td data-col="순매수 계약"><span class="dn">-79224</span></td>
+<td data-col="증감"><span class="dn">-2786</span></td>
+<td data-col="미결제 대비"><span class="dn">-9.36%</span></td></tr>
+<tr><td data-col="통화"><span class="">EUR</span></td>
+<td data-col="유형"><span class="">자산운용</span></td>
+<td data-col="순매수 계약"><span class="">241819</span></td>
+<td data-col="증감"><span class="dn">-4228</span></td>
+<td data-col="미결제 대비"><span class="">28.56%</span></td></tr>
+<tr><td data-col="통화"><span class="">NZD</span></td>
+<td data-col="유형"><span class="">레버리지</span></td>
+<td data-col="순매수 계약"><span class="dn">-21662</span></td>
+<td data-col="증감"><span class="">1683</span></td>
+<td data-col="미결제 대비"><span class="dn">-16.30%</span></td></tr>
+<tr><td data-col="통화"><span class="">NZD</span></td>
+<td data-col="유형"><span class="">자산운용</span></td>
+<td data-col="순매수 계약"><span class="dn">-35491</span></td>
+<td data-col="증감"><span class="">1282</span></td>
+<td data-col="미결제 대비"><span class="dn">-26.71%</span></td></tr>
+<tr><td data-col="통화"><span class="">CHF</span></td>
+<td data-col="유형"><span class="">레버리지</span></td>
+<td data-col="순매수 계약"><span class="dn">-12750</span></td>
+<td data-col="증감"><span class="">475</span></td>
+<td data-col="미결제 대비"><span class="dn">-12.87%</span></td></tr>
+<tr><td data-col="통화"><span class="">CHF</span></td>
+<td data-col="유형"><span class="">자산운용</span></td>
+<td data-col="순매수 계약"><span class="dn">-28308</span></td>
+<td data-col="증감"><span class="dn">-359</span></td>
+<td data-col="미결제 대비"><span class="dn">-28.57%</span></td></tr>
+<tr><td data-col="통화"><span class="">AUD</span></td>
+<td data-col="유형"><span class="">레버리지</span></td>
+<td data-col="순매수 계약"><span class="">20437</span></td>
+<td data-col="증감"><span class="">4847</span></td>
+<td data-col="미결제 대비"><span class="">6.98%</span></td></tr>
+<tr><td data-col="통화"><span class="">AUD</span></td>
+<td data-col="유형"><span class="">자산운용</span></td>
+<td data-col="순매수 계약"><span class="dn">-70396</span></td>
+<td data-col="증감"><span class="dn">-3780</span></td>
+<td data-col="미결제 대비"><span class="dn">-24.03%</span></td></tr></tbody></table>
+<p>CFTC TFF 선물 전용입니다. 매수에서 매도를 뺀 뒤 미결제약정으로 나눠 비중을 구했습니다. 캐나다달러 레버리지 펀드는 순매도를 16,278계약 줄였지만 자산운용사는 5,948계약 늘렸습니다. 캐나다달러 매도 청산은 USD/CAD 하락 요인이며 16일 이후 변화는 반영되지 않았습니다.</p></div></details>
+<details id="sources" class="box fold"><summary><span><b>원문과 기준일</b><small>통계·기사는 현지 기준일, 상시 달력은 조회일</small></span></summary><div class="body"><p>일정은 한국시간으로 환산했습니다. 시장 예상은 Forex Factory 달력, 실제 발표는 기관 원문 기준입니다. 공개 시계열은 이후 갱신될 수 있습니다.</p>
+<div class="sources"><a href="https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf#page=1" target="_blank" rel="noopener noreferrer">일본은행 금리·적용일 · 12/18</a>
+<a href="https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf" target="_blank" rel="noopener noreferrer">연준 목표 범위 · 12/9</a>
+<a href="https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html" target="_blank" rel="noopener noreferrer">ECB 수신금리 · 12/17</a>
+<a href="https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-summary-and-minutes/2026/monetary-policy-summary-and-minutes-december-2026.pdf" target="_blank" rel="noopener noreferrer">영란은행 표결 · 12/17</a>
+<a href="https://www.rba.gov.au/media-releases/2026/mr-26-33.html" target="_blank" rel="noopener noreferrer">호주 정책금리 · 12/8</a>
+<a href="https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/" target="_blank" rel="noopener noreferrer">캐나다 정책금리 · 12/9</a>
+<a href="https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20261210" target="_blank" rel="noopener noreferrer">스위스 정책금리 · 12/10</a>
+<a href="https://www.rbnz.govt.nz/monetary-policy/about-monetary-policy/the-official-cash-rate" target="_blank" rel="noopener noreferrer">뉴질랜드 정책금리 · 12/9</a>
+<a href="https://query2.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?interval=1d&amp;range=1mo" target="_blank" rel="noopener noreferrer">DXY 일별 시세 · 12/22</a>
+<a href="https://query2.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&amp;range=1mo" target="_blank" rel="noopener noreferrer">SPX 일별 시세 · 12/22</a>
+<a href="https://query2.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&amp;range=1mo" target="_blank" rel="noopener noreferrer">IXIC 일별 시세 · 12/22</a>
+<a href="https://query2.finance.yahoo.com/v8/finance/chart/%5EVIX?interval=1d&amp;range=1mo" target="_blank" rel="noopener noreferrer">VIX 일별 시세 · 12/22</a>
+<a href="https://query2.finance.yahoo.com/v8/finance/chart/CL=F?interval=1d&amp;range=1mo" target="_blank" rel="noopener noreferrer">WTI 일별 시세 · 12/22</a>
+<a href="https://query2.finance.yahoo.com/v8/finance/chart/BZ=F?interval=1d&amp;range=1mo" target="_blank" rel="noopener noreferrer">BRENT 일별 시세 · 12/22</a>
+<a href="https://query2.finance.yahoo.com/v8/finance/chart/GC=F?interval=1d&amp;range=1mo" target="_blank" rel="noopener noreferrer">GOLD 일별 시세 · 12/22</a>
+<a href="https://query2.finance.yahoo.com/v8/finance/chart/HG=F?interval=1d&amp;range=1mo" target="_blank" rel="noopener noreferrer">COPPER 일별 시세 · 12/22</a>
+<a href="https://www.boj.or.jp/en/about/calendar" target="_blank" rel="noopener noreferrer">일본은행 일정 · 12/18</a>
+<a href="https://www.bea.gov/news/schedule" target="_blank" rel="noopener noreferrer">미국 GDP·PCE · 12/23</a>
+<a href="https://www150.statcan.gc.ca/n1/dai-quo/cal2-eng.htm" target="_blank" rel="noopener noreferrer">캐나다 GDP · 12/23</a>
+<a href="https://www.bankofcanada.ca/2026/12/release-bank-canada-summary-deliberations-2026-12-23/" target="_blank" rel="noopener noreferrer">캐나다 회의 요약 · 12/23</a>
+<a href="https://www.stat.go.jp/english/data/cpi/1582.html" target="_blank" rel="noopener noreferrer">도쿄 CPI · 12/23</a>
+<a href="https://www.stat.go.jp/english/data/cpi/1585.htm" target="_blank" rel="noopener noreferrer">일본 통계 시각 · 12/23</a>
+<a href="https://www.census.gov/manufacturing/m3/release_schedule.html" target="_blank" rel="noopener noreferrer">미국 내구재 · 12/23</a>
+<a href="https://www.nyse.com/trade/hours-calendars?icid=SGLPUWCENMSFATHCK02&amp;lid=SGENCGGCGMITLForeignExchange" target="_blank" rel="noopener noreferrer">뉴욕증시 · 12/23</a>
+<a href="https://www.oanda.com/us-en/trading/holiday-trading-hours/" target="_blank" rel="noopener noreferrer">OANDA 미국 휴장 · 12/23</a>
+<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm" target="_blank" rel="noopener noreferrer">FOMC 일정 · 12/23</a>
+<a href="https://nfs.faireconomy.media/ff_calendar_thisweek.json" target="_blank" rel="noopener noreferrer">Forex Factory 일정·예상치 · 12/23</a>
+<a href="https://www.conference-board.org/topics/consumer-confidence/index.cfm" target="_blank" rel="noopener noreferrer">미국 소비자신뢰 · 12/22</a>
+<a href="https://www.richmondfed.org/-/media/RichmondFedOrg/region_communities/regional_data_analysis/regional_economy/surveys_of_business_conditions/manufacturing/2026/pdf/mfg_12_22_26.pdf#page=1" target="_blank" rel="noopener noreferrer">리치먼드 연은 제조업 · 12/22</a>
+<a href="https://www.reuters.com/markets/us/canadian-dollar-hits-11-day-high-middle-east-attacks-boost-oil-prices-2026-12-22/" target="_blank" rel="noopener noreferrer">로이터 캐나다달러·유가 · 12/22</a>
+<a href="https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/quarterlynationalaccounts/JulytoSeptember2026" target="_blank" rel="noopener noreferrer">영국 GDP · 12/22</a>
+<a href="https://www.reuters.com/world/india/gold-steadies-markets-await-us-inflation-data-rate-clues-2026-12-22/" target="_blank" rel="noopener noreferrer">로이터 FedWatch · 12/22</a>
+<a href="https://www.reuters.com/world/india/gold-rises-softer-dollar-ahead-key-us-inflation-data-2026-12-21/" target="_blank" rel="noopener noreferrer">직전 FedWatch · 12/21</a>
+<a href="https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml" target="_blank" rel="noopener noreferrer">ECB 4개 고시일 · 12/22</a>
+<a href="https://www.cftc.gov/files/dea/history/fut_fin_txt_2026.zip" target="_blank" rel="noopener noreferrer">TFF 12/14·16 · 12/16</a>
+<a href="https://www.cftc.gov/dea/futures/financial_lf.htm" target="_blank" rel="noopener noreferrer">선물 원표 · 12/16</a>
+<a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm" target="_blank" rel="noopener noreferrer">CFTC 공개일 · 12/18</a>
+<a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&amp;field_tdr_date_value=2026" target="_blank" rel="noopener noreferrer">미 재무부 수익률 · 12/22</a>
+<a href="https://www.investing.com/currencies/usd-cnh-historical-data" target="_blank" rel="noopener noreferrer">역외 위안 · 12/22</a>
+<a href="https://query2.finance.yahoo.com/v8/finance/chart/usdjpy=X?interval=1h&amp;range=3mo" target="_blank" rel="noopener noreferrer">USD/JPY 시간봉 · KST 12/23 07:01:43 · 12/22</a>
+<a href="https://query2.finance.yahoo.com/v8/finance/chart/usdcad=X?interval=1h&amp;range=3mo" target="_blank" rel="noopener noreferrer">USD/CAD 시간봉 · KST 12/23 07:01:57 · 12/22</a>
+<a href="https://query2.finance.yahoo.com/v8/finance/chart/eurusd=X?interval=1h&amp;range=3mo" target="_blank" rel="noopener noreferrer">EUR/USD 시간봉 · KST 12/23 07:01:12 · 12/22</a>
+<a href="https://query2.finance.yahoo.com/v8/finance/chart/gbpusd=X?interval=1h&amp;range=3mo" target="_blank" rel="noopener noreferrer">GBP/USD 시간봉 · KST 12/23 07:01:12 · 12/22</a>
+<a href="https://query2.finance.yahoo.com/v8/finance/chart/nzdusd=X?interval=1h&amp;range=3mo" target="_blank" rel="noopener noreferrer">NZD/USD 시간봉 · KST 12/23 07:00:12 · 12/22</a>
+<a href="https://query2.finance.yahoo.com/v8/finance/chart/usdchf=X?interval=1h&amp;range=3mo" target="_blank" rel="noopener noreferrer">USD/CHF 시간봉 · KST 12/23 06:59:59 · 12/22</a>
+<a href="https://query2.finance.yahoo.com/v8/finance/chart/audusd=X?interval=1h&amp;range=3mo" target="_blank" rel="noopener noreferrer">AUD/USD 시간봉 · KST 12/23 07:00:12 · 12/22</a>
+<a href="https://www.investing.com/rates-bonds/germany-2-year-bond-yield-historical-data" target="_blank" rel="noopener noreferrer">EUR 2년물 · 12/22</a>
+<a href="https://www.investing.com/rates-bonds/uk-2-year-bond-yield-historical-data" target="_blank" rel="noopener noreferrer">GBP 2년물 · 12/22</a>
+<a href="https://www.investing.com/rates-bonds/japan-2-year-bond-yield-historical-data" target="_blank" rel="noopener noreferrer">JPY 2년물 · 12/22</a>
+<a href="https://www.investing.com/rates-bonds/canada-2-year-bond-yield-historical-data" target="_blank" rel="noopener noreferrer">CAD 2년물 · 12/22</a>
+<a href="https://www.investing.com/rates-bonds/switzerland-2-year-bond-yield-historical-data" target="_blank" rel="noopener noreferrer">CHF 2년물 · 12/22</a>
+<a href="https://www.investing.com/rates-bonds/australia-2-year-bond-yield-historical-data" target="_blank" rel="noopener noreferrer">AUD 2년물 · 12/22</a>
+<a href="https://www.investing.com/rates-bonds/new-zealand-2-years-bond-yield-historical-data" target="_blank" rel="noopener noreferrer">NZD 2년물 · 12/22</a>
+<a href="https://www.boj.or.jp/about/calendar/index.htm" target="_blank" rel="noopener noreferrer">일본은행 차기 회의 · 12/23</a></div></div></details>
+  </section>
+  <footer class="foot">관찰 순위는 발표의 중요도와 시간대가 겹치는 정도를 반영합니다. 실제 가격 방향과 변동폭은 발표 내용과 시장 기대에 따라 달라질 수 있습니다.</footer>
+</article>
+</div>
+</body>
+</html>
