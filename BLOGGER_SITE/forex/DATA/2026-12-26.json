@@ -1,0 +1,2928 @@
+{
+  "date": "2026-12-26",
+  "asOf": "07:00",
+  "headline": "도쿄 물가 3.1%, 일본 실업률 2.5%로 한 주를 마쳤습니다",
+  "windows": [
+    {
+      "pair": "USD/JPY",
+      "time": "12/28 08:50",
+      "label": "일본은행 의견 요약",
+      "note": "위원들이 어느 정도의 임금 상승을 추가 인상 근거로 보는지 확인합니다."
+    },
+    {
+      "pair": "GBP/USD",
+      "time": "12/31 04:00",
+      "label": "미국 FOMC 의사록",
+      "note": "달러 반응과 미국 2년물 방향을 비교합니다."
+    }
+  ],
+  "news": [
+    {
+      "currency": "JPY",
+      "time": "12/25 08:30 발표",
+      "title": "도쿄 물가는 전월보다 빠르게 올랐습니다",
+      "fact": "12월 신선식품 제외 물가는 전년비 3.1% 상승했습니다. 11월 2.8%보다 높고 예상 3.2%보다 낮습니다.",
+      "check": "물가 상승세와 예상치 하회를 구분해야 합니다. 일본 단기금리도 오르는지 봅니다.",
+      "links": [
+        [
+          "총무성 도쿄 CPI · 12/25",
+          "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/index-t.html"
+        ],
+        [
+          "로이터 근원물가와 예상 · 12/25",
+          "https://www.investing.com/news/economy-news/core-inflation-in-japans-capital-accelerates-cements-case-for-more-boj-hikes-5104047"
+        ]
+      ]
+    },
+    {
+      "currency": "JPY",
+      "time": "12/25 08:30 발표",
+      "title": "실업률은 예상보다 0.1%포인트 높았습니다",
+      "fact": "일본 총무성 노동력조사에서 11월 계절조정 실업률은 2.5%였습니다. 예상은 2.4%였습니다.",
+      "check": "고용이 약해지면 물가 상승에도 금리 인상을 서두르기 어려울 수 있습니다.",
+      "links": [
+        [
+          "총무성 노동력조사 · 12/25",
+          "https://www.stat.go.jp/data/roudou/sokuhou/tsuki/"
+        ],
+        [
+          "Forex Factory 예상과 발표 시각 · 12/26",
+          "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
+        ]
+      ]
+    },
+    {
+      "currency": "JPY",
+      "time": "12/25 14:00 발표",
+      "title": "일본 주택착공은 증가세로 돌아섰습니다",
+      "fact": "11월 착공은 전년비 4.9% 증가해 예상 0.5%를 웃돌았습니다. 10월에는 10.0% 감소했습니다.",
+      "check": "한 달 반등이 내수 전반으로 이어지는지는 추가 확인이 필요합니다.",
+      "links": [
+        [
+          "일본 주택착공 · 12/25",
+          "https://tradingeconomics.com/japan/housing-starts-yoy/news/612565"
+        ],
+        [
+          "Forex Factory 예상과 발표 시각 · 12/26",
+          "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
+        ]
+      ]
+    }
+  ],
+  "crosscheck": {
+    "title": "엔 강세와 달러 약세를 구분하려면",
+    "text": "거래 재개 후 USD/JPY 하락과 함께 EUR/JPY도 내리고 일본 2년물이 오르면 엔화 요인이 강합니다. 미국 금리만 내렸다면 달러 쪽을 먼저 봅니다."
+  },
+  "marketNote": "미국 24일 마감 · 성탄절 휴장",
+  "market": {
+    "DXY": {
+      "title": "달러지수",
+      "sub": "포인트",
+      "value": "106.06",
+      "change": "-0.29%"
+    },
+    "SPX": {
+      "title": "S&P 500",
+      "sub": "포인트",
+      "value": "7430.93",
+      "change": "+0.71%",
+      "series": [
+        7301.330078125,
+        7349.16015625,
+        7318.06982421875,
+        7378.43994140625,
+        7430.93017578125
+      ]
+    },
+    "IXIC": {
+      "title": "나스닥 종합",
+      "sub": "포인트",
+      "value": "25187.15",
+      "change": "+0.63%",
+      "series": [
+        24888.1796875,
+        25017.279296875,
+        24745.98046875,
+        25028.9609375,
+        25187.150390625
+      ]
+    },
+    "VIX": {
+      "title": "VIX",
+      "sub": "포인트",
+      "value": "14.82",
+      "change": "-5.48%",
+      "series": [
+        17.389999389648438,
+        17,
+        17.350000381469727,
+        15.680000305175781,
+        14.819999694824219
+      ]
+    },
+    "WTI": {
+      "title": "WTI",
+      "sub": "선물 $/배럴",
+      "value": "80.93",
+      "change": "-0.44%",
+      "series": [
+        81.25,
+        81.94000244140625,
+        84.33999633789062,
+        81.29000091552734,
+        80.93000030517578
+      ]
+    },
+    "BRENT": {
+      "title": "브렌트",
+      "sub": "선물 $/배럴",
+      "value": "90.80",
+      "change": "+0.17%",
+      "series": [
+        90.0199966430664,
+        90.61000061035156,
+        93.9000015258789,
+        90.6500015258789,
+        90.80000305175781
+      ]
+    },
+    "GOLD": {
+      "title": "금",
+      "sub": "선물 $/트로이온스",
+      "value": "3646.70",
+      "change": "+0.78%",
+      "series": [
+        3677.89990234375,
+        3635.89990234375,
+        3607.300048828125,
+        3618.60009765625,
+        3646.699951171875
+      ]
+    },
+    "COPPER": {
+      "title": "구리",
+      "sub": "선물 $/파운드",
+      "value": "5.4550",
+      "change": "+0.81%",
+      "series": [
+        5.382999897003174,
+        5.415999889373779,
+        5.388500213623047,
+        5.410999774932861,
+        5.454999923706055
+      ]
+    },
+    "CNH": {
+      "title": "USD/CNH",
+      "sub": "역외 위안",
+      "value": "6.6841",
+      "change": "+0.07%"
+    },
+    "US2Y": {
+      "title": "미국 2년",
+      "sub": "미 재무부",
+      "value": "4.85%",
+      "change": "-1bp"
+    },
+    "US10Y": {
+      "title": "미국 10년",
+      "sub": "미 재무부",
+      "value": "5.04%",
+      "change": "+1bp"
+    },
+    "FED": {
+      "title": "1월 Fed 인상 확률",
+      "sub": "CME",
+      "value": "N/A",
+      "change": "24일 확률 미확인"
+    },
+    "CVOL": {
+      "title": "FX CVOL",
+      "sub": "CME",
+      "value": "N/A",
+      "change": "최신값 미확인"
+    }
+  },
+  "overview": [
+    "DXY",
+    "US2Y",
+    "US10Y",
+    "VIX",
+    "FED"
+  ],
+  "pairs": [
+    {
+      "pair": "USD/JPY",
+      "event": "일본은행 의견 요약",
+      "price": "161.9199982",
+      "change": "+0.07%",
+      "time": "12/28 08:50",
+      "state": "key",
+      "details": [
+        [
+          "마지막 시간봉 시작",
+          "12/25 08:00:00 KST"
+        ],
+        [
+          "확인 조건",
+          "인상 속도에 대한 이견이 크면 도쿄 물가 상승만으로 엔 강세를 예상하기 어렵습니다."
+        ]
+      ],
+      "metrics": [
+        [
+          "폭",
+          "32.9 pip"
+        ],
+        [
+          "ATR 대비",
+          "44.3%"
+        ]
+      ]
+    },
+    {
+      "pair": "GBP/USD",
+      "event": "미 FOMC 의사록",
+      "price": "1.2799836",
+      "change": "+0.39%",
+      "time": "12/31 04:00",
+      "state": "plan",
+      "details": [
+        [
+          "마지막 시간봉 시작",
+          "12/25 07:00:00 KST"
+        ],
+        [
+          "확인 조건",
+          "재개 후 파운드가 약할 때 EUR/GBP가 오르지 않으면 달러 요인을 살핍니다."
+        ]
+      ],
+      "metrics": [
+        [
+          "폭",
+          "73.9 pip"
+        ],
+        [
+          "ATR 대비",
+          "99.3%"
+        ]
+      ]
+    },
+    {
+      "pair": "USD/CAD",
+      "event": "미 FOMC 의사록",
+      "price": "1.4334000",
+      "change": "-0.23%",
+      "time": "12/31 04:00",
+      "state": "plan",
+      "details": [
+        [
+          "마지막 시간봉 시작",
+          "12/25 08:00:00 KST"
+        ],
+        [
+          "확인 조건",
+          "WTI 반등에도 캐나다달러가 약하면 양국 금리 차를 확인합니다."
+        ]
+      ],
+      "metrics": [
+        [
+          "폭",
+          "63.8 pip"
+        ],
+        [
+          "ATR 대비",
+          "81.6%"
+        ]
+      ]
+    },
+    {
+      "pair": "USD/CHF",
+      "event": "미 FOMC 의사록",
+      "price": "0.8621500",
+      "change": "-0.38%",
+      "time": "12/31 04:00",
+      "state": "plan",
+      "details": [
+        [
+          "마지막 시간봉 시작",
+          "12/25 06:00:00 KST"
+        ],
+        [
+          "확인 조건",
+          "EUR/CHF도 함께 하락하면 프랑 수요가 강한지 확인합니다."
+        ]
+      ],
+      "metrics": [
+        [
+          "폭",
+          "44.4 pip"
+        ],
+        [
+          "ATR 대비",
+          "70.0%"
+        ]
+      ]
+    },
+    {
+      "pair": "AUD/USD",
+      "event": "미 FOMC 의사록",
+      "price": "0.6520180",
+      "change": "+0.23%",
+      "time": "12/31 04:00",
+      "state": "plan",
+      "details": [
+        [
+          "마지막 시간봉 시작",
+          "12/25 08:00:00 KST"
+        ],
+        [
+          "확인 조건",
+          "구리가 올라도 위안이 약하면 중국 수요 회복 해석을 유보합니다."
+        ]
+      ],
+      "metrics": [
+        [
+          "폭",
+          "34.4 pip"
+        ],
+        [
+          "ATR 대비",
+          "67.0%"
+        ]
+      ]
+    },
+    {
+      "pair": "NZD/USD",
+      "event": "미 FOMC 의사록",
+      "price": "0.5390835",
+      "change": "+0.26%",
+      "time": "12/31 04:00",
+      "state": "plan",
+      "details": [
+        [
+          "마지막 시간봉 시작",
+          "12/25 08:00:00 KST"
+        ],
+        [
+          "확인 조건",
+          "AUD/NZD가 보합이면 두 통화에 공통된 달러 영향을 살핍니다."
+        ]
+      ],
+      "metrics": [
+        [
+          "폭",
+          "26.4 pip"
+        ],
+        [
+          "ATR 대비",
+          "63.9%"
+        ]
+      ]
+    },
+    {
+      "pair": "EUR/USD",
+      "event": "미 FOMC 의사록",
+      "price": "1.0699764",
+      "change": "+0.21%",
+      "time": "12/31 04:00",
+      "state": "plan",
+      "details": [
+        [
+          "마지막 시간봉 시작",
+          "12/25 07:00:00 KST"
+        ],
+        [
+          "확인 조건",
+          "유로가 반등해도 EUR/GBP가 밀리면 유로 자체 강세로 해석하기 어렵습니다."
+        ]
+      ],
+      "metrics": [
+        [
+          "폭",
+          "42.3 pip"
+        ],
+        [
+          "ATR 대비",
+          "61.4%"
+        ]
+      ]
+    }
+  ],
+  "pairNote": "토요일 주요 발표가 없어 다음 일본은행 일정을 먼저 두고, 나머지는 24일 변동폭을 ATR로 나눈 비율 순으로 정렬했습니다. 가격 변화는 23일 UTC 마감 대비입니다.",
+  "commonEvent": [
+    "12/26 주말 휴장",
+    "오늘 확인된 주요 발표는 없습니다. 마지막 시간봉이 일본 발표와 겹치는 페어도 있습니다. 휴장 중 호가로 발표 반응을 판단하기 어렵습니다."
+  ],
+  "next": [
+    [
+      "12/28 08:50",
+      "일본은행 의견 요약"
+    ],
+    [
+      "12/31 04:00",
+      "미국 FOMC 의사록"
+    ]
+  ],
+  "referenceRates": {
+    "2026-12-24": {
+      "EUR": 1,
+      "USD": 1.0695,
+      "JPY": 173.21,
+      "GBP": 0.83718,
+      "CHF": 0.9249,
+      "AUD": 1.6412,
+      "CAD": 1.5362,
+      "NZD": 1.9855
+    },
+    "2026-12-23": {
+      "EUR": 1,
+      "USD": 1.0678,
+      "JPY": 172.73,
+      "GBP": 0.8367,
+      "CHF": 0.9249,
+      "AUD": 1.6437,
+      "CAD": 1.5356,
+      "NZD": 1.987
+    },
+    "2026-12-17": {
+      "EUR": 1,
+      "USD": 1.0711,
+      "JPY": 172.65,
+      "GBP": 0.83848,
+      "CHF": 0.9302,
+      "AUD": 1.6631,
+      "CAD": 1.5465,
+      "NZD": 2.0071
+    },
+    "2026-11-26": {
+      "EUR": 1,
+      "USD": 1.0975,
+      "JPY": 174.79,
+      "GBP": 0.83755,
+      "CHF": 0.9153,
+      "AUD": 1.654,
+      "CAD": 1.5617,
+      "NZD": 2.0033
+    }
+  },
+  "events": [],
+  "sections": {
+    "themes": {
+      "title": "주간 결산과 연말 일정",
+      "subtitle": "일본 물가 상승률은 높아졌지만 예상에는 못 미쳤습니다.",
+      "blocks": [
+        {
+          "heading": "12/25 일본 발표 결과 · 한국시간"
+        },
+        {
+          "table": [
+            [
+              "항목",
+              "직전",
+              "예상",
+              "실제"
+            ],
+            [
+              "08:30 도쿄 근원 CPI 전년비",
+              "2.8%",
+              "3.2%",
+              "3.1%"
+            ],
+            [
+              "08:30 일본 실업률",
+              "2.4%",
+              "2.4%",
+              "2.5%"
+            ],
+            [
+              "14:00 주택착공 전년비",
+              "−10.0%",
+              "+0.5%",
+              "+4.9%"
+            ]
+          ]
+        },
+        {
+          "hint": "11월 도쿄 물가는 예고 달력의 2.9% 대신 발표 후 로이터가 보도한 2.8%를 썼습니다."
+        },
+        {
+          "heading": "12/28 월요일 08:50 · 일본은행"
+        },
+        {
+          "text": "17~18일 회의 의견 요약에서 추가 인상을 결정할 조건을 살핍니다. 25일 지표는 회의 이후 발표됐습니다. 29일 08:50에는 11월 대출 평균약정금리가 나옵니다."
+        },
+        {
+          "heading": "12/31 목요일 04:00 · 미국 연준"
+        },
+        {
+          "text": "미 동부 30일 14시 공개되는 12월 의사록에서 물가와 고용 중 어느 쪽을 더 우려했는지 확인합니다. 두 발표 모두 아직 공개되지 않았습니다."
+        }
+      ]
+    },
+    "rates": {
+      "title": "정책금리와 2년물 수익률",
+      "subtitle": "12/24 기준 · 독일은 유로존 대표 · 스위스는 23일",
+      "blocks": [
+        {
+          "table": [
+            [
+              "통화",
+              "최근 결정",
+              "2년 %",
+              "미국 대비 bp",
+              "일간 bp",
+              "주간 bp"
+            ],
+            [
+              "USD",
+              "12/9 인상 4~4.25%",
+              "4.85",
+              "0.0",
+              "-1.0",
+              "4.0"
+            ],
+            [
+              "EUR",
+              "12/17 인상 2.50→2.75% (23일 적용)",
+              "3.102",
+              "-174.8",
+              "1.3",
+              "1.8"
+            ],
+            [
+              "GBP",
+              "12/17 동결 4%",
+              "4.6556",
+              "-19.4",
+              "-2.3",
+              "-5.2"
+            ],
+            [
+              "JPY",
+              "12/18 인상 1.25→1.50% (21일 시행)",
+              "1.891",
+              "-295.9",
+              "0.4",
+              "2.5"
+            ],
+            [
+              "CAD",
+              "12/9 인상 2.75%",
+              "3.241",
+              "-160.9",
+              "-3.3",
+              "1.3"
+            ],
+            [
+              "CHF",
+              "12/10 동결 0%",
+              "0.2648",
+              "-459.5",
+              "3.6",
+              "11.1"
+            ],
+            [
+              "AUD",
+              "12/8 동결 4.85%",
+              "4.593",
+              "-25.7",
+              "-2.0",
+              "6.7"
+            ],
+            [
+              "NZD",
+              "12/9 인상 3%",
+              "3.925",
+              "-92.5",
+              "-1.0",
+              "6.7"
+            ]
+          ]
+        },
+        {
+          "text": "각국에서 같은 날 미국 수익률을 뺐습니다. 일간과 주간은 23일과 17일 대비입니다. 스위스는 24일 값이 없어 23일 기준으로 22일과 16일에 비교했습니다."
+        },
+        {
+          "text": "1월 26~27일 FOMC에서 25bp 인상 기대가 우세하다고 로이터가 24일 보도했습니다. 23일 대비 확률 변화와 일본은행 차기 결정 예상은 미확인입니다."
+        }
+      ]
+    },
+    "volatility": {
+      "title": "환율 변동폭",
+      "subtitle": "12/24 UTC 마감봉 · 단위 pip",
+      "blocks": [
+        {
+          "table": [
+            [
+              "페어",
+              "UTC",
+              "폭",
+              "5일 평균",
+              "20일 평균",
+              "ATR14",
+              "폭/ATR"
+            ],
+            [
+              "USD/JPY",
+              "12/24",
+              "32.9",
+              "73.3",
+              "75.0",
+              "74.3",
+              "44.3%"
+            ],
+            [
+              "GBP/USD",
+              "12/24",
+              "73.9",
+              "62.1",
+              "68.3",
+              "74.4",
+              "99.3%"
+            ],
+            [
+              "USD/CAD",
+              "12/24",
+              "63.8",
+              "58.2",
+              "70.2",
+              "78.2",
+              "81.6%"
+            ],
+            [
+              "USD/CHF",
+              "12/24",
+              "44.4",
+              "52.3",
+              "63.0",
+              "63.4",
+              "70.0%"
+            ],
+            [
+              "AUD/USD",
+              "12/24",
+              "34.4",
+              "36.7",
+              "48.5",
+              "51.4",
+              "67.0%"
+            ],
+            [
+              "NZD/USD",
+              "12/24",
+              "26.4",
+              "31.5",
+              "39.7",
+              "41.3",
+              "63.9%"
+            ],
+            [
+              "EUR/USD",
+              "12/24",
+              "42.3",
+              "56.8",
+              "63.1",
+              "69.0",
+              "61.4%"
+            ]
+          ]
+        },
+        {
+          "text": "Yahoo Finance 시간봉을 UTC 날짜별로 묶었습니다. 고가와 저가의 차이를 직전 14일 평균 진폭과 비교합니다. 관찰봉은 평균에서 제외하고 거래가 없는 시간은 채우지 않았습니다."
+        }
+      ]
+    },
+    "positioning": {
+      "title": "주간 포지션 결산",
+      "subtitle": "CFTC TFF 선물 전용 · 21일 기준 23일 공개, 직전 16일 기준 18일 공개",
+      "blocks": [
+        {
+          "table": [
+            [
+              "통화",
+              "유형",
+              "순매수 계약",
+              "증감",
+              "미결제 대비"
+            ],
+            [
+              "JPY",
+              "레버리지",
+              "-18220",
+              "9529",
+              "-4.90%"
+            ],
+            [
+              "JPY",
+              "자산운용",
+              "-28439",
+              "4433",
+              "-7.65%"
+            ],
+            [
+              "GBP",
+              "레버리지",
+              "-1667",
+              "-6855",
+              "-0.66%"
+            ],
+            [
+              "GBP",
+              "자산운용",
+              "-35780",
+              "433",
+              "-14.10%"
+            ],
+            [
+              "CAD",
+              "레버리지",
+              "-52897",
+              "4271",
+              "-16.78%"
+            ],
+            [
+              "CAD",
+              "자산운용",
+              "-98872",
+              "-15090",
+              "-31.36%"
+            ],
+            [
+              "EUR",
+              "레버리지",
+              "-80125",
+              "-901",
+              "-9.43%"
+            ],
+            [
+              "EUR",
+              "자산운용",
+              "247123",
+              "5304",
+              "29.08%"
+            ],
+            [
+              "NZD",
+              "레버리지",
+              "-20052",
+              "1610",
+              "-15.50%"
+            ],
+            [
+              "NZD",
+              "자산운용",
+              "-36411",
+              "-920",
+              "-28.14%"
+            ],
+            [
+              "CHF",
+              "레버리지",
+              "-13175",
+              "-425",
+              "-13.04%"
+            ],
+            [
+              "CHF",
+              "자산운용",
+              "-29092",
+              "-784",
+              "-28.80%"
+            ],
+            [
+              "AUD",
+              "레버리지",
+              "21363",
+              "926",
+              "7.09%"
+            ],
+            [
+              "AUD",
+              "자산운용",
+              "-79864",
+              "-9468",
+              "-26.50%"
+            ]
+          ]
+        },
+        {
+          "text": "레버리지 펀드의 엔 순매도는 9,529계약 줄어 18,220계약입니다. 순매수 전환은 아니며 25일 물가 발표 반응도 포함하지 않습니다. 비율은 순매수를 미결제약정으로 나눈 값입니다."
+        }
+      ]
+    },
+    "sources": {
+      "title": "원문과 자료 시점",
+      "subtitle": "발표 시각은 KST, 가격은 각 시장 거래일 기준",
+      "blocks": [
+        {
+          "text": "예상은 Forex Factory와 로이터에서 확인했습니다. 25일은 미국 증시와 OANDA 미국 외환 휴장일입니다. 통화별로 일부 호가만 있는 25일 UTC 자료를 제외했습니다."
+        },
+        {
+          "links": [
+            [
+              "총무성 도쿄 CPI · 12/25",
+              "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/index-t.html"
+            ],
+            [
+              "총무성 노동력조사 · 12/25",
+              "https://www.stat.go.jp/data/roudou/sokuhou/tsuki/"
+            ],
+            [
+              "로이터 근원물가와 예상 · 12/25",
+              "https://www.investing.com/news/economy-news/core-inflation-in-japans-capital-accelerates-cements-case-for-more-boj-hikes-5104047"
+            ],
+            [
+              "일본 주택착공 · 12/25",
+              "https://tradingeconomics.com/japan/housing-starts-yoy/news/612565"
+            ],
+            [
+              "로이터 1월 인상 기대 · 12/24",
+              "https://www.reuters.com/world/china/us-stock-futures-edge-higher-us-china-trade-truce-lifts-sentiment-2026-12-24/"
+            ],
+            [
+              "일본은행 금리·적용일 · 12/18",
+              "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf#page=1"
+            ],
+            [
+              "연준 목표 범위 · 12/9",
+              "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf"
+            ],
+            [
+              "ECB 수신금리 · 12/17",
+              "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"
+            ],
+            [
+              "영란은행 표결 · 12/17",
+              "https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-summary-and-minutes/2026/monetary-policy-summary-and-minutes-december-2026.pdf"
+            ],
+            [
+              "호주 정책금리 · 12/8",
+              "https://www.rba.gov.au/media-releases/2026/mr-26-33.html"
+            ],
+            [
+              "캐나다 정책금리 · 12/9",
+              "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/"
+            ],
+            [
+              "스위스 정책금리 · 12/10",
+              "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20261210"
+            ],
+            [
+              "뉴질랜드 정책금리 · 12/9",
+              "https://www.rbnz.govt.nz/monetary-policy/monetary-policy-statement/monetary-policy-statements/2026/dec-12-09/monetary-policy-statement-december-2026"
+            ],
+            [
+              "DXY 현지 일봉 · 12/24",
+              "https://query2.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?interval=1d&range=1mo"
+            ],
+            [
+              "SPX 현지 일봉 · 12/24",
+              "https://query2.finance.yahoo.com/v8/finance/chart/^GSPC?interval=1d&range=1mo"
+            ],
+            [
+              "IXIC 현지 일봉 · 12/24",
+              "https://query2.finance.yahoo.com/v8/finance/chart/^IXIC?interval=1d&range=1mo"
+            ],
+            [
+              "VIX 현지 일봉 · 12/24",
+              "https://query2.finance.yahoo.com/v8/finance/chart/^VIX?interval=1d&range=1mo"
+            ],
+            [
+              "WTI 현지 일봉 · 12/24",
+              "https://query2.finance.yahoo.com/v8/finance/chart/CL=F?interval=1d&range=1mo"
+            ],
+            [
+              "BRENT 현지 일봉 · 12/24",
+              "https://query2.finance.yahoo.com/v8/finance/chart/BZ=F?interval=1d&range=1mo"
+            ],
+            [
+              "GOLD 현지 일봉 · 12/24",
+              "https://query2.finance.yahoo.com/v8/finance/chart/GC=F?interval=1d&range=1mo"
+            ],
+            [
+              "COPPER 현지 일봉 · 12/24",
+              "https://query2.finance.yahoo.com/v8/finance/chart/HG=F?interval=1d&range=1mo"
+            ],
+            [
+              "일본은행 일정 · 12/25",
+              "https://www.boj.or.jp/en/about/calendar"
+            ],
+            [
+              "도쿄 물가 · 12/26",
+              "https://www.stat.go.jp/english/data/cpi/1582.html"
+            ],
+            [
+              "일본 CPI 시각 · 12/26",
+              "https://www.stat.go.jp/english/data/cpi/1585.htm"
+            ],
+            [
+              "뉴욕증시 · 12/26",
+              "https://www.nyse.com/trade/hours-calendars?icid=SGLPUWCENMSFATHCK02&lid=SGENCGGCGMITLForeignExchange"
+            ],
+            [
+              "OANDA 미국 휴장 · 12/26",
+              "https://www.oanda.com/us-en/trading/holiday-trading-hours/"
+            ],
+            [
+              "FOMC 회의 · 12/26",
+              "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm"
+            ],
+            [
+              "연준 의사록 일정 · 12/26",
+              "https://www.federalreserve.gov/newsevents/2026-december.htm"
+            ],
+            [
+              "Forex Factory 예상과 발표 시각 · 12/26",
+              "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
+            ],
+            [
+              "ECB 공통 고시일 4개 · 12/24",
+              "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml"
+            ],
+            [
+              "TFF 12/16·21 · 12/21",
+              "https://www.cftc.gov/files/dea/history/fut_fin_txt_2026.zip"
+            ],
+            [
+              "선물 포지션 원표 · 12/21",
+              "https://www.cftc.gov/dea/futures/financial_lf.htm"
+            ],
+            [
+              "공개 일정 · 12/23",
+              "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm"
+            ],
+            [
+              "미 재무부 국채 · 12/24",
+              "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026"
+            ],
+            [
+              "역외 위안 · 12/25",
+              "https://query2.finance.yahoo.com/v8/finance/chart/USDCNH=X?range=1mo&interval=1d"
+            ],
+            [
+              "USD/JPY 시간봉 · KST 12/25 08:00:00 · 12/24",
+              "https://query2.finance.yahoo.com/v8/finance/chart/usdjpy=X?interval=1h&range=3mo"
+            ],
+            [
+              "GBP/USD 시간봉 · KST 12/25 07:00:00 · 12/24",
+              "https://query2.finance.yahoo.com/v8/finance/chart/gbpusd=X?interval=1h&range=3mo"
+            ],
+            [
+              "USD/CAD 시간봉 · KST 12/25 08:00:00 · 12/24",
+              "https://query2.finance.yahoo.com/v8/finance/chart/usdcad=X?interval=1h&range=3mo"
+            ],
+            [
+              "USD/CHF 시간봉 · KST 12/25 06:00:00 · 12/24",
+              "https://query2.finance.yahoo.com/v8/finance/chart/usdchf=X?interval=1h&range=3mo"
+            ],
+            [
+              "AUD/USD 시간봉 · KST 12/25 08:00:00 · 12/24",
+              "https://query2.finance.yahoo.com/v8/finance/chart/audusd=X?interval=1h&range=3mo"
+            ],
+            [
+              "NZD/USD 시간봉 · KST 12/25 08:00:00 · 12/24",
+              "https://query2.finance.yahoo.com/v8/finance/chart/nzdusd=X?interval=1h&range=3mo"
+            ],
+            [
+              "EUR/USD 시간봉 · KST 12/25 07:00:00 · 12/24",
+              "https://query2.finance.yahoo.com/v8/finance/chart/eurusd=X?interval=1h&range=3mo"
+            ],
+            [
+              "EUR 2년물 · 12/24",
+              "https://www.investing.com/rates-bonds/germany-2-year-bond-yield-historical-data"
+            ],
+            [
+              "GBP 2년물 · 12/24",
+              "https://www.investing.com/rates-bonds/uk-2-year-bond-yield-historical-data"
+            ],
+            [
+              "JPY 2년물 · 12/24",
+              "https://www.investing.com/rates-bonds/japan-2-year-bond-yield-historical-data"
+            ],
+            [
+              "CAD 2년물 · 12/24",
+              "https://www.investing.com/rates-bonds/canada-2-year-bond-yield-historical-data"
+            ],
+            [
+              "CHF 2년물 · 12/23",
+              "https://www.investing.com/rates-bonds/switzerland-2-year-bond-yield-historical-data"
+            ],
+            [
+              "AUD 2년물 · 12/24",
+              "https://www.investing.com/rates-bonds/australia-2-year-bond-yield-historical-data"
+            ],
+            [
+              "NZD 2년물 · 12/24",
+              "https://www.investing.com/rates-bonds/new-zealand-2-years-bond-yield-historical-data"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "globalNote": "미국 지수·원자재 선물은 24일, 역외 위안은 25일 관측치입니다. 모두 직전 종가와 비교했습니다.",
+  "audit": {
+    "sources": {
+      "news": [
+        {
+          "url": "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/index-t.html",
+          "asOf": "2026-12-25",
+          "fields": [
+            "총무성 도쿄 CPI"
+          ]
+        },
+        {
+          "url": "https://www.stat.go.jp/data/roudou/sokuhou/tsuki/",
+          "asOf": "2026-12-25",
+          "fields": [
+            "총무성 노동력조사"
+          ]
+        },
+        {
+          "url": "https://www.investing.com/news/economy-news/core-inflation-in-japans-capital-accelerates-cements-case-for-more-boj-hikes-5104047",
+          "asOf": "2026-12-25",
+          "fields": [
+            "로이터 근원물가와 예상"
+          ]
+        },
+        {
+          "url": "https://tradingeconomics.com/japan/housing-starts-yoy/news/612565",
+          "asOf": "2026-12-25",
+          "fields": [
+            "일본 주택착공"
+          ]
+        }
+      ],
+      "market": [
+        {
+          "url": "https://www.reuters.com/world/china/us-stock-futures-edge-higher-us-china-trade-truce-lifts-sentiment-2026-12-24/",
+          "asOf": "2026-12-24",
+          "fields": [
+            "로이터 1월 인상 기대"
+          ]
+        },
+        {
+          "url": "https://query2.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?interval=1d&range=1mo",
+          "asOf": "2026-12-24",
+          "fields": [
+            "DXY 현지 일봉"
+          ]
+        },
+        {
+          "url": "https://query2.finance.yahoo.com/v8/finance/chart/^GSPC?interval=1d&range=1mo",
+          "asOf": "2026-12-24",
+          "fields": [
+            "SPX 현지 일봉"
+          ]
+        },
+        {
+          "url": "https://query2.finance.yahoo.com/v8/finance/chart/^IXIC?interval=1d&range=1mo",
+          "asOf": "2026-12-24",
+          "fields": [
+            "IXIC 현지 일봉"
+          ]
+        },
+        {
+          "url": "https://query2.finance.yahoo.com/v8/finance/chart/^VIX?interval=1d&range=1mo",
+          "asOf": "2026-12-24",
+          "fields": [
+            "VIX 현지 일봉"
+          ]
+        },
+        {
+          "url": "https://query2.finance.yahoo.com/v8/finance/chart/CL=F?interval=1d&range=1mo",
+          "asOf": "2026-12-24",
+          "fields": [
+            "WTI 현지 일봉"
+          ]
+        },
+        {
+          "url": "https://query2.finance.yahoo.com/v8/finance/chart/BZ=F?interval=1d&range=1mo",
+          "asOf": "2026-12-24",
+          "fields": [
+            "BRENT 현지 일봉"
+          ]
+        },
+        {
+          "url": "https://query2.finance.yahoo.com/v8/finance/chart/GC=F?interval=1d&range=1mo",
+          "asOf": "2026-12-24",
+          "fields": [
+            "GOLD 현지 일봉"
+          ]
+        },
+        {
+          "url": "https://query2.finance.yahoo.com/v8/finance/chart/HG=F?interval=1d&range=1mo",
+          "asOf": "2026-12-24",
+          "fields": [
+            "COPPER 현지 일봉"
+          ]
+        },
+        {
+          "url": "https://query2.finance.yahoo.com/v8/finance/chart/USDCNH=X?range=1mo&interval=1d",
+          "asOf": "2026-12-25",
+          "fields": [
+            "역외 위안"
+          ]
+        }
+      ],
+      "rates": [
+        {
+          "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf#page=1",
+          "asOf": "2026-12-18",
+          "fields": [
+            "일본은행 금리·적용일"
+          ]
+        },
+        {
+          "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf",
+          "asOf": "2026-12-09",
+          "fields": [
+            "연준 목표 범위"
+          ]
+        },
+        {
+          "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+          "asOf": "2026-12-17",
+          "fields": [
+            "ECB 수신금리"
+          ]
+        },
+        {
+          "url": "https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-summary-and-minutes/2026/monetary-policy-summary-and-minutes-december-2026.pdf",
+          "asOf": "2026-12-17",
+          "fields": [
+            "영란은행 표결"
+          ]
+        },
+        {
+          "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+          "asOf": "2026-12-08",
+          "fields": [
+            "호주 정책금리"
+          ]
+        },
+        {
+          "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+          "asOf": "2026-12-09",
+          "fields": [
+            "캐나다 정책금리"
+          ]
+        },
+        {
+          "url": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20261210",
+          "asOf": "2026-12-10",
+          "fields": [
+            "스위스 정책금리"
+          ]
+        },
+        {
+          "url": "https://www.rbnz.govt.nz/monetary-policy/monetary-policy-statement/monetary-policy-statements/2026/dec-12-09/monetary-policy-statement-december-2026",
+          "asOf": "2026-12-09",
+          "fields": [
+            "뉴질랜드 정책금리"
+          ]
+        }
+      ],
+      "calendar": [
+        {
+          "url": "https://www.boj.or.jp/en/about/calendar",
+          "asOf": "2026-12-25",
+          "fields": [
+            "일본은행 일정"
+          ]
+        },
+        {
+          "url": "https://www.stat.go.jp/english/data/cpi/1582.html",
+          "asOf": "2026-12-26",
+          "fields": [
+            "도쿄 물가"
+          ]
+        },
+        {
+          "url": "https://www.stat.go.jp/english/data/cpi/1585.htm",
+          "asOf": "2026-12-26",
+          "fields": [
+            "일본 CPI 시각"
+          ]
+        },
+        {
+          "url": "https://www.nyse.com/trade/hours-calendars?icid=SGLPUWCENMSFATHCK02&lid=SGENCGGCGMITLForeignExchange",
+          "asOf": "2026-12-26",
+          "fields": [
+            "뉴욕증시"
+          ]
+        },
+        {
+          "url": "https://www.oanda.com/us-en/trading/holiday-trading-hours/",
+          "asOf": "2026-12-26",
+          "fields": [
+            "OANDA 미국 휴장"
+          ]
+        },
+        {
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm",
+          "asOf": "2026-12-26",
+          "fields": [
+            "FOMC 회의"
+          ]
+        },
+        {
+          "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+          "asOf": "2026-12-26",
+          "fields": [
+            "연준 의사록 일정"
+          ]
+        },
+        {
+          "url": "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
+          "asOf": "2026-12-26",
+          "fields": [
+            "Forex Factory 예상과 발표 시각"
+          ]
+        }
+      ],
+      "ecb": [
+        {
+          "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml",
+          "asOf": "2026-12-24",
+          "fields": [
+            "ECB 공통 고시일 4개"
+          ]
+        }
+      ],
+      "positioning": [
+        {
+          "url": "https://www.cftc.gov/files/dea/history/fut_fin_txt_2026.zip",
+          "asOf": "2026-12-21",
+          "fields": [
+            "TFF 12/16·21"
+          ]
+        },
+        {
+          "url": "https://www.cftc.gov/dea/futures/financial_lf.htm",
+          "asOf": "2026-12-21",
+          "fields": [
+            "선물 포지션 원표"
+          ]
+        },
+        {
+          "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+          "asOf": "2026-12-23",
+          "fields": [
+            "공개 일정"
+          ]
+        }
+      ],
+      "yields": [
+        {
+          "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
+          "asOf": "2026-12-24",
+          "fields": [
+            "미 재무부 국채"
+          ]
+        },
+        {
+          "url": "https://www.investing.com/rates-bonds/germany-2-year-bond-yield-historical-data",
+          "asOf": "2026-12-24",
+          "fields": [
+            "EUR 2년물"
+          ]
+        },
+        {
+          "url": "https://www.investing.com/rates-bonds/uk-2-year-bond-yield-historical-data",
+          "asOf": "2026-12-24",
+          "fields": [
+            "GBP 2년물"
+          ]
+        },
+        {
+          "url": "https://www.investing.com/rates-bonds/japan-2-year-bond-yield-historical-data",
+          "asOf": "2026-12-24",
+          "fields": [
+            "JPY 2년물"
+          ]
+        },
+        {
+          "url": "https://www.investing.com/rates-bonds/canada-2-year-bond-yield-historical-data",
+          "asOf": "2026-12-24",
+          "fields": [
+            "CAD 2년물"
+          ]
+        },
+        {
+          "url": "https://www.investing.com/rates-bonds/switzerland-2-year-bond-yield-historical-data",
+          "asOf": "2026-12-23",
+          "fields": [
+            "CHF 2년물"
+          ]
+        },
+        {
+          "url": "https://www.investing.com/rates-bonds/australia-2-year-bond-yield-historical-data",
+          "asOf": "2026-12-24",
+          "fields": [
+            "AUD 2년물"
+          ]
+        },
+        {
+          "url": "https://www.investing.com/rates-bonds/new-zealand-2-years-bond-yield-historical-data",
+          "asOf": "2026-12-24",
+          "fields": [
+            "NZD 2년물"
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "url": "https://query2.finance.yahoo.com/v8/finance/chart/usdjpy=X?interval=1h&range=3mo",
+          "asOf": "2026-12-24",
+          "fields": [
+            "USD/JPY 시간봉 · KST 12/25 08:00:00"
+          ]
+        },
+        {
+          "url": "https://query2.finance.yahoo.com/v8/finance/chart/gbpusd=X?interval=1h&range=3mo",
+          "asOf": "2026-12-24",
+          "fields": [
+            "GBP/USD 시간봉 · KST 12/25 07:00:00"
+          ]
+        },
+        {
+          "url": "https://query2.finance.yahoo.com/v8/finance/chart/usdcad=X?interval=1h&range=3mo",
+          "asOf": "2026-12-24",
+          "fields": [
+            "USD/CAD 시간봉 · KST 12/25 08:00:00"
+          ]
+        },
+        {
+          "url": "https://query2.finance.yahoo.com/v8/finance/chart/usdchf=X?interval=1h&range=3mo",
+          "asOf": "2026-12-24",
+          "fields": [
+            "USD/CHF 시간봉 · KST 12/25 06:00:00"
+          ]
+        },
+        {
+          "url": "https://query2.finance.yahoo.com/v8/finance/chart/audusd=X?interval=1h&range=3mo",
+          "asOf": "2026-12-24",
+          "fields": [
+            "AUD/USD 시간봉 · KST 12/25 08:00:00"
+          ]
+        },
+        {
+          "url": "https://query2.finance.yahoo.com/v8/finance/chart/nzdusd=X?interval=1h&range=3mo",
+          "asOf": "2026-12-24",
+          "fields": [
+            "NZD/USD 시간봉 · KST 12/25 08:00:00"
+          ]
+        },
+        {
+          "url": "https://query2.finance.yahoo.com/v8/finance/chart/eurusd=X?interval=1h&range=3mo",
+          "asOf": "2026-12-24",
+          "fields": [
+            "EUR/USD 시간봉 · KST 12/25 07:00:00"
+          ]
+        }
+      ]
+    },
+    "bars": {
+      "USD/JPY": [
+        [
+          "2026-11-12",
+          159.74000549316406,
+          160.04400634765625,
+          159.30299377441406,
+          159.85800170898438
+        ],
+        [
+          "2026-11-13",
+          159.875,
+          160.18800354003906,
+          159.51199340820312,
+          159.68600463867188
+        ],
+        [
+          "2026-11-16",
+          159.77999877929688,
+          159.86199951171875,
+          159.3419952392578,
+          159.5260009765625
+        ],
+        [
+          "2026-11-17",
+          159.5279998779297,
+          159.61199951171875,
+          158.86000061035156,
+          159.52000427246094
+        ],
+        [
+          "2026-11-18",
+          159.51199340820312,
+          159.65199279785156,
+          159.11700439453125,
+          159.3990020751953
+        ],
+        [
+          "2026-11-19",
+          159.3800048828125,
+          159.97000122070312,
+          159.26499938964844,
+          159.73800659179688
+        ],
+        [
+          "2026-11-20",
+          159.70799255371094,
+          159.84100341796875,
+          158.4080047607422,
+          158.51199340820312
+        ],
+        [
+          "2026-11-23",
+          158.93899536132812,
+          159.5030059814453,
+          158.78799438476562,
+          158.99899291992188
+        ],
+        [
+          "2026-11-24",
+          159.01400756835938,
+          159.58099365234375,
+          158.74600219726562,
+          159.2899932861328
+        ],
+        [
+          "2026-11-25",
+          159.25599670410156,
+          159.49600219726562,
+          158.656005859375,
+          159.21299743652344
+        ],
+        [
+          "2026-11-26",
+          159.197998046875,
+          159.33799743652344,
+          158.9459991455078,
+          159.2740020751953
+        ],
+        [
+          "2026-11-27",
+          159.281005859375,
+          159.59500122070312,
+          159.13499450683594,
+          159.51499938964844
+        ],
+        [
+          "2026-11-30",
+          159.5659942626953,
+          159.7949981689453,
+          159.36599731445312,
+          159.62100219726562
+        ],
+        [
+          "2026-12-01",
+          159.61099243164062,
+          160.89599609375,
+          159.5019989013672,
+          160.71499633789062
+        ],
+        [
+          "2026-12-02",
+          160.72300720214844,
+          161.47799682617188,
+          160.4149932861328,
+          160.6269989013672
+        ],
+        [
+          "2026-12-03",
+          160.5780029296875,
+          161.0449981689453,
+          160.17999267578125,
+          160.92999267578125
+        ],
+        [
+          "2026-12-04",
+          160.9250030517578,
+          161.16600036621094,
+          160.36700439453125,
+          160.70599365234375
+        ],
+        [
+          "2026-12-07",
+          160.73500061035156,
+          160.98500061035156,
+          160.20899963378906,
+          160.33900451660156
+        ],
+        [
+          "2026-12-08",
+          160.3300018310547,
+          160.8520050048828,
+          160.14199829101562,
+          160.75
+        ],
+        [
+          "2026-12-09",
+          160.73399353027344,
+          161.6820068359375,
+          160.7259979248047,
+          161.08299255371094
+        ],
+        [
+          "2026-12-10",
+          161.09100341796875,
+          161.7429962158203,
+          160.72999572753906,
+          161.61399841308594
+        ],
+        [
+          "2026-12-11",
+          161.5679931640625,
+          161.70899963378906,
+          160.95599365234375,
+          161.3699951171875
+        ],
+        [
+          "2026-12-14",
+          161.4040069580078,
+          161.98500061035156,
+          161.32200622558594,
+          161.78199768066406
+        ],
+        [
+          "2026-12-15",
+          161.76100158691406,
+          162.13999938964844,
+          161.66099548339844,
+          161.82899475097656
+        ],
+        [
+          "2026-12-16",
+          161.79800415039062,
+          162.26400756835938,
+          161.677001953125,
+          162.13600158691406
+        ],
+        [
+          "2026-12-17",
+          162.1479949951172,
+          162.18699645996094,
+          161.0399932861328,
+          161.49600219726562
+        ],
+        [
+          "2026-12-18",
+          161.47300720214844,
+          161.87399291992188,
+          160.7740020751953,
+          161.7790069580078
+        ],
+        [
+          "2026-12-21",
+          161.6840057373047,
+          161.9340057373047,
+          161.41000366210938,
+          161.6929931640625
+        ],
+        [
+          "2026-12-22",
+          161.69700622558594,
+          161.80299377441406,
+          161.35800170898438,
+          161.63600158691406
+        ],
+        [
+          "2026-12-23",
+          161.60699462890625,
+          161.94900512695312,
+          161.5019989013672,
+          161.81399536132812
+        ],
+        [
+          "2026-12-24",
+          161.81199645996094,
+          162.03399658203125,
+          161.7050018310547,
+          161.9199981689453
+        ]
+      ],
+      "GBP/USD": [
+        [
+          "2026-11-12",
+          1.3273690938949585,
+          1.3280917406082153,
+          1.3222440481185913,
+          1.3231538534164429
+        ],
+        [
+          "2026-11-13",
+          1.323118805885315,
+          1.3250824213027954,
+          1.3205852508544922,
+          1.320899248123169
+        ],
+        [
+          "2026-11-16",
+          1.3217023611068726,
+          1.3223490715026855,
+          1.3178181648254395,
+          1.3184958696365356
+        ],
+        [
+          "2026-11-17",
+          1.3184610605239868,
+          1.3227338790893555,
+          1.3169331550598145,
+          1.3206725120544434
+        ],
+        [
+          "2026-11-18",
+          1.3203760385513306,
+          1.3207945823669434,
+          1.3137497901916504,
+          1.3146477937698364
+        ],
+        [
+          "2026-11-19",
+          1.3146132230758667,
+          1.3172800540924072,
+          1.3081984519958496,
+          1.3085408210754395
+        ],
+        [
+          "2026-11-20",
+          1.3086777925491333,
+          1.3128011226654053,
+          1.3076339960098267,
+          1.3081814050674438
+        ],
+        [
+          "2026-11-23",
+          1.309569001197815,
+          1.3144232034683228,
+          1.3011515140533447,
+          1.303441047668457
+        ],
+        [
+          "2026-11-24",
+          1.3035260438919067,
+          1.3123531341552734,
+          1.3029825687408447,
+          1.3111659288406372
+        ],
+        [
+          "2026-11-25",
+          1.3114237785339355,
+          1.3129734992980957,
+          1.3046314716339111,
+          1.3111486434936523
+        ],
+        [
+          "2026-11-26",
+          1.311079978942871,
+          1.3123359680175781,
+          1.3096375465393066,
+          1.310753345489502
+        ],
+        [
+          "2026-11-27",
+          1.3107706308364868,
+          1.313508152961731,
+          1.3092089891433716,
+          1.3098949193954468
+        ],
+        [
+          "2026-11-30",
+          1.3095861673355103,
+          1.3095861673355103,
+          1.3016257286071777,
+          1.304206132888794
+        ],
+        [
+          "2026-12-01",
+          1.304240107536316,
+          1.3091918230056763,
+          1.3011345863342285,
+          1.3015578985214233
+        ],
+        [
+          "2026-12-02",
+          1.301642656326294,
+          1.3035600185394287,
+          1.3002378940582275,
+          1.301676630973816
+        ],
+        [
+          "2026-12-03",
+          1.301608681678772,
+          1.301608681678772,
+          1.2954374551773071,
+          1.2965123653411865
+        ],
+        [
+          "2026-12-04",
+          1.2964619398117065,
+          1.3011345863342285,
+          1.291922926902771,
+          1.2988362312316895
+        ],
+        [
+          "2026-12-07",
+          1.2984988689422607,
+          1.3021003007888794,
+          1.2977237701416016,
+          1.2998154163360596
+        ],
+        [
+          "2026-12-08",
+          1.2999167442321777,
+          1.3019307851791382,
+          1.2980101108551025,
+          1.3015241622924805
+        ],
+        [
+          "2026-12-09",
+          1.301574945449829,
+          1.3062334060668945,
+          1.2972356081008911,
+          1.3050060272216797
+        ],
+        [
+          "2026-12-10",
+          1.304955005645752,
+          1.304955005645752,
+          1.2903059720993042,
+          1.2906556129455566
+        ],
+        [
+          "2026-12-11",
+          1.2908889055252075,
+          1.2973365783691406,
+          1.2897900342941284,
+          1.2917894124984741
+        ],
+        [
+          "2026-12-14",
+          1.2917560338974,
+          1.2923235893249512,
+          1.284224510192871,
+          1.2847856283187866
+        ],
+        [
+          "2026-12-15",
+          1.2848516702651978,
+          1.286372184753418,
+          1.2813942432403564,
+          1.2839772701263428
+        ],
+        [
+          "2026-12-16",
+          1.283779501914978,
+          1.284191608428955,
+          1.2728800773620605,
+          1.2760961055755615
+        ],
+        [
+          "2026-12-17",
+          1.27611243724823,
+          1.2800655364990234,
+          1.2721998691558838,
+          1.2792140245437622
+        ],
+        [
+          "2026-12-18",
+          1.2791650295257568,
+          1.2817391157150269,
+          1.2764055728912354,
+          1.2770087718963623
+        ],
+        [
+          "2026-12-21",
+          1.2782983779907227,
+          1.2802621126174927,
+          1.2759333848953247,
+          1.2779226303100586
+        ],
+        [
+          "2026-12-22",
+          1.2777429819107056,
+          1.2812464237213135,
+          1.2743885517120361,
+          1.2795741558074951
+        ],
+        [
+          "2026-12-23",
+          1.2796725034713745,
+          1.2796725034713745,
+          1.2730258703231812,
+          1.2749898433685303
+        ],
+        [
+          "2026-12-24",
+          1.2749898433685303,
+          1.282265067100525,
+          1.2748761177062988,
+          1.279983639717102
+        ]
+      ],
+      "USD/CAD": [
+        [
+          "2026-11-12",
+          1.4249099493026733,
+          1.4271800518035889,
+          1.4220999479293823,
+          1.4263399839401245
+        ],
+        [
+          "2026-11-13",
+          1.42631995677948,
+          1.4274200201034546,
+          1.4225000143051147,
+          1.4266999959945679
+        ],
+        [
+          "2026-11-16",
+          1.4268699884414673,
+          1.4311100244522095,
+          1.426300048828125,
+          1.429610013961792
+        ],
+        [
+          "2026-11-17",
+          1.4297399520874023,
+          1.4316099882125854,
+          1.426900029182434,
+          1.4299499988555908
+        ],
+        [
+          "2026-11-18",
+          1.4299099445343018,
+          1.4340200424194336,
+          1.4296000003814697,
+          1.4330899715423584
+        ],
+        [
+          "2026-11-19",
+          1.4331300258636475,
+          1.43572998046875,
+          1.4283000230789185,
+          1.4344899654388428
+        ],
+        [
+          "2026-11-20",
+          1.4341000318527222,
+          1.4356399774551392,
+          1.4294999837875366,
+          1.433899998664856
+        ],
+        [
+          "2026-11-23",
+          1.4339200258255005,
+          1.4384499788284302,
+          1.4306999444961548,
+          1.4365400075912476
+        ],
+        [
+          "2026-11-24",
+          1.4364999532699585,
+          1.4368599653244019,
+          1.4259999990463257,
+          1.4272799491882324
+        ],
+        [
+          "2026-11-25",
+          1.4272899627685547,
+          1.4294099807739258,
+          1.4185999631881714,
+          1.4216099977493286
+        ],
+        [
+          "2026-11-26",
+          1.42153000831604,
+          1.4251600503921509,
+          1.4206000566482544,
+          1.424489974975586
+        ],
+        [
+          "2026-11-27",
+          1.4245799779891968,
+          1.426169991493225,
+          1.4218000173568726,
+          1.4248000383377075
+        ],
+        [
+          "2026-11-30",
+          1.4252599477767944,
+          1.4292000532150269,
+          1.4248000383377075,
+          1.4282000064849854
+        ],
+        [
+          "2026-12-01",
+          1.428130030632019,
+          1.4288899898529053,
+          1.423200011253357,
+          1.4273200035095215
+        ],
+        [
+          "2026-12-02",
+          1.427340030670166,
+          1.427549958229065,
+          1.4212000370025635,
+          1.4231499433517456
+        ],
+        [
+          "2026-12-03",
+          1.4232200384140015,
+          1.428320050239563,
+          1.4227999448776245,
+          1.4270000457763672
+        ],
+        [
+          "2026-12-04",
+          1.4272099733352661,
+          1.4287899732589722,
+          1.417099952697754,
+          1.4234000444412231
+        ],
+        [
+          "2026-12-07",
+          1.4229700565338135,
+          1.4259899854660034,
+          1.4193999767303467,
+          1.4250799417495728
+        ],
+        [
+          "2026-12-08",
+          1.4250799417495728,
+          1.4280500411987305,
+          1.4235999584197998,
+          1.4246000051498413
+        ],
+        [
+          "2026-12-09",
+          1.4247299432754517,
+          1.4354699850082397,
+          1.4212000370025635,
+          1.4289599657058716
+        ],
+        [
+          "2026-12-10",
+          1.429029941558838,
+          1.4414700269699097,
+          1.4279799461364746,
+          1.4408999681472778
+        ],
+        [
+          "2026-12-11",
+          1.4404000043869019,
+          1.4412599802017212,
+          1.4326000213623047,
+          1.4381999969482422
+        ],
+        [
+          "2026-12-14",
+          1.4379899501800537,
+          1.4448000192642212,
+          1.436900019645691,
+          1.4427399635314941
+        ],
+        [
+          "2026-12-15",
+          1.44268000125885,
+          1.4446300268173218,
+          1.4392000436782837,
+          1.4421000480651855
+        ],
+        [
+          "2026-12-16",
+          1.4423500299453735,
+          1.4492299556732178,
+          1.4413000345230103,
+          1.4480799436569214
+        ],
+        [
+          "2026-12-17",
+          1.4480799436569214,
+          1.4481500387191772,
+          1.4428600072860718,
+          1.443600058555603
+        ],
+        [
+          "2026-12-18",
+          1.4438600540161133,
+          1.445039987564087,
+          1.4404000043869019,
+          1.4422999620437622
+        ],
+        [
+          "2026-12-21",
+          1.4421700239181519,
+          1.4427000284194946,
+          1.4357999563217163,
+          1.4362200498580933
+        ],
+        [
+          "2026-12-22",
+          1.4362599849700928,
+          1.43858003616333,
+          1.4328999519348145,
+          1.4346699714660645
+        ],
+        [
+          "2026-12-23",
+          1.4345500469207764,
+          1.440500020980835,
+          1.433899998664856,
+          1.4366899728775024
+        ],
+        [
+          "2026-12-24",
+          1.4366799592971802,
+          1.4368799924850464,
+          1.4305000305175781,
+          1.43340003490448
+        ]
+      ],
+      "USD/CHF": [
+        [
+          "2026-11-12",
+          0.8323900103569031,
+          0.836139976978302,
+          0.8310999870300293,
+          0.835889995098114
+        ],
+        [
+          "2026-11-13",
+          0.8359500169754028,
+          0.8396999835968018,
+          0.8344500064849854,
+          0.8381999731063843
+        ],
+        [
+          "2026-11-16",
+          0.8391100168228149,
+          0.8407999873161316,
+          0.8372600078582764,
+          0.8399099707603455
+        ],
+        [
+          "2026-11-17",
+          0.8400200009346008,
+          0.8418300151824951,
+          0.8376500010490417,
+          0.8413000106811523
+        ],
+        [
+          "2026-11-18",
+          0.8413299918174744,
+          0.8442100286483765,
+          0.839959979057312,
+          0.8435199856758118
+        ],
+        [
+          "2026-11-19",
+          0.8434799909591675,
+          0.8443999886512756,
+          0.8414700031280518,
+          0.8442400097846985
+        ],
+        [
+          "2026-11-20",
+          0.8442100286483765,
+          0.8443400263786316,
+          0.8375399708747864,
+          0.8395500183105469
+        ],
+        [
+          "2026-11-23",
+          0.8409299850463867,
+          0.8440700173377991,
+          0.8366299867630005,
+          0.8414700031280518
+        ],
+        [
+          "2026-11-24",
+          0.8414899706840515,
+          0.8428999781608582,
+          0.8342499732971191,
+          0.8358100056648254
+        ],
+        [
+          "2026-11-25",
+          0.8357599973678589,
+          0.837119996547699,
+          0.8284599781036377,
+          0.8312199711799622
+        ],
+        [
+          "2026-11-26",
+          0.8312100172042847,
+          0.8348900079727173,
+          0.8309000134468079,
+          0.8345299959182739
+        ],
+        [
+          "2026-11-27",
+          0.8345900177955627,
+          0.8373900055885315,
+          0.8331900238990784,
+          0.8356999754905701
+        ],
+        [
+          "2026-11-30",
+          0.8365799784660339,
+          0.8431599736213684,
+          0.8365300297737122,
+          0.8415200114250183
+        ],
+        [
+          "2026-12-01",
+          0.8414599895477295,
+          0.8481900095939636,
+          0.8382400274276733,
+          0.8470399975776672
+        ],
+        [
+          "2026-12-02",
+          0.8470900058746338,
+          0.8511499762535095,
+          0.8444600105285645,
+          0.8483999967575073
+        ],
+        [
+          "2026-12-03",
+          0.8483499884605408,
+          0.8530300259590149,
+          0.8471599817276001,
+          0.8528900146484375
+        ],
+        [
+          "2026-12-04",
+          0.8528900146484375,
+          0.8544999957084656,
+          0.8489999771118164,
+          0.8521999716758728
+        ],
+        [
+          "2026-12-07",
+          0.8535900115966797,
+          0.8537999987602234,
+          0.8502900004386902,
+          0.852400004863739
+        ],
+        [
+          "2026-12-08",
+          0.8523399829864502,
+          0.8562999963760376,
+          0.8516799807548523,
+          0.8558300137519836
+        ],
+        [
+          "2026-12-09",
+          0.8557800054550171,
+          0.859279990196228,
+          0.8522199988365173,
+          0.853410005569458
+        ],
+        [
+          "2026-12-10",
+          0.85343998670578,
+          0.8664500117301941,
+          0.851069986820221,
+          0.865119993686676
+        ],
+        [
+          "2026-12-11",
+          0.8650699853897095,
+          0.865339994430542,
+          0.855180025100708,
+          0.8629999756813049
+        ],
+        [
+          "2026-12-14",
+          0.8626199960708618,
+          0.8680499792098999,
+          0.8623300194740295,
+          0.8665900230407715
+        ],
+        [
+          "2026-12-15",
+          0.8665800094604492,
+          0.8694000244140625,
+          0.8659700155258179,
+          0.8680800199508667
+        ],
+        [
+          "2026-12-16",
+          0.8680099844932556,
+          0.874239981174469,
+          0.8669999837875366,
+          0.8726199865341187
+        ],
+        [
+          "2026-12-17",
+          0.8726300001144409,
+          0.8738200068473816,
+          0.8658999800682068,
+          0.8667700290679932
+        ],
+        [
+          "2026-12-18",
+          0.8668100237846375,
+          0.8702700138092041,
+          0.8647800087928772,
+          0.8692799806594849
+        ],
+        [
+          "2026-12-21",
+          0.8682799935340881,
+          0.8693900108337402,
+          0.8647099733352661,
+          0.8656600117683411
+        ],
+        [
+          "2026-12-22",
+          0.8657100200653076,
+          0.8673099875450134,
+          0.8625500202178955,
+          0.8648599982261658
+        ],
+        [
+          "2026-12-23",
+          0.8648300170898438,
+          0.8673700094223022,
+          0.8640699982643127,
+          0.8654299974441528
+        ],
+        [
+          "2026-12-24",
+          0.8654199838638306,
+          0.8657400012016296,
+          0.861299991607666,
+          0.8621500134468079
+        ]
+      ],
+      "AUD/USD": [
+        [
+          "2026-11-12",
+          0.6847907900810242,
+          0.6853539943695068,
+          0.6800870895385742,
+          0.6807815432548523
+        ],
+        [
+          "2026-11-13",
+          0.6807815432548523,
+          0.6816632747650146,
+          0.6772314310073853,
+          0.6774150133132935
+        ],
+        [
+          "2026-11-16",
+          0.6780580282211304,
+          0.6780580282211304,
+          0.6734006404876709,
+          0.6739906668663025
+        ],
+        [
+          "2026-11-17",
+          0.6737182140350342,
+          0.6751738786697388,
+          0.6723141074180603,
+          0.6743543148040771
+        ],
+        [
+          "2026-11-18",
+          0.6739906668663025,
+          0.6741269826889038,
+          0.6709157824516296,
+          0.6716368198394775
+        ],
+        [
+          "2026-11-19",
+          0.6715014576911926,
+          0.6722237467765808,
+          0.6650704741477966,
+          0.6656903028488159
+        ],
+        [
+          "2026-11-20",
+          0.6657346487045288,
+          0.6684045195579529,
+          0.6612444519996643,
+          0.6619009971618652
+        ],
+        [
+          "2026-11-23",
+          0.6643193960189819,
+          0.6658676266670227,
+          0.6601095795631409,
+          0.6631739735603333
+        ],
+        [
+          "2026-11-24",
+          0.6629980802536011,
+          0.6658232808113098,
+          0.6623393893241882,
+          0.6635259985923767
+        ],
+        [
+          "2026-11-25",
+          0.6633939146995544,
+          0.666266918182373,
+          0.6561679840087891,
+          0.6629980802536011
+        ],
+        [
+          "2026-11-26",
+          0.6628662347793579,
+          0.6650704741477966,
+          0.662778377532959,
+          0.663702130317688
+        ],
+        [
+          "2026-11-27",
+          0.6638343334197998,
+          0.6683151721954346,
+          0.6631739735603333,
+          0.6650704741477966
+        ],
+        [
+          "2026-11-30",
+          0.664893627166748,
+          0.66498202085495,
+          0.6596741080284119,
+          0.6615068912506104
+        ],
+        [
+          "2026-12-01",
+          0.6615944504737854,
+          0.6663557291030884,
+          0.6611570119857788,
+          0.6625149250030518
+        ],
+        [
+          "2026-12-02",
+          0.662778377532959,
+          0.6651147603988647,
+          0.6608948111534119,
+          0.6639224886894226
+        ],
+        [
+          "2026-12-03",
+          0.6639665365219116,
+          0.6640546917915344,
+          0.6606329083442688,
+          0.6622955203056335
+        ],
+        [
+          "2026-12-04",
+          0.6623393893241882,
+          0.6629541516304016,
+          0.6556947231292725,
+          0.6585879921913147
+        ],
+        [
+          "2026-12-07",
+          0.6588483452796936,
+          0.6608075499534607,
+          0.6573757529258728,
+          0.6581112146377563
+        ],
+        [
+          "2026-12-08",
+          0.6579813361167908,
+          0.6585446000099182,
+          0.6553938984870911,
+          0.6578514575958252
+        ],
+        [
+          "2026-12-09",
+          0.6578947305679321,
+          0.6614194512367249,
+          0.6554798483848572,
+          0.6602839231491089
+        ],
+        [
+          "2026-12-10",
+          0.6601531505584717,
+          0.6601531505584717,
+          0.6495193243026733,
+          0.6495193243026733
+        ],
+        [
+          "2026-12-11",
+          0.6494349837303162,
+          0.6541078090667725,
+          0.6486766934394836,
+          0.6526136994361877
+        ],
+        [
+          "2026-12-14",
+          0.6524008512496948,
+          0.6533385515213013,
+          0.6452445387840271,
+          0.6454111337661743
+        ],
+        [
+          "2026-12-15",
+          0.6455777883529663,
+          0.6463706493377686,
+          0.6431281566619873,
+          0.6431281566619873
+        ],
+        [
+          "2026-12-16",
+          0.6429214477539062,
+          0.6436663269996643,
+          0.6377550959587097,
+          0.6393452882766724
+        ],
+        [
+          "2026-12-17",
+          0.6393043994903564,
+          0.6453694701194763,
+          0.6392635703086853,
+          0.6448284983634949
+        ],
+        [
+          "2026-12-18",
+          0.6446622014045715,
+          0.6480461359024048,
+          0.6446622014045715,
+          0.6462453007698059
+        ],
+        [
+          "2026-12-21",
+          0.646663248538971,
+          0.6496037244796753,
+          0.646663248538971,
+          0.6496037244796753
+        ],
+        [
+          "2026-12-22",
+          0.6495193243026733,
+          0.6512536406517029,
+          0.6480041146278381,
+          0.6506603956222534
+        ],
+        [
+          "2026-12-23",
+          0.6507450938224792,
+          0.6509568691253662,
+          0.6482982039451599,
+          0.6504911184310913
+        ],
+        [
+          "2026-12-24",
+          0.6505334377288818,
+          0.6538512110710144,
+          0.6504064798355103,
+          0.6520180106163025
+        ]
+      ],
+      "NZD/USD": [
+        [
+          "2026-11-12",
+          0.5565449595451355,
+          0.5571030974388123,
+          0.554231584072113,
+          0.5546311736106873
+        ],
+        [
+          "2026-11-13",
+          0.554231584072113,
+          0.5548465847969055,
+          0.5522725582122803,
+          0.5525166988372803
+        ],
+        [
+          "2026-11-16",
+          0.5527915954589844,
+          0.5529444217681885,
+          0.5496921539306641,
+          0.5503274202346802
+        ],
+        [
+          "2026-11-17",
+          0.5499642491340637,
+          0.5508427619934082,
+          0.5483959317207336,
+          0.5499642491340637
+        ],
+        [
+          "2026-11-18",
+          0.5496921539306641,
+          0.5506911277770996,
+          0.5485764145851135,
+          0.5489679574966431
+        ],
+        [
+          "2026-11-19",
+          0.5489679574966431,
+          0.5534340739250183,
+          0.5477651357650757,
+          0.5481854677200317
+        ],
+        [
+          "2026-11-20",
+          0.5484260320663452,
+          0.5512983202934265,
+          0.5465675592422485,
+          0.5470459461212158
+        ],
+        [
+          "2026-11-23",
+          0.5478251576423645,
+          0.5483658313751221,
+          0.5435964465141296,
+          0.5451076626777649
+        ],
+        [
+          "2026-11-24",
+          0.545167088508606,
+          0.5492091774940491,
+          0.5446919798851013,
+          0.5477051138877869
+        ],
+        [
+          "2026-11-25",
+          0.5477051138877869,
+          0.5495109558105469,
+          0.5450779795646667,
+          0.5486366152763367
+        ],
+        [
+          "2026-11-26",
+          0.5486366152763367,
+          0.5492996573448181,
+          0.5470160245895386,
+          0.5471057891845703
+        ],
+        [
+          "2026-11-27",
+          0.5471656918525696,
+          0.5506001710891724,
+          0.5460005402565002,
+          0.5463585257530212
+        ],
+        [
+          "2026-11-30",
+          0.5462988018989563,
+          0.5462988018989563,
+          0.5413305759429932,
+          0.5428881645202637
+        ],
+        [
+          "2026-12-01",
+          0.5429471135139465,
+          0.5450185537338257,
+          0.5415651202201843,
+          0.5415651202201843
+        ],
+        [
+          "2026-12-02",
+          0.5418585538864136,
+          0.5437442064285278,
+          0.5416237711906433,
+          0.5432125926017761
+        ],
+        [
+          "2026-12-03",
+          0.5430945754051208,
+          0.5431830883026123,
+          0.5390254259109497,
+          0.5390254259109497
+        ],
+        [
+          "2026-12-04",
+          0.5391998291015625,
+          0.5397527813911438,
+          0.5363655686378479,
+          0.5380972623825073
+        ],
+        [
+          "2026-12-07",
+          0.5379814505577087,
+          0.5408914089202881,
+          0.5371723175048828,
+          0.5400151014328003
+        ],
+        [
+          "2026-12-08",
+          0.5400151014328003,
+          0.5416531562805176,
+          0.5391707420349121,
+          0.5413599014282227
+        ],
+        [
+          "2026-12-09",
+          0.5414184927940369,
+          0.5448997616767883,
+          0.5394906997680664,
+          0.5438920855522156
+        ],
+        [
+          "2026-12-10",
+          0.543862521648407,
+          0.543862521648407,
+          0.5348451733589172,
+          0.5348451733589172
+        ],
+        [
+          "2026-12-11",
+          0.5350741147994995,
+          0.5405113101005554,
+          0.5347021818161011,
+          0.5385029911994934
+        ],
+        [
+          "2026-12-14",
+          0.5388511419296265,
+          0.5391126275062561,
+          0.5345020890235901,
+          0.5349310040473938
+        ],
+        [
+          "2026-12-15",
+          0.5350168347358704,
+          0.5371146202087402,
+          0.5341594815254211,
+          0.5361067652702332
+        ],
+        [
+          "2026-12-16",
+          0.5360493063926697,
+          0.5361930131912231,
+          0.531462550163269,
+          0.5316603779792786
+        ],
+        [
+          "2026-12-17",
+          0.531745195388794,
+          0.5351886749267578,
+          0.5307292342185974,
+          0.5347879528999329
+        ],
+        [
+          "2026-12-18",
+          0.5347021818161011,
+          0.5366822481155396,
+          0.534273624420166,
+          0.5355325937271118
+        ],
+        [
+          "2026-12-21",
+          0.535905659198761,
+          0.5374032855033875,
+          0.535245954990387,
+          0.5374032855033875
+        ],
+        [
+          "2026-12-22",
+          0.5373166799545288,
+          0.5392870306968689,
+          0.5355325937271118,
+          0.5390545129776001
+        ],
+        [
+          "2026-12-23",
+          0.5389963984489441,
+          0.5391998291015625,
+          0.5362505316734314,
+          0.5376922488212585
+        ],
+        [
+          "2026-12-24",
+          0.5378078818321228,
+          0.5403068661689758,
+          0.5376633405685425,
+          0.5390835404396057
+        ]
+      ],
+      "EUR/USD": [
+        [
+          "2026-11-12",
+          1.1095085144042969,
+          1.1106175184249878,
+          1.1048502922058105,
+          1.1053388118743896
+        ],
+        [
+          "2026-11-13",
+          1.1050944328308105,
+          1.107419729232788,
+          1.102292776107788,
+          1.1027790307998657
+        ],
+        [
+          "2026-11-16",
+          1.1029006242752075,
+          1.103265643119812,
+          1.0993843078613281,
+          1.1003520488739014
+        ],
+        [
+          "2026-11-17",
+          1.1001100540161133,
+          1.1025358438491821,
+          1.0972130298614502,
+          1.0996261835098267
+        ],
+        [
+          "2026-11-18",
+          1.0993843078613281,
+          1.0998680591583252,
+          1.0957703590393066,
+          1.0974539518356323
+        ],
+        [
+          "2026-11-19",
+          1.0974539518356323,
+          1.1013215780258179,
+          1.0957703590393066,
+          1.0969723463058472
+        ],
+        [
+          "2026-11-20",
+          1.0972130298614502,
+          1.1002310514450073,
+          1.0961307287216187,
+          1.0974539518356323
+        ],
+        [
+          "2026-11-23",
+          1.0975743532180786,
+          1.1008366346359253,
+          1.0884946584701538,
+          1.0911074876785278
+        ],
+        [
+          "2026-11-24",
+          1.0911074876785278,
+          1.0982975959777832,
+          1.0899182558059692,
+          1.0964912176132202
+        ],
+        [
+          "2026-11-25",
+          1.0967316627502441,
+          1.0995051860809326,
+          1.0934937000274658,
+          1.0973334312438965
+        ],
+        [
+          "2026-11-26",
+          1.0973334312438965,
+          1.0991426706314087,
+          1.0960105657577515,
+          1.0972130298614502
+        ],
+        [
+          "2026-11-27",
+          1.0973334312438965,
+          1.0987803936004639,
+          1.0933741331100464,
+          1.0938525199890137
+        ],
+        [
+          "2026-11-30",
+          1.0936132669448853,
+          1.0936132669448853,
+          1.08672034740448,
+          1.0887316465377808
+        ],
+        [
+          "2026-12-01",
+          1.0886130332946777,
+          1.0927767753601074,
+          1.0855406522750854,
+          1.086130142211914
+        ],
+        [
+          "2026-12-02",
+          1.086130142211914,
+          1.0875475406646729,
+          1.0835410356521606,
+          1.0845986604690552
+        ],
+        [
+          "2026-12-03",
+          1.0845986604690552,
+          1.0845986604690552,
+          1.0810810327529907,
+          1.081548810005188
+        ],
+        [
+          "2026-12-04",
+          1.0816657543182373,
+          1.085894227027893,
+          1.079563856124878,
+          1.0829542875289917
+        ],
+        [
+          "2026-12-07",
+          1.08236825466156,
+          1.088139295578003,
+          1.0818997621536255,
+          1.087311029434204
+        ],
+        [
+          "2026-12-08",
+          1.0875475406646729,
+          1.087902545928955,
+          1.0838934183120728,
+          1.0868383646011353
+        ],
+        [
+          "2026-12-09",
+          1.0868383646011353,
+          1.0900371074676514,
+          1.0817828178405762,
+          1.0894432067871094
+        ],
+        [
+          "2026-12-10",
+          1.0893245935440063,
+          1.0893245935440063,
+          1.0758472681045532,
+          1.076310396194458
+        ],
+        [
+          "2026-12-11",
+          1.0765421390533447,
+          1.0851871967315674,
+          1.0765421390533447,
+          1.079097867012024
+        ],
+        [
+          "2026-12-14",
+          1.0787487030029297,
+          1.0793308019638062,
+          1.0739984512329102,
+          1.0745755434036255
+        ],
+        [
+          "2026-12-15",
+          1.0744600296020508,
+          1.0781670808792114,
+          1.0728462934494019,
+          1.0761945247650146
+        ],
+        [
+          "2026-12-16",
+          1.0761945247650146,
+          1.0765421390533447,
+          1.0665528774261475,
+          1.067463755607605
+        ],
+        [
+          "2026-12-17",
+          1.0675777196884155,
+          1.0741138458251953,
+          1.067008137702942,
+          1.073306918144226
+        ],
+        [
+          "2026-12-18",
+          1.073306918144226,
+          1.074806571006775,
+          1.0666667222976685,
+          1.067121982574463
+        ],
+        [
+          "2026-12-21",
+          1.068261981010437,
+          1.0721560716629028,
+          1.0673497915267944,
+          1.070778489112854
+        ],
+        [
+          "2026-12-22",
+          1.070778489112854,
+          1.0721560716629028,
+          1.0678056478500366,
+          1.0706638097763062
+        ],
+        [
+          "2026-12-23",
+          1.0705492496490479,
+          1.0706638097763062,
+          1.0666667222976685,
+          1.0676915645599365
+        ],
+        [
+          "2026-12-24",
+          1.0676915645599365,
+          1.071926236152649,
+          1.0676915645599365,
+          1.0699764490127563
+        ]
+      ]
+    },
+    "warnings": [
+      "25일 성탄절 불연속 호가 제외, 24일 UTC 마감봉 기준",
+      "미국과 수익률 비교는 24일, 스위스는 23일",
+      "FedWatch 정확한 확률과 FX CVOL 미확인",
+      "주말 당일 일정 없음"
+    ]
+  }
+}
