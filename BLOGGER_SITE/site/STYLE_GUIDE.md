@@ -1,6 +1,6 @@
 # Blogger Site Style Guide
 
-Version: 1.3 — Industrial Editorial Blue
+Version: 1.4 — Industrial Editorial Blue
 Scope: /BLOGGER_SITE/site/**
 Reference: [App Store Web](https://apps.apple.com/) · [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/)
 
@@ -62,7 +62,7 @@ Reference: [App Store Web](https://apps.apple.com/) · [Apple Human Interface Gu
 - Semantic 색상은 실제 의미가 있는 상태에만 사용한다. 브랜드 색상으로 혼용하지 않는다.
 
 ## 3. Typography
-시스템 Sans-serif 폰트 스택(--font-family)을 제목·본문·탐색에 사용한다. 인덱스, 분류, 짧은 영문 메타데이터에는 --font-mono를 사용한다. 한글은 가독성을 위해 Sans-serif 폴백을 허용한다. 외부 폰트 다운로드는 기본적으로 사용하지 않는다.
+시스템 Sans-serif 폰트 스택(--font-family)을 제목·본문·탐색에 사용한다. 인덱스, 분류, 짧은 영문 메타데이터에는 --font-mono를 사용한다. 한글은 가독성을 위해 Sans-serif 폴백을 허용한다. 외부 폰트 및 외부 리소스 사용을 허용한다. 프로젝트 목적과 디자인에 따라 선택하며 라이선스, 보안, 성능, 비용 및 호환성을 검토한다. 외부 폰트 사용 시 시스템 폰트 폴백을 유지한다.
 
 | Role | Size | Weight | Line height |
 |---|---:|---:|---:|
