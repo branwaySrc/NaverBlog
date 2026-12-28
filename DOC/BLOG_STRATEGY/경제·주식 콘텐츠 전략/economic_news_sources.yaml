@@ -1,0 +1,1378 @@
+schema_version: "1.0"
+updated_at: "2026-12-28"
+classification: "블로그 뉴스 수집 우선순위 제안. 공식적인 신뢰도 순위가 아님."
+access_note: "대표 공개 자료만 확인. 전체 원문 접근, 자동 수집 허용 및 미확인 URL은 개별 검증 필요. enabled는 검색 후보 선정 여부이며 수집 권한이 아님."
+tiers:
+  0: "공식 원천자료"
+  1: "핵심 전문매체 및 금융기관"
+  2: "전문·지역 특화 출처"
+  3: "집계·시장 심리 및 소재 발굴"
+recommended_search_share_pct:
+  0: 25
+  1: 45
+  2: 25
+  3: 5
+source_notes:
+  - "기업 공식 IR은 해당 상장기업별 공식 홈페이지를 검색하는 동적 출처로 관리."
+  - "기사 전재 및 재배포 권한을 확인하고 독립적으로 요약하며 원문 링크를 기록."
+  - "동일 원출처를 인용한 기사들은 중복 제거. 언론 보도·기관 의견·공시 사실을 구분."
+sources:
+  - name: "Reuters"
+    tier: 1
+    category: "international_media"
+    sector: "news_agency"
+    region: "global"
+    url: "https://reuters.com"
+    specialties: ["macro","equity","fx","commodities"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Bloomberg"
+    tier: 1
+    category: "international_media"
+    sector: "financial_news"
+    region: "global"
+    url: "https://bloomberg.com"
+    specialties: ["equity","rates","fx","credit"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Financial Times"
+    tier: 1
+    category: "international_media"
+    sector: "economic_newspaper"
+    region: "global"
+    url: "https://ft.com"
+    specialties: ["macro","policy","finance"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Wall Street Journal"
+    tier: 1
+    category: "international_media"
+    sector: "economic_newspaper"
+    region: "global"
+    url: "https://wsj.com"
+    specialties: ["us","companies","markets"]
+    access_type: "unverified"
+    enabled: true
+  - name: "The Economist"
+    tier: 1
+    category: "international_media"
+    sector: "economic_weekly"
+    region: "global"
+    url: "https://economist.com"
+    specialties: ["macro","geopolitics","policy"]
+    access_type: "unverified"
+    enabled: true
+  - name: "CNBC"
+    tier: 1
+    category: "international_media"
+    sector: "business_broadcast"
+    region: "global"
+    url: "https://cnbc.com"
+    specialties: ["us","earnings","markets"]
+    access_type: "direct_domain_blocked_in_search"
+    enabled: true
+  - name: "Nikkei Asia"
+    tier: 1
+    category: "international_media"
+    sector: "economic_newspaper"
+    region: "global"
+    url: "https://asia.nikkei.com"
+    specialties: ["asia","industry","supply_chain"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Associated Press"
+    tier: 1
+    category: "international_media"
+    sector: "news_agency"
+    region: "global"
+    url: "https://apnews.com"
+    specialties: ["policy","geopolitics","economy"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Barron's"
+    tier: 2
+    category: "international_media"
+    sector: "investment_media"
+    region: "global"
+    url: "https://barrons.com"
+    specialties: ["equity","valuation"]
+    access_type: "unverified"
+    enabled: true
+  - name: "MarketWatch"
+    tier: 2
+    category: "international_media"
+    sector: "financial_news"
+    region: "global"
+    url: "https://marketwatch.com"
+    specialties: ["markets","indicators"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Yahoo Finance"
+    tier: 2
+    category: "international_media"
+    sector: "financial_portal"
+    region: "global"
+    url: "https://finance.yahoo.com"
+    specialties: ["equity","earnings"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Fortune"
+    tier: 2
+    category: "international_media"
+    sector: "business_media"
+    region: "global"
+    url: "https://fortune.com"
+    specialties: ["companies","management"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Forbes"
+    tier: 2
+    category: "international_media"
+    sector: "business_media"
+    region: "global"
+    url: "https://forbes.com"
+    specialties: ["companies","industry"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Business Insider"
+    tier: 2
+    category: "international_media"
+    sector: "business_media"
+    region: "global"
+    url: "https://businessinsider.com"
+    specialties: ["companies","tech","consumption"]
+    access_type: "unverified"
+    enabled: true
+  - name: "South China Morning Post"
+    tier: 2
+    category: "international_media"
+    sector: "regional_newspaper"
+    region: "global"
+    url: "https://scmp.com"
+    specialties: ["china","hong_kong"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Caixin"
+    tier: 2
+    category: "international_media"
+    sector: "economic_newspaper"
+    region: "global"
+    url: "https://caixinglobal.com"
+    specialties: ["china","finance","property"]
+    access_type: "unverified"
+    enabled: true
+  - name: "The Business Times"
+    tier: 2
+    category: "international_media"
+    sector: "economic_newspaper"
+    region: "global"
+    url: "https://businesstimes.com.sg"
+    specialties: ["southeast_asia","finance"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Handelsblatt"
+    tier: 2
+    category: "international_media"
+    sector: "economic_newspaper"
+    region: "global"
+    url: "https://handelsblatt.com"
+    specialties: ["europe","manufacturing"]
+    access_type: "unverified"
+    enabled: true
+  - name: "TechCrunch"
+    tier: 2
+    category: "international_media"
+    sector: "technology_media"
+    region: "global"
+    url: "https://techcrunch.com"
+    specialties: ["startups","ai","venture"]
+    access_type: "unverified"
+    enabled: true
+  - name: "The Information"
+    tier: 2
+    category: "international_media"
+    sector: "technology_media"
+    region: "global"
+    url: "https://theinformation.com"
+    specialties: ["big_tech","ai"]
+    access_type: "unverified"
+    enabled: true
+  - name: "The Register"
+    tier: 2
+    category: "international_media"
+    sector: "technology_media"
+    region: "global"
+    url: "https://theregister.com"
+    specialties: ["semiconductors","cloud","infrastructure"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Goldman Sachs"
+    tier: 1
+    category: "global_brokerage"
+    sector: "investment_bank"
+    region: "global"
+    url: "https://goldmansachs.com"
+    specialties: ["macro","equity","industry"]
+    access_type: "partial_public_research"
+    enabled: true
+  - name: "J.P. Morgan"
+    tier: 1
+    category: "global_brokerage"
+    sector: "investment_bank"
+    region: "global"
+    url: "https://markets.jpmorgan.com"
+    specialties: ["macro","rates","markets"]
+    access_type: "partial_public_research"
+    enabled: true
+  - name: "Morgan Stanley"
+    tier: 1
+    category: "global_brokerage"
+    sector: "investment_bank"
+    region: "global"
+    url: "https://morganstanley.com"
+    specialties: ["equity","valuation","industry"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Citi"
+    tier: 1
+    category: "global_brokerage"
+    sector: "financial_group"
+    region: "global"
+    url: "https://citigroup.com"
+    specialties: ["fx","rates","macro"]
+    access_type: "partial_public_research"
+    enabled: true
+  - name: "Bank of America"
+    tier: 1
+    category: "global_brokerage"
+    sector: "financial_group"
+    region: "global"
+    url: "https://bankofamerica.com"
+    specialties: ["flows","us","industry"]
+    access_type: "unverified"
+    enabled: true
+  - name: "UBS"
+    tier: 1
+    category: "global_brokerage"
+    sector: "investment_bank"
+    region: "global"
+    url: "https://ubs.com"
+    specialties: ["macro","companies","asset_allocation"]
+    access_type: "partial_public_research"
+    enabled: true
+  - name: "Barclays"
+    tier: 1
+    category: "global_brokerage"
+    sector: "investment_bank"
+    region: "global"
+    url: "https://ib.barclays"
+    specialties: ["europe","rates","equity"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Deutsche Bank"
+    tier: 1
+    category: "global_brokerage"
+    sector: "investment_bank"
+    region: "global"
+    url: "https://dbresearch.com"
+    specialties: ["europe","fx","rates"]
+    access_type: "unverified"
+    enabled: true
+  - name: "HSBC"
+    tier: 1
+    category: "global_brokerage"
+    sector: "financial_group"
+    region: "global"
+    url: "https://hsbc.com"
+    specialties: ["asia","emerging_markets","fx"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Jefferies"
+    tier: 2
+    category: "global_brokerage"
+    sector: "investment_bank"
+    region: "global"
+    url: null
+    specialties: ["companies","industry"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Nomura"
+    tier: 2
+    category: "global_brokerage"
+    sector: "investment_bank"
+    region: "global"
+    url: null
+    specialties: ["japan","asia","fx"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Macquarie"
+    tier: 2
+    category: "global_brokerage"
+    sector: "investment_bank"
+    region: "global"
+    url: null
+    specialties: ["infrastructure","commodities","energy"]
+    access_type: "unverified"
+    enabled: true
+  - name: "BNP Paribas"
+    tier: 2
+    category: "global_brokerage"
+    sector: "financial_group"
+    region: "global"
+    url: null
+    specialties: ["europe","rates"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Société Générale"
+    tier: 2
+    category: "global_brokerage"
+    sector: "investment_bank"
+    region: "global"
+    url: null
+    specialties: ["fx","rates","macro"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Standard Chartered"
+    tier: 2
+    category: "global_brokerage"
+    sector: "bank"
+    region: "global"
+    url: null
+    specialties: ["asia","emerging_markets"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Mizuho"
+    tier: 2
+    category: "global_brokerage"
+    sector: "financial_group"
+    region: "global"
+    url: null
+    specialties: ["japan","semiconductors"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Bernstein"
+    tier: 2
+    category: "global_brokerage"
+    sector: "institutional_research"
+    region: "global"
+    url: null
+    specialties: ["companies","industry"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Evercore ISI"
+    tier: 2
+    category: "global_brokerage"
+    sector: "investment_bank"
+    region: "global"
+    url: null
+    specialties: ["us","equity"]
+    access_type: "unverified"
+    enabled: true
+  - name: "TD Securities"
+    tier: 2
+    category: "global_brokerage"
+    sector: "investment_bank"
+    region: "global"
+    url: null
+    specialties: ["rates","fx"]
+    access_type: "unverified"
+    enabled: true
+  - name: "RBC Capital Markets"
+    tier: 2
+    category: "global_brokerage"
+    sector: "investment_bank"
+    region: "global"
+    url: null
+    specialties: ["north_america","finance","energy"]
+    access_type: "unverified"
+    enabled: true
+  - name: "ING"
+    tier: 2
+    category: "global_brokerage"
+    sector: "financial_group"
+    region: "global"
+    url: "https://think.ing.com"
+    specialties: ["macro","fx","rates"]
+    access_type: "unverified"
+    enabled: true
+  - name: "BlackRock"
+    tier: 1
+    category: "asset_management"
+    sector: "asset_manager"
+    region: "global"
+    url: "https://blackrock.com"
+    specialties: ["macro","asset_allocation"]
+    access_type: "unverified"
+    enabled: true
+  - name: "PIMCO"
+    tier: 1
+    category: "asset_management"
+    sector: "asset_manager"
+    region: "global"
+    url: "https://pimco.com"
+    specialties: ["rates","bonds","inflation"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Vanguard"
+    tier: 1
+    category: "asset_management"
+    sector: "asset_manager"
+    region: "global"
+    url: "https://corporate.vanguard.com"
+    specialties: ["long_term_outlook","macro"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Fidelity"
+    tier: 1
+    category: "asset_management"
+    sector: "asset_manager"
+    region: "global"
+    url: "https://fidelity.com"
+    specialties: ["equity","industry"]
+    access_type: "unverified"
+    enabled: true
+  - name: "State Street"
+    tier: 1
+    category: "asset_management"
+    sector: "financial_services"
+    region: "global"
+    url: "https://statestreet.com"
+    specialties: ["institutional_flows","etf"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Amundi"
+    tier: 2
+    category: "asset_management"
+    sector: "asset_manager"
+    region: "global"
+    url: "https://amundi.com"
+    specialties: ["europe","markets"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Invesco"
+    tier: 2
+    category: "asset_management"
+    sector: "asset_manager"
+    region: "global"
+    url: "https://invesco.com"
+    specialties: ["investment_themes","markets"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Schroders"
+    tier: 2
+    category: "asset_management"
+    sector: "asset_manager"
+    region: "global"
+    url: "https://schroders.com"
+    specialties: ["macro","strategy"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Bridgewater"
+    tier: 2
+    category: "asset_management"
+    sector: "hedge_fund"
+    region: "global"
+    url: "https://bridgewater.com"
+    specialties: ["macro","economic_cycles"]
+    access_type: "unverified"
+    enabled: true
+  - name: "연합뉴스"
+    tier: 1
+    category: "korean_media"
+    sector: "news_agency"
+    region: "KR"
+    url: "https://yna.co.kr"
+    specialties: ["macro","policy","breaking_news"]
+    access_type: "unverified"
+    enabled: true
+  - name: "연합인포맥스"
+    tier: 1
+    category: "korean_media"
+    sector: "financial_news"
+    region: "KR"
+    url: "https://news.einfomax.co.kr"
+    specialties: ["bonds","fx","policy"]
+    access_type: "unverified"
+    enabled: true
+  - name: "한국경제"
+    tier: 1
+    category: "korean_media"
+    sector: "economic_newspaper"
+    region: "KR"
+    url: "https://hankyung.com"
+    specialties: ["companies","industry","equity"]
+    access_type: "unverified"
+    enabled: true
+  - name: "매일경제"
+    tier: 1
+    category: "korean_media"
+    sector: "economic_newspaper"
+    region: "KR"
+    url: "https://mk.co.kr"
+    specialties: ["macro","industry","companies"]
+    access_type: "unverified"
+    enabled: true
+  - name: "서울경제"
+    tier: 1
+    category: "korean_media"
+    sector: "economic_newspaper"
+    region: "KR"
+    url: "https://sedaily.com"
+    specialties: ["industry","finance","capital_markets"]
+    access_type: "unverified"
+    enabled: true
+  - name: "이데일리"
+    tier: 1
+    category: "korean_media"
+    sector: "financial_news"
+    region: "KR"
+    url: "https://edaily.co.kr"
+    specialties: ["equity","companies","financial_policy"]
+    access_type: "unverified"
+    enabled: true
+  - name: "머니투데이"
+    tier: 1
+    category: "korean_media"
+    sector: "financial_news"
+    region: "KR"
+    url: "https://mt.co.kr"
+    specialties: ["companies","policy","finance"]
+    access_type: "unverified"
+    enabled: true
+  - name: "더벨"
+    tier: 1
+    category: "korean_media"
+    sector: "capital_markets_media"
+    region: "KR"
+    url: "https://thebell.co.kr"
+    specialties: ["ma","ipo","financing"]
+    access_type: "unverified"
+    enabled: true
+  - name: "조선비즈"
+    tier: 1
+    category: "korean_media"
+    sector: "financial_news"
+    region: "KR"
+    url: "https://biz.chosun.com"
+    specialties: ["companies","industry","policy"]
+    access_type: "unverified"
+    enabled: true
+  - name: "아시아경제"
+    tier: 2
+    category: "korean_media"
+    sector: "economic_newspaper"
+    region: "KR"
+    url: null
+    specialties: ["macro","companies","equity"]
+    access_type: "unverified"
+    enabled: true
+  - name: "헤럴드경제"
+    tier: 2
+    category: "korean_media"
+    sector: "economic_newspaper"
+    region: "KR"
+    url: null
+    specialties: ["industry","finance","property"]
+    access_type: "unverified"
+    enabled: true
+  - name: "파이낸셜뉴스"
+    tier: 2
+    category: "korean_media"
+    sector: "economic_newspaper"
+    region: "KR"
+    url: null
+    specialties: ["companies","finance","policy"]
+    access_type: "unverified"
+    enabled: true
+  - name: "뉴스핌"
+    tier: 2
+    category: "korean_media"
+    sector: "news_agency"
+    region: "KR"
+    url: null
+    specialties: ["equity","global_economy"]
+    access_type: "unverified"
+    enabled: true
+  - name: "비즈워치"
+    tier: 2
+    category: "korean_media"
+    sector: "financial_news"
+    region: "KR"
+    url: null
+    specialties: ["companies","finance"]
+    access_type: "unverified"
+    enabled: true
+  - name: "블로터"
+    tier: 2
+    category: "korean_media"
+    sector: "technology_business_media"
+    region: "KR"
+    url: null
+    specialties: ["tech","corporate_governance"]
+    access_type: "unverified"
+    enabled: true
+  - name: "디일렉"
+    tier: 2
+    category: "korean_media"
+    sector: "technology_media"
+    region: "KR"
+    url: null
+    specialties: ["semiconductors","batteries","supply_chain"]
+    access_type: "unverified"
+    enabled: true
+  - name: "전자신문"
+    tier: 2
+    category: "korean_media"
+    sector: "industry_newspaper"
+    region: "KR"
+    url: null
+    specialties: ["tech","electronics","semiconductors"]
+    access_type: "unverified"
+    enabled: true
+  - name: "디지털데일리"
+    tier: 2
+    category: "korean_media"
+    sector: "technology_media"
+    region: "KR"
+    url: null
+    specialties: ["ai","telecom","cloud"]
+    access_type: "unverified"
+    enabled: true
+  - name: "딜사이트"
+    tier: 2
+    category: "korean_media"
+    sector: "capital_markets_media"
+    region: "KR"
+    url: null
+    specialties: ["corporate_finance","ma"]
+    access_type: "unverified"
+    enabled: true
+  - name: "인베스트조선"
+    tier: 2
+    category: "korean_media"
+    sector: "capital_markets_media"
+    region: "KR"
+    url: null
+    specialties: ["investment_banking","ma"]
+    access_type: "unverified"
+    enabled: true
+  - name: "비즈니스포스트"
+    tier: 2
+    category: "korean_media"
+    sector: "business_media"
+    region: "KR"
+    url: null
+    specialties: ["companies","management"]
+    access_type: "unverified"
+    enabled: true
+  - name: "한국경제TV"
+    tier: 2
+    category: "korean_media"
+    sector: "business_broadcast"
+    region: "KR"
+    url: null
+    specialties: ["equity","companies","markets"]
+    access_type: "unverified"
+    enabled: true
+  - name: "매경이코노미"
+    tier: 2
+    category: "korean_media"
+    sector: "economic_weekly"
+    region: "KR"
+    url: null
+    specialties: ["industry","companies"]
+    access_type: "unverified"
+    enabled: true
+  - name: "미래에셋증권"
+    tier: 1
+    category: "korean_brokerage"
+    sector: "brokerage"
+    region: "KR"
+    url: "https://securities.miraeasset.com"
+    specialties: ["global_equity","industry"]
+    access_type: "unverified"
+    enabled: true
+  - name: "한국투자증권"
+    tier: 1
+    category: "korean_brokerage"
+    sector: "brokerage"
+    region: "KR"
+    url: "https://m.koreainvestment.com"
+    specialties: ["earnings","industry"]
+    access_type: "unverified"
+    enabled: true
+  - name: "NH투자증권"
+    tier: 1
+    category: "korean_brokerage"
+    sector: "brokerage"
+    region: "KR"
+    url: "https://nhqv.com"
+    specialties: ["companies","markets"]
+    access_type: "unverified"
+    enabled: true
+  - name: "삼성증권"
+    tier: 1
+    category: "korean_brokerage"
+    sector: "brokerage"
+    region: "KR"
+    url: "https://samsungpop.com"
+    specialties: ["valuation","global_strategy"]
+    access_type: "unverified"
+    enabled: true
+  - name: "KB증권"
+    tier: 1
+    category: "korean_brokerage"
+    sector: "brokerage"
+    region: "KR"
+    url: "https://kbsec.com"
+    specialties: ["macro","companies"]
+    access_type: "unverified"
+    enabled: true
+  - name: "하나증권"
+    tier: 1
+    category: "korean_brokerage"
+    sector: "brokerage"
+    region: "KR"
+    url: "https://hanaw.com"
+    specialties: ["companies","industry","strategy"]
+    access_type: "public_index_some_login"
+    enabled: true
+  - name: "신한투자증권"
+    tier: 1
+    category: "korean_brokerage"
+    sector: "brokerage"
+    region: "KR"
+    url: "https://shinhansec.com"
+    specialties: ["macro","industry","earnings"]
+    access_type: "unverified"
+    enabled: true
+  - name: "키움증권"
+    tier: 1
+    category: "korean_brokerage"
+    sector: "brokerage"
+    region: "KR"
+    url: "https://kiwoom.com"
+    specialties: ["markets","companies"]
+    access_type: "unverified"
+    enabled: true
+  - name: "대신증권"
+    tier: 2
+    category: "korean_brokerage"
+    sector: "brokerage"
+    region: "KR"
+    url: null
+    specialties: ["strategy","companies"]
+    access_type: "unverified"
+    enabled: true
+  - name: "메리츠증권"
+    tier: 2
+    category: "korean_brokerage"
+    sector: "brokerage"
+    region: "KR"
+    url: null
+    specialties: ["industry","finance","macro"]
+    access_type: "unverified"
+    enabled: true
+  - name: "한화투자증권"
+    tier: 2
+    category: "korean_brokerage"
+    sector: "brokerage"
+    region: "KR"
+    url: null
+    specialties: ["companies","industry"]
+    access_type: "unverified"
+    enabled: true
+  - name: "유진투자증권"
+    tier: 2
+    category: "korean_brokerage"
+    sector: "brokerage"
+    region: "KR"
+    url: null
+    specialties: ["industry","earnings"]
+    access_type: "unverified"
+    enabled: true
+  - name: "LS증권"
+    tier: 2
+    category: "korean_brokerage"
+    sector: "brokerage"
+    region: "KR"
+    url: null
+    specialties: ["companies","markets"]
+    access_type: "unverified"
+    enabled: true
+  - name: "iM증권"
+    tier: 2
+    category: "korean_brokerage"
+    sector: "brokerage"
+    region: "KR"
+    url: null
+    specialties: ["companies","industry"]
+    access_type: "unverified"
+    enabled: true
+  - name: "DB증권"
+    tier: 2
+    category: "korean_brokerage"
+    sector: "brokerage"
+    region: "KR"
+    url: null
+    specialties: ["companies","markets"]
+    access_type: "unverified"
+    enabled: true
+  - name: "현대차증권"
+    tier: 2
+    category: "korean_brokerage"
+    sector: "brokerage"
+    region: "KR"
+    url: null
+    specialties: ["companies","manufacturing"]
+    access_type: "unverified"
+    enabled: true
+  - name: "교보증권"
+    tier: 2
+    category: "korean_brokerage"
+    sector: "brokerage"
+    region: "KR"
+    url: null
+    specialties: ["industry","companies"]
+    access_type: "unverified"
+    enabled: true
+  - name: "유안타증권"
+    tier: 2
+    category: "korean_brokerage"
+    sector: "brokerage"
+    region: "KR"
+    url: null
+    specialties: ["companies","greater_china"]
+    access_type: "unverified"
+    enabled: true
+  - name: "IBK투자증권"
+    tier: 2
+    category: "korean_brokerage"
+    sector: "brokerage"
+    region: "KR"
+    url: null
+    specialties: ["companies","industry"]
+    access_type: "unverified"
+    enabled: true
+  - name: "SK증권"
+    tier: 2
+    category: "korean_brokerage"
+    sector: "brokerage"
+    region: "KR"
+    url: null
+    specialties: ["companies","strategy"]
+    access_type: "unverified"
+    enabled: true
+  - name: "S&P Global"
+    tier: 1
+    category: "ratings_and_data"
+    sector: "ratings_data"
+    region: "global"
+    url: "https://spglobal.com"
+    specialties: ["credit","pmi","industry"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Moody's"
+    tier: 1
+    category: "ratings_and_data"
+    sector: "ratings_data"
+    region: "global"
+    url: "https://moodys.com"
+    specialties: ["credit","debt"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Fitch Ratings"
+    tier: 1
+    category: "ratings_and_data"
+    sector: "credit_rating"
+    region: "global"
+    url: "https://fitchratings.com"
+    specialties: ["sovereign_credit","corporate_credit"]
+    access_type: "unverified"
+    enabled: true
+  - name: "LSEG"
+    tier: 1
+    category: "ratings_and_data"
+    sector: "financial_data"
+    region: "global"
+    url: "https://lseg.com"
+    specialties: ["earnings","consensus"]
+    access_type: "unverified"
+    enabled: true
+  - name: "FactSet"
+    tier: 1
+    category: "ratings_and_data"
+    sector: "financial_data"
+    region: "global"
+    url: "https://factset.com"
+    specialties: ["earnings","markets"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Morningstar"
+    tier: 2
+    category: "ratings_and_data"
+    sector: "investment_data"
+    region: "global"
+    url: "https://morningstar.com"
+    specialties: ["valuation","funds"]
+    access_type: "unverified"
+    enabled: true
+  - name: "FnGuide"
+    tier: 1
+    category: "ratings_and_data"
+    sector: "financial_data"
+    region: "KR"
+    url: "https://fnguide.com"
+    specialties: ["earnings","consensus","financials"]
+    access_type: "unverified"
+    enabled: true
+  - name: "한국신용평가"
+    tier: 1
+    category: "ratings_and_data"
+    sector: "credit_rating"
+    region: "KR"
+    url: "https://kisrating.com"
+    specialties: ["corporate_credit"]
+    access_type: "unverified"
+    enabled: true
+  - name: "NICE신용평가"
+    tier: 1
+    category: "ratings_and_data"
+    sector: "credit_rating"
+    region: "KR"
+    url: "https://nicerating.com"
+    specialties: ["corporate_credit","industry"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Federal Reserve"
+    tier: 0
+    category: "official_data"
+    sector: "central_bank"
+    region: "global"
+    url: "https://federalreserve.gov"
+    specialties: ["us","rates","monetary_policy"]
+    access_type: "unverified"
+    enabled: true
+  - name: "FRED"
+    tier: 0
+    category: "official_data"
+    sector: "economic_database"
+    region: "global"
+    url: "https://fred.stlouisfed.org"
+    specialties: ["rates","inflation","employment"]
+    access_type: "unverified"
+    enabled: true
+  - name: "ECB"
+    tier: 0
+    category: "official_data"
+    sector: "central_bank"
+    region: "global"
+    url: "https://ecb.europa.eu"
+    specialties: ["eurozone","monetary_policy"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Bank of England"
+    tier: 0
+    category: "official_data"
+    sector: "central_bank"
+    region: "global"
+    url: "https://bankofengland.co.uk"
+    specialties: ["uk","rates"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Bank of Japan"
+    tier: 0
+    category: "official_data"
+    sector: "central_bank"
+    region: "global"
+    url: "https://boj.or.jp"
+    specialties: ["japan","monetary_policy"]
+    access_type: "unverified"
+    enabled: true
+  - name: "BLS"
+    tier: 0
+    category: "official_data"
+    sector: "statistics_agency"
+    region: "global"
+    url: "https://bls.gov"
+    specialties: ["us","cpi","employment"]
+    access_type: "unverified"
+    enabled: true
+  - name: "BEA"
+    tier: 0
+    category: "official_data"
+    sector: "statistics_agency"
+    region: "global"
+    url: "https://bea.gov"
+    specialties: ["us","gdp","pce"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Eurostat"
+    tier: 0
+    category: "official_data"
+    sector: "statistics_agency"
+    region: "global"
+    url: "https://ec.europa.eu/eurostat"
+    specialties: ["europe","inflation"]
+    access_type: "unverified"
+    enabled: true
+  - name: "ONS"
+    tier: 0
+    category: "official_data"
+    sector: "statistics_agency"
+    region: "global"
+    url: "https://ons.gov.uk"
+    specialties: ["uk","gdp","inflation","employment"]
+    access_type: "unverified"
+    enabled: true
+  - name: "IMF"
+    tier: 0
+    category: "official_data"
+    sector: "international_organization"
+    region: "global"
+    url: "https://imf.org"
+    specialties: ["global_outlook","macro"]
+    access_type: "unverified"
+    enabled: true
+  - name: "OECD"
+    tier: 0
+    category: "official_data"
+    sector: "international_organization"
+    region: "global"
+    url: "https://oecd.org"
+    specialties: ["outlook","indicators"]
+    access_type: "unverified"
+    enabled: true
+  - name: "BIS"
+    tier: 0
+    category: "official_data"
+    sector: "international_organization"
+    region: "global"
+    url: "https://bis.org"
+    specialties: ["credit","debt","liquidity"]
+    access_type: "unverified"
+    enabled: true
+  - name: "World Bank"
+    tier: 0
+    category: "official_data"
+    sector: "international_organization"
+    region: "global"
+    url: "https://worldbank.org"
+    specialties: ["development","global_growth"]
+    access_type: "unverified"
+    enabled: true
+  - name: "SEC EDGAR"
+    tier: 0
+    category: "official_data"
+    sector: "filings"
+    region: "global"
+    url: "https://sec.gov/edgar/search/"
+    specialties: ["us","company_filings","financials"]
+    access_type: "free_public_filings"
+    enabled: true
+  - name: "한국은행"
+    tier: 0
+    category: "official_data"
+    sector: "central_bank"
+    region: "KR"
+    url: "https://bok.or.kr"
+    specialties: ["korea","rates","macro"]
+    access_type: "unverified"
+    enabled: true
+  - name: "ECOS"
+    tier: 0
+    category: "official_data"
+    sector: "economic_database"
+    region: "KR"
+    url: "https://ecos.bok.or.kr"
+    specialties: ["korea","economic_data","finance"]
+    access_type: "public_data_portal"
+    enabled: true
+  - name: "KOSIS"
+    tier: 0
+    category: "official_data"
+    sector: "statistics_database"
+    region: "KR"
+    url: "https://kosis.kr"
+    specialties: ["korea","economy","industry","population"]
+    access_type: "unverified"
+    enabled: true
+  - name: "DART"
+    tier: 0
+    category: "official_data"
+    sector: "filings"
+    region: "KR"
+    url: "https://dart.fss.or.kr"
+    specialties: ["korea","company_filings","financials"]
+    access_type: "unverified"
+    enabled: true
+  - name: "KRX"
+    tier: 0
+    category: "official_data"
+    sector: "exchange"
+    region: "KR"
+    url: "https://data.krx.co.kr"
+    specialties: ["korea","market_statistics"]
+    access_type: "unverified"
+    enabled: true
+  - name: "SEMI"
+    tier: 2
+    category: "industry_specialists"
+    sector: "industry_association"
+    region: "global"
+    url: null
+    specialties: ["semiconductors","capex"]
+    access_type: "unverified"
+    enabled: true
+  - name: "WSTS"
+    tier: 2
+    category: "industry_specialists"
+    sector: "industry_association"
+    region: "global"
+    url: null
+    specialties: ["semiconductors","shipments"]
+    access_type: "unverified"
+    enabled: true
+  - name: "TrendForce"
+    tier: 2
+    category: "industry_specialists"
+    sector: "industry_research"
+    region: "global"
+    url: null
+    specialties: ["semiconductors","prices"]
+    access_type: "unverified"
+    enabled: true
+  - name: "ACEA"
+    tier: 2
+    category: "industry_specialists"
+    sector: "industry_association"
+    region: "global"
+    url: null
+    specialties: ["automotive","registrations"]
+    access_type: "unverified"
+    enabled: true
+  - name: "OICA"
+    tier: 2
+    category: "industry_specialists"
+    sector: "industry_association"
+    region: "global"
+    url: null
+    specialties: ["automotive","production"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Clarksons"
+    tier: 2
+    category: "industry_specialists"
+    sector: "shipping_data"
+    region: "global"
+    url: null
+    specialties: ["shipbuilding","orders","shipping"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Drewry"
+    tier: 2
+    category: "industry_specialists"
+    sector: "industry_research"
+    region: "global"
+    url: null
+    specialties: ["freight","shipping"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Gartner"
+    tier: 2
+    category: "industry_specialists"
+    sector: "industry_research"
+    region: "global"
+    url: null
+    specialties: ["technology","demand"]
+    access_type: "unverified"
+    enabled: true
+  - name: "IDC"
+    tier: 2
+    category: "industry_specialists"
+    sector: "industry_research"
+    region: "global"
+    url: null
+    specialties: ["technology","demand"]
+    access_type: "unverified"
+    enabled: true
+  - name: "LME"
+    tier: 2
+    category: "industry_specialists"
+    sector: "exchange"
+    region: "global"
+    url: null
+    specialties: ["metals","prices"]
+    access_type: "unverified"
+    enabled: true
+  - name: "IEA"
+    tier: 0
+    category: "industry_official"
+    sector: "international_organization"
+    region: "global"
+    url: "https://iea.org"
+    specialties: ["oil","energy"]
+    access_type: "unverified"
+    enabled: true
+  - name: "EIA"
+    tier: 0
+    category: "industry_official"
+    sector: "government_statistics"
+    region: "global"
+    url: null
+    specialties: ["oil","energy","inventory"]
+    access_type: "unverified"
+    enabled: true
+  - name: "OPEC"
+    tier: 0
+    category: "industry_official"
+    sector: "international_organization"
+    region: "global"
+    url: null
+    specialties: ["oil","supply"]
+    access_type: "unverified"
+    enabled: true
+  - name: "FDA"
+    tier: 0
+    category: "industry_official"
+    sector: "regulator"
+    region: "global"
+    url: null
+    specialties: ["pharma","approvals"]
+    access_type: "unverified"
+    enabled: true
+  - name: "EMA"
+    tier: 0
+    category: "industry_official"
+    sector: "regulator"
+    region: "global"
+    url: null
+    specialties: ["pharma","approvals"]
+    access_type: "unverified"
+    enabled: true
+  - name: "USDA"
+    tier: 0
+    category: "industry_official"
+    sector: "government_statistics"
+    region: "global"
+    url: null
+    specialties: ["agriculture","production"]
+    access_type: "unverified"
+    enabled: true
+  - name: "FAO"
+    tier: 0
+    category: "industry_official"
+    sector: "international_organization"
+    region: "global"
+    url: null
+    specialties: ["agriculture","supply"]
+    access_type: "unverified"
+    enabled: true
+  - name: "USGS"
+    tier: 0
+    category: "industry_official"
+    sector: "government_statistics"
+    region: "global"
+    url: null
+    specialties: ["minerals","supply"]
+    access_type: "unverified"
+    enabled: true
+  - name: "WTO"
+    tier: 0
+    category: "industry_official"
+    sector: "international_organization"
+    region: "global"
+    url: null
+    specialties: ["trade","policy"]
+    access_type: "unverified"
+    enabled: true
+  - name: "관세청"
+    tier: 0
+    category: "industry_official"
+    sector: "government_statistics"
+    region: "KR"
+    url: null
+    specialties: ["trade","imports","exports"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Investing.com"
+    tier: 3
+    category: "discovery_platforms"
+    sector: "financial_portal"
+    region: "global"
+    url: "https://investing.com"
+    specialties: ["calendar","markets"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Trading Economics"
+    tier: 3
+    category: "discovery_platforms"
+    sector: "economic_aggregator"
+    region: "global"
+    url: "https://tradingeconomics.com"
+    specialties: ["macro","consensus"]
+    access_type: "unverified"
+    enabled: true
+  - name: "TradingView"
+    tier: 3
+    category: "discovery_platforms"
+    sector: "chart_community"
+    region: "global"
+    url: "https://tradingview.com"
+    specialties: ["charts","sentiment"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Seeking Alpha"
+    tier: 3
+    category: "discovery_platforms"
+    sector: "investment_media"
+    region: "global"
+    url: "https://seekingalpha.com"
+    specialties: ["companies","opinions"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Google Finance"
+    tier: 3
+    category: "discovery_platforms"
+    sector: "financial_portal"
+    region: "global"
+    url: "https://google.com/finance"
+    specialties: ["companies","markets"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Google Trends"
+    tier: 3
+    category: "discovery_platforms"
+    sector: "search_trends"
+    region: "global"
+    url: "https://trends.google.com"
+    specialties: ["search_interest"]
+    access_type: "unverified"
+    enabled: true
+  - name: "Reddit"
+    tier: 3
+    category: "discovery_platforms"
+    sector: "community"
+    region: "global"
+    url: "https://reddit.com"
+    specialties: ["sentiment","discovery"]
+    access_type: "unverified"
+    enabled: true
+  - name: "X"
+    tier: 3
+    category: "discovery_platforms"
+    sector: "social_media"
+    region: "global"
+    url: "https://x.com"
+    specialties: ["breaking_news","sentiment"]
+    access_type: "unverified"
+    enabled: true
+  - name: "네이버페이 증권"
+    tier: 3
+    category: "discovery_platforms"
+    sector: "financial_portal"
+    region: "KR"
+    url: "https://finance.naver.com"
+    specialties: ["korean_equity","news","research"]
+    access_type: "unverified"
+    enabled: true
