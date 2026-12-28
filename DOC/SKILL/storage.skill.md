@@ -6,6 +6,7 @@ SCOPE: /DOC/
 ## 분류
 | 내용 | 경로 |
 |---|---|
+| 경제·주식 콘텐츠 기획, 경제 사건과 기업 분석을 연결하는 글쓰기 | /DOC/BLOG_STRATEGY/경제·주식 콘텐츠 전략/ |
 | 블로그 전략, SEO/GEO, 검색 노출 | /DOC/BLOG_STRATEGY/검색 노출/ |
 | 반복 업무 자동화, RSS, 외부 연동 | /DOC/BLOG_STRATEGY/자동화/ |
 | 설정·실행·점검 방법 | /DOC/BLOG_STRATEGY/실행 매뉴얼/ |
